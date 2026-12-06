@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt trên lớp - AI Agent for Research | CES Global</title>
+  <meta name="description" content="Toàn bộ prompt giảng viên gõ trên lớp khóa AI Agent for Research của CES Global, xếp theo từng buổi, có nút sao chép và đánh dấu đã làm.">
+  <link rel="icon" type="image/png" href="prompt-web/favicon-ces.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="prompt-web/prompt-library-base-and-layout.css">
+  <link rel="stylesheet" href="prompt-web/prompt-library-cards-and-timeline.css">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Bỏ qua, tới danh sách prompt</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://expert.cesglobal.com.vn/" target="_blank" rel="noopener" aria-label="CES Global - trang khóa học AI Agent for Research">
+        <img src="prompt-web/logo-cesglobal.png" alt="CES Global" width="520" height="111">
+      </a>
+      <span class="brand-course">AI Agent for Research</span>
+      <label class="search" for="search-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.43 1.06-1.06-4.43-4.43A6.5 6.5 0 0 0 10.5 4Zm0 1.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
+        <input id="search-input" type="search" placeholder="Tìm prompt" autocomplete="off" aria-label="Tìm prompt">
+        <kbd class="search-kbd">Ctrl K</kbd>
+      </label>
+      <a class="icon-link" id="repo-link" href="#" target="_blank" rel="noopener" aria-label="Kho tài liệu khóa học trên GitHub" title="Kho tài liệu khóa học trên GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </div>
+    <nav class="session-chips" id="session-chips" aria-label="Chọn buổi"></nav>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Các buổi học">
+      <p class="sidebar-label">Các buổi</p>
+      <ol class="session-nav" id="session-nav"></ol>
+      <p class="sidebar-note">Đánh dấu "Đã làm" được lưu ngay trên trình duyệt này, không gửi đi đâu.</p>
+    </aside>
+
+    <main id="noi-dung">
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1>Prompt trên lớp</h1>
+          <p class="hero-lead" id="hero-lead"></p>
+          <ol class="how-to">
+            <li><span>1</span>Bấm <b>Sao chép</b> ở prompt cần dùng</li>
+            <li><span>2</span>Dán vào Claude Code, điền chỗ <mark class="fill">[...]</mark> nếu có</li>
+            <li><span>3</span>Làm xong thì bấm <b>Đã làm</b></li>
+          </ol>
+        </div>
+        <div class="progress-card" aria-live="polite">
+          <p class="progress-label">Bạn đã làm</p>
+          <p class="progress-count"><span id="progress-done">0</span><span class="progress-total">/<span id="progress-total">0</span></span></p>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <p class="progress-foot">prompt trong 4 buổi</p>
+        </div>
+      </section>
+
+      <p class="search-status" id="search-status" role="status"></p>
+      <div id="sessions"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-title">Không thấy prompt nào khớp "<span id="empty-query"></span>".</p>
+        <p>Thử từ khác, ví dụ: <button type="button" data-suggest="skill">skill</button> <button type="button" data-suggest="notion">notion</button> <button type="button" data-suggest="bài báo">bài báo</button></p>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <img src="prompt-web/logo-cesglobal.png" alt="CES Global" width="520" height="111">
+    <p>Tổng hợp từ nhóm Zalo <span id="footer-class"></span>. Tài liệu đầy đủ từng buổi nằm trong <a id="footer-repo" href="#" target="_blank" rel="noopener">kho GitHub của khóa</a>.</p>
+  </footer>
+
+  <script src="prompt-web/prompt-library-data.js"></script>
+  <script src="prompt-web/prompt-library-render.js"></script>
+  <script src="prompt-web/prompt-library-interactions.js"></script>
+</body>
+</html>

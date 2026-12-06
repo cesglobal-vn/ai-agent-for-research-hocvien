@@ -1,0 +1,202 @@
+/* Trang "Prompt trên lớp": màu, chữ, khung trang, thanh trên, hero, thanh bên.
+   Bảng màu lấy theo landing page expert.cesglobal.com.vn (xanh navy + nền xanh nhạt). */
+:root {
+  --paper: #f6f9fd;
+  --mist: #e4edf7;
+  --line: #dfe7f1;
+  --line-strong: #b9c6d8;
+  --sky: #a8c7e8;
+  --ink: #0a2348;
+  --ink-2: #1a3a6b;
+  --ink-3: #3a5070;
+  --muted: #5a6f8e;
+  --faint: #7a8cab;
+  --gold: #e0a43a;
+  --gold-soft: #fbf1dc;
+  --teal: #2fa58a;
+  --teal-soft: #e3f4ef;
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgba(10, 35, 72, 0.05), 0 8px 24px -12px rgba(10, 35, 72, 0.18);
+  --radius: 14px;
+  --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Noto Serif Display", "Noto Serif", Georgia, serif;
+  --topbar-h: 68px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 24px); }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 100% -120px, rgba(168, 199, 232, 0.55), transparent 70%),
+    radial-gradient(700px 380px at -10% 0, rgba(168, 199, 232, 0.35), transparent 70%),
+    var(--paper);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink-2); }
+button { font: inherit; color: inherit; }
+mark.fill {
+  background: var(--gold-soft);
+  color: var(--ink);
+  border-bottom: 2px solid var(--gold);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+.skip-link { position: absolute; left: -999px; top: 8px; }
+.skip-link:focus { left: 12px; z-index: 50; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Thanh trên cùng */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1280px; margin: 0 auto; height: var(--topbar-h);
+  padding: 0 24px; display: flex; align-items: center; gap: 18px;
+}
+.brand img { display: block; height: 34px; width: auto; }
+.brand-course {
+  font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--ink-2);
+  padding-left: 18px; border-left: 1px solid var(--line-strong); white-space: nowrap;
+}
+.search {
+  margin-left: auto; flex: 0 1 400px; min-width: 0;
+  display: flex; align-items: center; gap: 8px;
+  height: 42px; padding: 0 10px 0 12px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+  transition: border-color .15s, background .15s;
+}
+.search:focus-within { border-color: var(--ink-2); background: #fff; }
+.search svg { width: 18px; height: 18px; fill: var(--faint); flex: none; }
+.search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 16px; color: var(--ink);
+}
+.search input::placeholder { color: var(--faint); }
+.search-kbd {
+  font-family: var(--font-body); font-size: 11px; font-weight: 600; color: var(--muted);
+  border: 1px solid var(--line-strong); border-radius: 6px; padding: 1px 6px; flex: none;
+}
+.icon-link {
+  width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+  border-radius: 10px; border: 1px solid var(--line); background: #fff;
+}
+.icon-link svg { width: 20px; height: 20px; fill: var(--ink-2); }
+.icon-link:hover { border-color: var(--ink-2); }
+
+/* Thanh chọn buổi trên điện thoại */
+.session-chips { display: none; }
+
+/* Khung trang */
+.shell {
+  max-width: 1280px; margin: 0 auto; padding: 0 24px;
+  display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 44px;
+}
+main { min-width: 0; padding-bottom: 64px; }
+
+/* Thanh bên */
+.sidebar {
+  position: sticky; top: calc(var(--topbar-h) + 28px); align-self: start;
+  padding-top: 28px;
+}
+.sidebar-label {
+  margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--faint);
+}
+.session-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.session-nav a {
+  display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 10px; text-decoration: none; color: var(--ink-3);
+  border: 1px solid transparent;
+}
+.session-nav a:hover { background: rgba(255, 255, 255, 0.7); }
+.session-nav a.active { background: #fff; border-color: var(--line); color: var(--ink); box-shadow: var(--shadow); }
+.nav-num {
+  width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  background: var(--mist); color: var(--ink-2);
+}
+.session-nav a.active .nav-num { background: var(--ink); color: #fff; }
+.nav-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.nav-date { display: block; font-size: 12px; font-weight: 400; color: var(--faint); }
+.nav-count { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav-count.complete { color: var(--teal); }
+.sidebar-note { margin: 18px 4px 0; font-size: 12.5px; color: var(--faint); line-height: 1.5; }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: end;
+  padding: 44px 0 36px; border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--ink-2);
+}
+.hero h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(40px, 5.2vw, 60px); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink);
+}
+.hero-lead { margin: 14px 0 22px; max-width: 58ch; font-size: 17px; color: var(--ink-3); }
+.how-to { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.how-to li { position: relative; padding-left: 33px; font-size: 14.5px; line-height: 24px; color: var(--ink-3); }
+.how-to li span {
+  position: absolute; left: 0; top: 0;
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; color: var(--ink); background: var(--gold-soft); border: 1px solid var(--gold);
+}
+.progress-card {
+  background: var(--ink); color: #fff; border-radius: 18px; padding: 20px 22px 18px;
+  box-shadow: 0 18px 40px -22px rgba(10, 35, 72, 0.7);
+}
+.progress-label, .progress-foot { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+.progress-count {
+  margin: 2px 0 12px; font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.progress-total { font-size: 24px; color: rgba(255, 255, 255, 0.6); }
+.progress-track { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-bottom: 10px; }
+.progress-fill { height: 100%; width: 0; border-radius: inherit; background: var(--gold); transition: width .4s ease; }
+
+.footer {
+  border-top: 1px solid var(--line); background: #fff;
+  padding: 28px 24px 36px; text-align: center; color: var(--muted); font-size: 14px;
+}
+.footer img { height: 30px; width: auto; }
+.footer p { margin: 10px auto 0; max-width: 60ch; }
+
+@media (max-width: 1023px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { display: none; }
+  .session-chips {
+    display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px;
+    max-width: 1280px; margin: 0 auto; scrollbar-width: none;
+  }
+  .session-chips::-webkit-scrollbar { display: none; }
+  .session-chips a {
+    flex: none; text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--ink-3);
+    padding: 6px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--line);
+  }
+  .session-chips a.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  html { scroll-padding-top: calc(var(--topbar-h) + 64px); }
+}
+@media (max-width: 720px) {
+  :root { --topbar-h: 60px; }
+  .topbar-inner { padding: 0 16px; gap: 10px; }
+  .brand img { height: 26px; }
+  .brand-course, .search-kbd { display: none; }
+  .search { flex: 1 1 auto; height: 40px; }
+  .icon-link { width: 40px; height: 40px; }
+  .shell { padding: 0 16px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 28px 0 26px; gap: 22px; }
+  .hero-lead { font-size: 16px; }
+  .how-to { flex-direction: column; }
+  .progress-card { padding: 16px 18px 14px; }
+  .progress-count { font-size: 38px; margin-bottom: 10px; }
+}
