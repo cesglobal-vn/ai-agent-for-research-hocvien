@@ -300,7 +300,7 @@ Dựa trên kiến trúc của `guillaumemeyer/watermarks-remover`, AI nhúng d�
 
 #### Prompt P2 (Làm mượt câu chữ học thuật):
 ```text
-Dùng skill humanizer trong bo-skill/humanizer/. Hãy viết lại đoạn văn thảo luận kết quả dưới đây:
+Dùng skill humanizer. Hãy viết lại đoạn văn thảo luận kết quả dưới đây:
 Yêu cầu:
 1. Khử toàn bộ các từ ngữ sáo rỗng (như "bức tranh toàn cảnh", "then chốt", "testament").
 2. Bỏ cấu trúc ba vế gượng ép và các câu cảm thán.
@@ -395,7 +395,7 @@ Hãy tạo cho tôi 1 file "04_dashboard-nghien-cuu.html" tương tác:
 
 #### Prompt P6 (Tạo khung slide bảo vệ luận án tiến sĩ):
 ```text
-Dùng skill defense-prep trong bo-skill/defense-prep/.
+Dùng skill defense-prep.
 Dựa trên toàn bộ kết quả nghiên cứu từ Buổi 1 đến Buổi 4 của đề tài:
 "Tác động của Chuyển đổi số đến Hiệu quả hoạt động qua Đổi mới sáng tạo tại các DNNVV":
 

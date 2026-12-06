@@ -118,7 +118,7 @@ my-research-workspace/
 ```
 
 #### 3 Quy tắc bất biến khi tạo Skill:
-1. **Nơi lưu:** Phải nằm trong thư mục `.claude/skills/<ten-skill>/` (hoặc `bo-skill/<ten-skill>/` nếu dự án cấu hình đường dẫn riêng).
+1. **Nơi lưu:** Phải nằm trong thư mục `.claude/skills/<ten-skill>/`. Claude Code chỉ tự nạp skill ở đây (hoặc ở `~/.claude/skills/` nếu muốn dùng cho mọi dự án).
 2. **Tên file:** BẮT BUỘC viết hoa chính xác là: `SKILL.md`.
 3. **Tên thư mục:** Dùng chữ thường, không dấu, nối bằng gạch ngang (ví dụ: `xuat-word-chuan`, `tong-quan-tai-lieu`). Tuyệt đối không có dấu cách hoặc ký tự đặc biệt.
 

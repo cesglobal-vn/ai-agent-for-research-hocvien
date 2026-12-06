@@ -2,7 +2,7 @@
 
 # 🛠️ Buổi 1 — Thiết Lập Dự Án Luận Án Với Claude Code
 
-> Từ một thư mục trống đến một "văn phòng nghiên cứu" hoàn chỉnh: có file dặn dò `CLAUDE.md`, cây thư mục luận án, và bộ 8 skill AI đã cài sẵn — tất cả chỉ bằng cách gõ yêu cầu bằng tiếng Việt cho Claude Code.
+> Từ một thư mục trống đến một "văn phòng nghiên cứu" hoàn chỉnh: có file dặn dò `CLAUDE.md`, cây thư mục luận án, và bộ 10 skill AI đã cài sẵn — tất cả chỉ bằng cách gõ yêu cầu bằng tiếng Việt cho Claude Code.
 
 | Thông tin | Chi tiết |
 |---|---|
@@ -21,7 +21,7 @@
 | Hiểu Claude Code và file `CLAUDE.md` là gì | Mở được panel Claude Code và tạo được `CLAUDE.md` |
 | Khai báo bối cảnh nghiên cứu cho AI | `CLAUDE.md` ghi rõ bối cảnh NCS + chuẩn trích dẫn (APA 7) |
 | Dựng bộ khung một dự án luận án | Cây thư mục luận án + thư mục chứa skill/agent |
-| Trang bị "kỹ năng" cho AI | Bộ 8 skill nghiên cứu đã cài trong `.claude/skills/` |
+| Trang bị "kỹ năng" cho AI | Bộ 10 skill nghiên cứu đã cài trong `.claude/skills/` |
 
 > 💡 Bạn **không cần biết lập trình**. Gần như toàn bộ việc là gõ yêu cầu bằng tiếng Việt rồi đọc kết quả và bấm **Allow** khi Claude xin phép tạo file/thư mục.
 
@@ -34,7 +34,7 @@ Buổi 1 biến một **thư mục trống** thành một **workspace luận án
 1. **Tạo file `CLAUDE.md`** — "tờ dặn dò" để mỗi lần mở dự án, Claude làm đúng chuẩn của bạn.
 2. **Khai báo bối cảnh** — cho Claude biết bạn là ai, dự án này để làm gì.
 3. **Dựng cây thư mục** — chỗ để mọi tài liệu luận án ngăn nắp theo giai đoạn.
-4. **Cài bộ 8 skill** — trang bị sẵn "8 nghề" nghiên cứu cho Claude.
+4. **Cài bộ 10 skill** — trang bị sẵn "10 nghề" nghiên cứu cho Claude.
 
 > ⚠️ **Quan trọng:** cứ làm tuần tự từ trên xuống. Mỗi bước có sẵn câu lệnh để chép — dán, kèm phần "Kết quả mong đợi" để bạn tự biết mình làm đúng chưa. Không cần hiểu hết mọi thứ ngay trong buổi đầu.
 
@@ -74,7 +74,7 @@ flowchart TD
     A["Mở VS Code + panel Claude Code"] --> B["Tạo file CLAUDE.md"]
     B --> C["Khai báo bối cảnh: NCS, đề tài, ngôn ngữ, chuẩn trích dẫn"]
     C --> D["Dựng cây thư mục luận án + thư mục skill/agent"]
-    D --> E["Cài bộ 8 skill nghiên cứu"]
+    D --> E["Cài bộ 10 skill nghiên cứu"]
     E --> F["Kiểm tra Claude đã thấy skill chưa"]
     F --> G["Workspace luận án sẵn sàng"]
 ```
@@ -125,7 +125,7 @@ Bốn bước dưới đây biến thư mục trống thành một workspace lu�
 flowchart TD
     A["Bước 1: Tạo CLAUDE.md"] --> B["Bước 2: Khai báo bối cảnh nghiên cứu"]
     B --> C["Bước 3: Dựng cây thư mục dự án"]
-    C --> D["Bước 4: Cài bộ 8 skill"]
+    C --> D["Bước 4: Cài bộ 10 skill"]
     D --> E["Kiểm tra: liệt kê skill"]
 ```
 
@@ -166,23 +166,23 @@ có các thư mục chứa skill và agent để sau này claude sử dụng.
 
 > ✅ **Kết quả mong đợi:** Claude tạo một cây thư mục theo giai đoạn nghiên cứu, mỗi thư mục có sẵn một file `README.md` giải thích nó chứa gì. Thường gồm: `de-cuong/`, `tong-quan-tai-lieu/`, `chuong/`, `phuong-phap-nghien-cuu/`, `du-lieu/` (có `tho/` và `da-xu-ly/`), `phan-tich/`, `tai-lieu-tham-khao/`, `phu-luc/`, `cong-bo/`, `huong-dan-va-gop-y/`, `tien-do/`, `ban-nhap/`; cùng thư mục ẩn `.claude/` chứa `skills/`, `agents/`, `commands/`.
 
-### Bước 4 — Cài bộ 8 skill nghiên cứu
+### Bước 4 — Cài bộ 10 skill nghiên cứu
 
-Cuối cùng, trang bị "8 nghề" cho Claude bằng bộ skill có sẵn của khóa. Trong **Claude Code**, chép — dán:
+Cuối cùng, trang bị "10 nghề" cho Claude bằng bộ skill có sẵn của khóa. Trong **Claude Code**, chép — dán:
 
 ```text
-https://github.com/Peternguyen91/K2-AI-Agent-for-Research/tree/main
+https://github.com/cesglobal-vn/ai-agent-for-research-hocvien/tree/main/bo-skill
 
-đọc repo này, lấy bộ skill sau đó cài đặt skill vào thư mục hiện tại cho tôi.
+đọc repo này, lấy toàn bộ skill trong thư mục bo-skill sau đó cài đặt vào thư mục .claude/skills/ của dự án hiện tại cho tôi.
 ```
 
-Claude sẽ tải nội dung repo và chép 8 thư mục skill vào `.claude/skills/` của dự án. Sau đó **kiểm tra** bằng cách chép — dán:
+Claude sẽ tải nội dung repo và chép 10 thư mục skill vào `.claude/skills/` của dự án. Sau đó **kiểm tra** bằng cách chép — dán:
 
 ```text
 Hãy liệt kê các skill bạn đang có và mô tả ngắn mỗi skill làm gì.
 ```
 
-> ✅ **Kết quả mong đợi:** bạn thấy danh sách 8 skill nghiên cứu — `literature-review`, `research-framework`, `methodology-design`, `data-analysis`, `academic-writing`, `citation-manager`, `critical-review`, `defense-prep`.
+> ✅ **Kết quả mong đợi:** bạn thấy danh sách 10 skill nghiên cứu — `literature-review`, `research-framework`, `methodology-design`, `data-analysis`, `academic-writing`, `citation-manager`, `critical-review`, `defense-prep`, `humanizer`, `watermarks-remover`.
 
 > 🔧 **Nếu chưa thấy skill:** skill chưa được nạp. Đóng và mở lại VS Code, rồi thử lại câu "Hãy liệt kê các skill bạn đang có". Nếu vẫn thiếu, kiểm tra các thư mục skill có nằm trong `.claude/skills/` của dự án không.
 
@@ -195,7 +195,7 @@ Hãy liệt kê các skill bạn đang có và mô tả ngắn mỗi skill làm 
 | Thư mục | Chứa gì |
 |---|---|
 | `CLAUDE.md` | Tờ dặn dò: bối cảnh + nội quy dự án (đề tài, ngôn ngữ, APA 7, liêm chính) |
-| `.claude/skills/` | Bộ 8 skill nghiên cứu Claude sẽ dùng |
+| `.claude/skills/` | Bộ 10 skill nghiên cứu Claude sẽ dùng |
 | `.claude/agents/`, `.claude/commands/` | Trợ lý con và lệnh tắt (dùng ở các buổi sau) |
 | `de-cuong/` | Đề cương, câu hỏi và giả thuyết nghiên cứu |
 | `tong-quan-tai-lieu/` | Ghi chú đọc, ma trận tổng hợp, khoảng trống nghiên cứu |
@@ -206,7 +206,7 @@ Hãy liệt kê các skill bạn đang có và mô tả ngắn mỗi skill làm 
 | `tai-lieu-tham-khao/` | Danh mục nguồn (APA 7), file PDF gốc |
 | `phu-luc/`, `cong-bo/`, `huong-dan-va-gop-y/`, `tien-do/`, `ban-nhap/` | Phụ lục, bài công bố, góp ý GVHD, tiến độ, bản nháp |
 
-> 💡 Cây thư mục có thể khác đôi chút tùy cách Claude tạo và tùy đề tài của bạn — điều đó bình thường. Quan trọng là có `CLAUDE.md`, có `.claude/skills/` đủ 8 skill, và các thư mục theo giai đoạn.
+> 💡 Cây thư mục có thể khác đôi chút tùy cách Claude tạo và tùy đề tài của bạn — điều đó bình thường. Quan trọng là có `CLAUDE.md`, có `.claude/skills/` đủ 10 skill, và các thư mục theo giai đoạn.
 
 ---
 
@@ -242,11 +242,11 @@ Skill literature-review dùng để làm gì, và khi nào tôi nên gọi nó?
 Nhờ Claude rà lại giúp bạn:
 
 ```text
-Hãy kiểm tra dự án này đã có đủ CLAUDE.md, cây thư mục theo giai đoạn và bộ 8
+Hãy kiểm tra dự án này đã có đủ CLAUDE.md, cây thư mục theo giai đoạn và bộ 10
 skill chưa. Nếu thiếu gì, liệt kê ra cho tôi.
 ```
 
-> 📤 **Sản phẩm cần nộp:** kết quả rà soát cho thấy workspace đã đủ 3 phần: `CLAUDE.md`, cây thư mục, 8 skill.
+> 📤 **Sản phẩm cần nộp:** kết quả rà soát cho thấy workspace đã đủ 3 phần: `CLAUDE.md`, cây thư mục, 10 skill.
 
 ---
 
@@ -257,7 +257,7 @@ skill chưa. Nếu thiếu gì, liệt kê ra cho tôi.
 - [ ] Mở được panel Claude Code và trò chuyện bằng tiếng Việt.
 - [ ] File `CLAUDE.md` ghi rõ bối cảnh nghiên cứu (NCS, ngôn ngữ, APA 7, liêm chính).
 - [ ] Cây thư mục luận án theo giai đoạn, mỗi thư mục có `README.md`.
-- [ ] Bộ 8 skill nằm trong `.claude/skills/`, liệt kê ra thấy đủ.
+- [ ] Bộ 10 skill nằm trong `.claude/skills/`, liệt kê ra thấy đủ.
 
 > 💡 **Mẹo:** giữ nguyên thư mục dự án này. Cả bốn buổi của khóa đều làm việc ngay trong workspace bạn vừa dựng hôm nay.
 

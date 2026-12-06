@@ -49,7 +49,7 @@ flowchart TD
 | Hỏi sâu một hoặc nhiều **PDF dài** mình đã có | **NotebookLM** | Trả lời dựa đúng trên tài liệu bạn tải lên nên ít bịa hơn; có giới hạn số nguồn / số notebook |
 | Tóm tắt, tạo dàn ý hoặc podcast từ tài liệu của mình | **NotebookLM** | Tính năng tóm tắt/podcast rất hợp để ôn nhanh |
 | Hỏi tài liệu khi không tiện mở NotebookLM | **Gemini** | Có thể đính kèm PDF; cẩn thận quota theo gói và độ dài tài liệu |
-| Chạy 8 skill nghiên cứu (literature-review, data-analysis…) | **Claude Code** | Cần gói Claude Pro/Max; có giới hạn lượt theo phiên, hết thì chờ reset |
+| Chạy 10 skill nghiên cứu (literature-review, data-analysis…) | **Claude Code** | Cần gói Claude Pro/Max; có giới hạn lượt theo phiên, hết thì chờ reset |
 | Sàng lọc abstract, lập bảng tổng hợp, ma trận tài liệu | **Claude Code** | Đính kèm/nêu rõ đường dẫn file để Claude đọc đúng |
 | Làm sạch CSV, thống kê, kiểm định, viết báo cáo dữ liệu | **Claude Code** (skill `data-analysis`) | Đính kèm file CSV trước khi gõ prompt |
 | Viết và chỉnh chương luận án, bài báo, ebook | **Claude Code** (skill `academic-writing`) | Luôn đọc lại, không nộp phần chưa kiểm tra |
