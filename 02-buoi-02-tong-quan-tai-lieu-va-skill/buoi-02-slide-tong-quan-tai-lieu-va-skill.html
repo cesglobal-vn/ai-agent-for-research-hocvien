@@ -1163,7 +1163,7 @@ my-research-project/
             <div class="card-badge badge-rose" style="margin-bottom: 6px;">Lượt 1: Nghĩ Gì Gõ Nấy (Thất Bại)</div>
             <div class="terminal-container">
               <div class="terminal-body">
-<span class="terminal-prompt-sym">&gt;</span> Tóm tắt giúp tôi bài báo trong du-lieu-mau/demo/bai-bao-nghien-cuu-demo-chuyen-doi-so-ai-2026.docx</div>
+<span class="terminal-prompt-sym">&gt;</span> Tóm tắt giúp tôi bài báo trong du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx</div>
             </div>
             <p class="card-text" style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">➔ <strong>Kết quả:</strong> Trả về vài đoạn văn chung chung kiểu "bài báo nghiên cứu về AI trong doanh nghiệp...". Chưa bóc được cỡ mẫu, chưa thấy phương pháp, không dùng được vào luận án!</p>
           </div>
@@ -1300,7 +1300,7 @@ my-research-project/
 
           <div class="card-academic">
             <span class="card-badge badge-emerald">Thao Tác 2: Chuẩn Bị Nguồn Sạch</span>
-            <p class="card-text">Chuẩn bị 3–5 file PDF bài báo thật của bạn vào thư mục <code>du-lieu/</code> hoặc dùng bộ abstract mẫu trong <code>du-lieu-mau/abstracts/</code>. Sau đó kiểm tra:</p>
+            <p class="card-text">Chuẩn bị 3–5 file PDF bài báo thật của bạn vào thư mục <code>du-lieu/</code> hoặc dùng bộ abstract mẫu trong <code>demo/abstracts/</code> của buổi này trên repo khóa học. Sau đó kiểm tra:</p>
             <div class="terminal-container" style="margin-top: 8px;">
               <div class="terminal-body">
 <span class="terminal-prompt-sym">&gt;</span> Liệt kê các tài liệu nghiên cứu hiện có trong thư mục du-lieu/ để tôi kiểm tra.</div>
@@ -1525,7 +1525,7 @@ Tự cài đặt thư viện cần thiết (python-docx) nếu máy chưa có v�
                 <span class="terminal-tag">1 Câu Lệnh Tự Nhiên (Không Nhắc Tên Skill)</span>
                 <button class="btn-copy" onclick="copyPrompt('pActPaper2', this)">📋 Sao chép</button>
               </div>
-              <div class="terminal-body" id="pActPaper2"><span class="terminal-prompt-sym">&gt;</span> Phân tích và bóc tách bài báo trong du-lieu-mau/demo/bai-bao-so-02-demo-genai-hoc-thuat-2026.docx</div>
+              <div class="terminal-body" id="pActPaper2"><span class="terminal-prompt-sym">&gt;</span> Phân tích và bóc tách bài báo trong du-lieu/bai-bao-02-genai-hoc-thuat-nghiencuu-2026.docx</div>
             </div>
             <p class="card-text" style="margin-top: 10px;">Bạn chỉ gõ <strong>1 câu tự nhiên</strong>, không hề dặn lại 5 bước hay quy tắc chống bịa!</p>
           </div>
@@ -1669,7 +1669,7 @@ Tự cài đặt thư viện cần thiết (python-docx) nếu máy chưa có v�
       6: "Giải thích dòng description. Đặt câu hỏi tương tác: 'Nếu viết description mờ nhạt như: Skill tóm tắt thì chuyện gì xảy ra?' -> Claude sẽ không biết khi nào nên lôi ra dùng.",
       7: "Trình bày 2 cách kích hoạt: Gọi tự nhiên (khuyên dùng) và gọi đích danh. Cho học viên gõ thử câu lệnh kiểm tra danh mục skill.",
       8: "DỪNG LẠI Ở ĐÂY để nhấn mạnh Kỷ luật chống bịa: Với khoa học, thà để AI nói 'Tài liệu không đề cập' còn hơn để nó bịa số liệu hay trích dẫn giả mạo!",
-      9: "Bắt đầu demo GV: Mở file Word bài báo mẫu du-lieu-mau/demo/bai-bao-nghien-cuu-demo-chuyen-doi-so-ai-2026.docx. Chiếu số trang (khoảng 8 trang) và cấu trúc 7 phần cho cả lớp nhìn thấy. Sau đó chạy Lượt 1 cho lớp thấy AI trả lời chung chung chưa dùng được, tiếp tục chạy Lượt 2 ép theo bố cục học thuật.",
+      9: "Bắt đầu demo GV: Mở file Word bài báo mẫu du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx. Chiếu số trang (khoảng 8 trang) và cấu trúc 7 phần cho cả lớp nhìn thấy. Sau đó chạy Lượt 1 cho lớp thấy AI trả lời chung chung chưa dùng được, tiếp tục chạy Lượt 2 ép theo bố cục học thuật.",
       10: "Demo Lượt 3 bóc số liệu và Lượt 4 phát hiện Research Gap: Chỉ cho học viên thấy con số cỡ mẫu N = 356 bị chôn sâu ở Bảng 1 và Bảng 2. Tiếp đó bắt mâu thuẫn: Tóm tắt ghi 350 nhưng bảng ghi 356 (lệch 6 doanh nghiệp). Soi tiếp Research Gap: Nghiên cứu thiếu mẫu miền Trung (Đà Nẵng chỉ 8.4%).",
       11: "Chạy Lượt 5 để khóa suy đoán của AI: Thử bẫy hỏi 'Ngân sách chi cho AI hàng năm là bao nhiêu?'. AI phải trả lời 'Tài liệu không đề cập' vì bài báo không có con số tiền mặt. Đây là khoảnh khắc chứng minh Kỷ luật chống bịa!",
       12: "Khoảnh khắc chốt hạ: Chỉ lên bảng 5 lượt chat vừa làm và gõ prompt đóng gói toàn bộ vào file .claude/skills/phan-tich-bai-bao/SKILL.md.",
@@ -1680,7 +1680,7 @@ Tự cài đặt thư viện cần thiết (python-docx) nếu máy chưa có v�
       17: "Dùng skill academic-writing viết báo cáo ~1.200 từ chuẩn APA 7. Nhắc học viên chú ý các chỗ gắn nhãn [CẦN NGUỒN].",
       18: "Hướng dẫn xuất báo cáo ra file Word (.docx) chuẩn thể thức Việt Nam: Times New Roman 13, giãn dòng 1.5, lề 2-2-3-2 cm.",
       19: "Bật đồng hồ 25 phút thực hành tại lớp. Giảng viên và trợ giảng đi hỗ trợ học viên đóng gói skill xuat-word-luan-van.",
-      20: "Khoảnh khắc Aha Moment (Kích hoạt Skill trên Bài báo số 2): Giảng viên đưa file bài báo số 2 (du-lieu-mau/demo/bai-bao-so-02-demo-genai-hoc-thuat-2026.docx), chỉ gõ 1 câu tự nhiên: 'Phân tích và bóc tách bài báo...'. Cho lớp thấy Claude tự động 'Using skill: phan-tich-bai-bao' và trả về đủ 5 mục (N=412, R2=0.518, rủi ro liêm chính AIR beta=-0.215, hạn chế thiếu ngành y dược). Nhấn mạnh: Bài 1 mất 5 lượt, bài 2 chỉ mất 1 câu lệnh!",
+      20: "Khoảnh khắc Aha Moment (Kích hoạt Skill trên Bài báo số 2): Giảng viên đưa file bài báo số 2 (du-lieu/bai-bao-02-genai-hoc-thuat-nghiencuu-2026.docx), chỉ gõ 1 câu tự nhiên: 'Phân tích và bóc tách bài báo...'. Cho lớp thấy Claude tự động 'Using skill: phan-tich-bai-bao' và trả về đủ 5 mục (N=412, R2=0.518, rủi ro liêm chính AIR beta=-0.215, hạn chế thiếu ngành y dược). Nhấn mạnh: Bài 1 mất 5 lượt, bài 2 chỉ mất 1 câu lệnh!",
       21: "Chiếu bảng tra nhanh prompt và hướng dẫn xử lý sự cố (reload VS Code khi Claude chưa nhận skill mới).",
       22: "Tổng kết, điểm lại checklist 5 sản phẩm cầm về và giới thiệu Buổi 03: Phân tích dữ liệu khảo sát CSV với Cronbach's Alpha và Hồi quy."
     };

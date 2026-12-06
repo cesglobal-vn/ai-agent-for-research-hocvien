@@ -4,7 +4,7 @@
 >
 > **Làm lần lượt, không nhảy cóc.** Bước sau kế thừa trực tiếp kết quả của bước trước.
 >
-> **Chuẩn bị trước khi bắt đầu:** Mở VS Code, mở đúng thư mục dự án luận án đã dựng ở Buổi 1 (ví dụ `k3-research`), mở panel Claude Code. Chuẩn bị sẵn 3–5 file tài liệu/bài báo thật (PDF hoặc text) hoặc dùng bộ abstract mẫu trong thư mục `du-lieu-mau/`.
+> **Chuẩn bị trước khi bắt đầu:** Mở VS Code, mở đúng thư mục dự án luận án đã dựng ở Buổi 1 (ví dụ `k3-research`), mở panel Claude Code. Chuẩn bị sẵn 3–5 file tài liệu/bài báo thật (PDF hoặc text) hoặc dùng bộ abstract mẫu trong thư mục `demo/abstracts/` của buổi này trên repo khóa học.
 
 ---
 
@@ -249,10 +249,10 @@ Tôi quan tâm đến lĩnh vực [chuyển đổi số và ứng dụng AI tron
 ---
 
 **Bước 3. Chuẩn bị tài liệu thực tế**
-* Sao chép 3–5 file PDF/Word bài báo thật của bạn vào thư mục `du-lieu/` (hoặc dùng ngay bài báo nghiên cứu mẫu chuẩn do giảng viên chuẩn bị sẵn tại: `du-lieu-mau/demo/bai-bao-nghien-cuu-demo-chuyen-doi-so-ai-2026.docx`).
+* Sao chép 3–5 file PDF/Word bài báo thật của bạn vào thư mục `du-lieu/` (hoặc dùng ngay bài báo nghiên cứu mẫu do giảng viên chuẩn bị sẵn: tải file `demo/bai-bao-toan-van/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx` của buổi này trên repo khóa học rồi chép vào `du-lieu/`).
 * Gõ vào Claude Code để kiểm tra:
 ```text
-Liệt kê các tài liệu nghiên cứu hiện có trong thư mục du-lieu/ hoặc du-lieu-mau/demo/ để tôi kiểm tra danh sách nguồn đầu vào.
+Liệt kê các tài liệu nghiên cứu hiện có trong thư mục du-lieu/ để tôi kiểm tra danh sách nguồn đầu vào.
 ```
 
 ---
@@ -267,7 +267,7 @@ Khoảng trống nghiên cứu (Research Gap) không phải là "những gì tô
 **Bước 4. Đọc tài liệu: Bóc tách cái đã biết và cái còn bỏ ngỏ**
 Gõ vào Claude Code:
 ```text
-Dựa trên tài liệu bài báo trong du-lieu-mau/demo/bai-bao-nghien-cuu-demo-chuyen-doi-so-ai-2026.docx (hoặc thư mục du-lieu/ của tôi), hãy phân tích và cho tôi biết:
+Dựa trên tài liệu bài báo trong du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx (hoặc thư mục du-lieu/ của tôi), hãy phân tích và cho tôi biết:
 1. Những vấn đề nào ĐÃ CÓ BẰNG CHỨNG rõ ràng từ tài liệu?
 2. Những điểm nào CÒN BỎ NGỎ hoặc chưa có sự đồng thuận giữa các tác giả?
 

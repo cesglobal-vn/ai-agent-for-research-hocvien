@@ -4,7 +4,7 @@
 > - Mỗi phần gồm hai phần rõ rệt: **Lý thuyết** giúp bạn hiểu sâu bản chất và tư duy nghiên cứu (kèm ví von trực quan); **Thao tác** cung cấp các bước hành động cụ thể với prompt chuẩn mực (có cả bản Giảng viên chạy ngay và bản Học viên tự điền).
 > - **Làm tuần tự, không nhảy cóc:** Mỗi bước kế thừa trực tiếp kết quả của bước trước.
 > - **Chuẩn bị trước khi bắt đầu:** Mở VS Code, mở đúng thư mục dự án nghiên cứu/luận án của bạn (ví dụ `k3-research`), mở panel Claude Code (hoặc Terminal chạy `claude`).
-> - Bộ dữ liệu thực hành nằm tại: `du-lieu-mau/khao-sat/khao-sat-doi-moi-dnnvv.csv`.
+> - Bộ dữ liệu thực hành: file `khao-sat-doi-moi-dnnvv.csv` (tải ở `demo/khao-sat/` của buổi này trên repo khóa học, chép vào thư mục `du-lieu/` của dự án).
 
 ---
 
@@ -307,7 +307,7 @@ pip install markitdown
 
 #### Prompt P3 — Bản Giảng viên chạy ngay:
 ```
-Hãy kiểm tra xem công cụ markitdown đã sẵn sàng chưa. Sau đó, hãy dùng markitdown để chuyển đổi file tài liệu khảo cứu trong thư mục du-lieu-mau/ (file .docx hoặc .pdf) thành một file markdown lưu tại thu-muc-hien-tai với tên đúng chuẩn Super Rule (ví dụ: 02_tong-quan-tai-lieu.md).
+Hãy kiểm tra xem công cụ markitdown đã sẵn sàng chưa. Sau đó, hãy dùng markitdown để chuyển đổi file tài liệu khảo cứu trong thư mục du-lieu/ (file .docx hoặc .pdf) thành một file markdown lưu tại thu-muc-hien-tai với tên đúng chuẩn Super Rule (ví dụ: 02_tong-quan-tai-lieu.md).
 Sau khi chuyển đổi xong, hãy đọc file markdown đó và tóm tắt:
 1. Mục tiêu chính của tài liệu.
 2. Phương pháp nghiên cứu được đề cập.
@@ -336,7 +336,7 @@ Sau khi chuyển đổi xong, hãy đọc file markdown đó và tóm tắt:
   2. **Chia sẻ tri thức (Knowledge Sharing - KS):** 4 item (`KS1, KS2, KS3, KS4`) — Biến trung gian (Mediator).
   3. **Hiệu quả đổi mới (Innovation Performance - IP):** 4 item (`IP1, IP2, IP3, IP4`) — Biến phụ thuộc.
 - **Biến nhân khẩu học:** `gioi_tinh`, `nhom_tuoi`, `kinh_nghiem`, `quy_mo_dn`, `nganh`.
-- **Tập dữ liệu gốc:** `du-lieu-mau/khao-sat/khao-sat-doi-moi-dnnvv.csv` gồm **320 quan sát**.
+- **Tập dữ liệu gốc:** `khao-sat-doi-moi-dnnvv.csv` gồm **320 quan sát**.
 
 ```mermaid
 flowchart LR
@@ -351,7 +351,7 @@ flowchart LR
 
 #### Prompt P4:
 ```
-Hãy đọc file du-lieu-mau/khao-sat/khao-sat-doi-moi-dnnvv.csv:
+Hãy đọc file khao-sat-doi-moi-dnnvv.csv:
 1. In ra 5 dòng đầu tiên của dữ liệu.
 2. Cho biết tổng số dòng (quan sát) và tổng số cột.
 3. Liệt kê tên tất cả các cột và phân loại rạch ròi: Đâu là biến định danh/nhân khẩu học, đâu là các item thang đo Likert (thuộc khái niệm nào).
@@ -383,7 +383,7 @@ Phương pháp **Listwise Deletion (Loại bỏ theo dòng)**: Loại bỏ các 
 
 #### Prompt P5:
 ```
-Trên file dữ liệu du-lieu-mau/khao-sat/khao-sat-doi-moi-dnnvv.csv, hãy thực hiện quy trình kiểm tra chất lượng dữ liệu:
+Trên file dữ liệu khao-sat-doi-moi-dnnvv.csv, hãy thực hiện quy trình kiểm tra chất lượng dữ liệu:
 1. Đếm số ô trống (missing) trên từng cột và cho biết mã phiếu vi phạm.
 2. Quét các giá trị ngoài khoảng thang đo Likert [1, 5] ở tất cả 12 item, chỉ rõ mã phiếu (ID), tên cột và giá trị sai lệch.
 3. Kiểm tra các nhãn không nhất quán ở biến định danh hoặc dòng trùng lặp hoàn toàn.
