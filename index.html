@@ -1,81 +1,79 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prompt trên lớp - AI Agent for Research | CES Global</title>
-  <meta name="description" content="Toàn bộ prompt giảng viên gõ trên lớp khóa AI Agent for Research của CES Global, xếp theo từng buổi, có nút sao chép và đánh dấu đã làm.">
-  <link rel="icon" type="image/png" href="prompt-web/favicon-ces.png">
+  <title>Workbook AI Agent for Research | CES Global</title>
+  <meta name="description" content="Workbook học viên khóa AI Agent for Research của CES Global: lý thuyết, hướng dẫn từng bước và prompt thực hành cho 4 buổi học.">
+  <link rel="icon" type="image/png" href="web-hoc-vien/favicon-ces.png">
+  <script>
+    // Áp giao diện sáng/tối đã chọn trước khi vẽ trang để không bị nháy màu
+    try { var t = localStorage.getItem("ces-aafr-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700&display=swap">
-  <link rel="stylesheet" href="prompt-web/prompt-library-base-and-layout.css">
-  <link rel="stylesheet" href="prompt-web/prompt-library-cards-and-timeline.css">
+  <link rel="stylesheet" href="web-hoc-vien/workbook-theme-and-layout.css">
+  <link rel="stylesheet" href="web-hoc-vien/workbook-content-components.css">
 </head>
 <body>
-  <a class="skip-link" href="#noi-dung">Bỏ qua, tới danh sách prompt</a>
+  <a class="skip-link" href="#main">Bỏ qua, tới nội dung bài học</a>
 
   <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="https://expert.cesglobal.com.vn/" target="_blank" rel="noopener" aria-label="CES Global - trang khóa học AI Agent for Research">
-        <img src="prompt-web/logo-cesglobal.png" alt="CES Global" width="520" height="111">
-      </a>
-      <span class="brand-course">AI Agent for Research</span>
-      <label class="search" for="search-input">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.43 1.06-1.06-4.43-4.43A6.5 6.5 0 0 0 10.5 4Zm0 1.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
-        <input id="search-input" type="search" placeholder="Tìm prompt" autocomplete="off" aria-label="Tìm prompt">
-        <kbd class="search-kbd">Ctrl K</kbd>
-      </label>
-      <a class="icon-link" id="repo-link" href="#" target="_blank" rel="noopener" aria-label="Kho tài liệu khóa học trên GitHub" title="Kho tài liệu khóa học trên GitHub">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-      </a>
+    <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Mở danh sách buổi học" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z"/></svg>
+    </button>
+    <a class="brand" href="https://expert.cesglobal.com.vn/" target="_blank" rel="noopener" aria-label="CES Global - trang khóa học AI Agent for Research">
+      <img src="web-hoc-vien/logo-cesglobal.png" alt="CES Global" width="520" height="111">
+    </a>
+    <span class="brand-course">AI Agent for Research</span>
+    <div class="search" id="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.43 1.06-1.06-4.43-4.43A6.5 6.5 0 0 0 10.5 4Zm0 1.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
+      <input id="search-input" type="search" placeholder="Tìm bài học, prompt..." autocomplete="off" aria-label="Tìm trong workbook" aria-controls="search-results" aria-expanded="false">
+      <kbd>Ctrl K</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
     </div>
-    <nav class="session-chips" id="session-chips" aria-label="Chọn buổi"></nav>
+    <a class="icon-btn" id="repo-link" href="https://github.com/cesglobal-vn/ai-agent-for-research-hocvien" target="_blank" rel="noopener" aria-label="Kho tài liệu khóa học trên GitHub" title="Kho tài liệu khóa học trên GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+    </a>
+    <button type="button" class="icon-btn" id="theme-btn" aria-label="Chuyển giao diện sáng / tối" title="Chuyển giao diện sáng / tối">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm-1-5h2v3h-2V2Zm0 17h2v3h-2v-3ZM2 11h3v2H2v-2Zm17 0h3v2h-3v-2ZM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1Zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1ZM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4ZM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4Z"/></svg>
+    </button>
   </header>
 
-  <div class="shell">
-    <aside class="sidebar" aria-label="Các buổi học">
-      <p class="sidebar-label">Các buổi</p>
-      <ol class="session-nav" id="session-nav"></ol>
-      <p class="sidebar-note">Đánh dấu "Đã làm" được lưu ngay trên trình duyệt này, không gửi đi đâu.</p>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Danh sách buổi học">
+      <p class="side-title">Tài nguyên</p>
+      <a class="resource-link" href="https://github.com/cesglobal-vn/ai-agent-for-research-hocvien" target="_blank" rel="noopener">
+        <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7l2 2h7v14H4V4Zm2 4v10h12V8H6Z"/></svg></span>
+        <span><b>Kho tài liệu khóa học</b><small>Bài giảng, slide, file mẫu trên GitHub</small></span>
+      </a>
+      <button type="button" class="session-btn prompt-tab-btn" data-tab="kho-prompt">
+        <span class="session-num" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h9a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H8V3Zm-3 4h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v10h9V9H5Z"/></svg></span>
+        <span class="session-name">Kho prompt<small>Tất cả prompt của 4 buổi</small></span>
+      </button>
+      <p class="side-title">Lộ trình 4 buổi</p>
+      <ul class="session-list" id="session-list"></ul>
     </aside>
+    <div class="backdrop" id="backdrop" hidden></div>
 
-    <main id="noi-dung">
-      <section class="hero">
-        <div class="hero-text">
-          <p class="eyebrow" id="hero-eyebrow"></p>
-          <h1>Prompt trên lớp</h1>
-          <p class="hero-lead" id="hero-lead"></p>
-          <ol class="how-to">
-            <li><span>1</span>Bấm <b>Sao chép</b> ở prompt cần dùng</li>
-            <li><span>2</span>Dán vào Claude Code, điền chỗ <mark class="fill">[...]</mark> nếu có</li>
-            <li><span>3</span>Làm xong thì bấm <b>Đã làm</b></li>
-          </ol>
-        </div>
-        <div class="progress-card" aria-live="polite">
-          <p class="progress-label">Bạn đã làm</p>
-          <p class="progress-count"><span id="progress-done">0</span><span class="progress-total">/<span id="progress-total">0</span></span></p>
-          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-          <p class="progress-foot">prompt trong 4 buổi</p>
-        </div>
-      </section>
-
-      <p class="search-status" id="search-status" role="status"></p>
-      <div id="sessions"></div>
-      <div class="empty-state" id="empty-state" hidden>
-        <p class="empty-title">Không thấy prompt nào khớp "<span id="empty-query"></span>".</p>
-        <p>Thử từ khác, ví dụ: <button type="button" data-suggest="skill">skill</button> <button type="button" data-suggest="notion">notion</button> <button type="button" data-suggest="bài báo">bài báo</button></p>
-      </div>
+    <main class="main" id="main" tabindex="-1">
+      <div id="tabs"></div>
+      <footer class="footer">
+        <img src="web-hoc-vien/logo-cesglobal.png" alt="CES Global" width="520" height="111">
+        <p>Workbook học viên khóa AI Agent for Research. Bài giảng gốc, slide và file mẫu nằm trong <a href="https://github.com/cesglobal-vn/ai-agent-for-research-hocvien" target="_blank" rel="noopener">kho GitHub của khóa</a>.</p>
+      </footer>
     </main>
   </div>
 
-  <footer class="footer">
-    <img src="prompt-web/logo-cesglobal.png" alt="CES Global" width="520" height="111">
-    <p>Tổng hợp từ nhóm Zalo <span id="footer-class"></span>. Tài liệu đầy đủ từng buổi nằm trong <a id="footer-repo" href="#" target="_blank" rel="noopener">kho GitHub của khóa</a>.</p>
-  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="prompt-web/prompt-library-data.js"></script>
-  <script src="prompt-web/prompt-library-render.js"></script>
-  <script src="prompt-web/prompt-library-interactions.js"></script>
+  <script src="web-hoc-vien/noi-dung-buoi-01-thiet-lap-du-an.js"></script>
+  <script src="web-hoc-vien/noi-dung-buoi-02-skill.js"></script>
+  <script src="web-hoc-vien/noi-dung-buoi-03-quy-tac-mcp-du-lieu.js"></script>
+  <script src="web-hoc-vien/noi-dung-buoi-04-agent-team.js"></script>
+  <script src="web-hoc-vien/workbook-render-tabs-and-sidebar.js"></script>
+  <script src="web-hoc-vien/workbook-prompts-search-and-theme.js"></script>
 </body>
 </html>

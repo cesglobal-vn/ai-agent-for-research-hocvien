@@ -4,8 +4,8 @@
 >
 > **Bạn không cần biết lập trình.** Toàn bộ quy trình được module hóa theo từng buổi học thực chiến, có sẵn prompt tiếng Việt chuẩn mực để áp dụng ngay.
 
-> **Prompt trên lớp (mở là dùng ngay):** https://cesglobal-vn.github.io/ai-agent-for-research-hocvien/
-> Toàn bộ prompt giảng viên gõ trên lớp, xếp theo từng buổi, có nút sao chép và đánh dấu đã làm.
+> **Workbook học viên (mở là dùng ngay):** https://cesglobal-vn.github.io/ai-agent-for-research-hocvien/
+> Lý thuyết, hướng dẫn từng bước và prompt của cả 4 buổi; có mục Kho prompt để tra nhanh.
 
 <p align="center">
   <img alt="Tiếng Việt" src="https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-100%25%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-brightgreen">
@@ -66,8 +66,8 @@ ai-agent-for-research-hocvien/
 │       └── huong-dan-ebook/                   (Hướng dẫn viết sách/ebook học thuật)
 │
 ├── bo-skill/                                  (Bộ 10 Skill AI chuyên sâu cho NCKH)
-├── index.html                                 (Trang "Prompt trên lớp" cho học viên, chạy trên GitHub Pages)
-├── prompt-web/                                (Dữ liệu prompt, CSS, JS và logo của trang trên)
+├── index.html                                 (Workbook học viên, chạy trên GitHub Pages)
+├── web-hoc-vien/                              (Nội dung 4 buổi, CSS, JS và logo của workbook)
 └── README.md                                  (Bản đồ chỉ dẫn toàn khóa học)
 ```
 
