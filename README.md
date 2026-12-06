@@ -63,8 +63,7 @@ ai-agent-for-research-hocvien/
 │       └── huong-dan-ebook/                   (Hướng dẫn viết sách/ebook học thuật)
 │
 ├── bo-skill/                                  (Bộ 10 Skill AI chuyên sâu cho NCKH)
-├── README.md                                  (Bản đồ chỉ dẫn toàn khóa học)
-└── _backup/                                   (Lưu trữ an toàn 100% dữ liệu lịch sử)
+└── README.md                                  (Bản đồ chỉ dẫn toàn khóa học)
 ```
 
 ---
