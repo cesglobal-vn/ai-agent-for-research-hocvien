@@ -1,0 +1,200 @@
+/*
+ * Giao diện slide dùng chung cho các buổi khóa AI Agent for Research.
+ * Kiểu "giấy kẻ ô": nền kem có lưới mờ, chữ serif xanh dương, nhãn chữ đơn cách in hoa, thẻ viền mảnh,
+ * một thẻ nổi bật tô đặc, thanh chương ở chân trang, logo CES chìm. Khung vẽ cố định 1600x900, tự co theo màn hình.
+ */
+@import url("slide-prompt-command-and-skill-build.css");
+
+:root {
+  --paper: #f3efe5;
+  --paper-2: #ebe6d8;
+  --grid: rgba(40, 70, 200, 0.075);
+  --ink: #1f3ad6;          /* xanh chủ đạo: tiêu đề, viền, nhãn */
+  --ink-deep: #172a8f;     /* xanh đậm cho chữ nhấn */
+  --ink-soft: #4b5ba8;     /* chữ phụ */
+  --text: #23263a;         /* chữ thân bài: đen than, tách khỏi màu xanh của tiêu đề */
+  --text-2: #4a4f66;       /* chữ dẫn dưới tiêu đề */
+  --ink-faint: rgba(31, 58, 214, 0.35);
+  --solid: #1736e0;        /* nền thẻ nổi bật */
+  --hl: rgba(31, 58, 214, 0.16); /* bôi nền chữ */
+  --gold: #d9932f;
+  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
+  --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --w: 1600px;
+  --h: 900px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1d22; }
+body { font-family: var(--font-sans); color: var(--text); -webkit-font-smoothing: antialiased; }
+button { font: inherit; }
+
+/* Sân khấu 16:9, co giãn vừa màn hình */
+.stage { position: fixed; inset: 0; overflow: hidden; }
+.deck { position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--h); transform-origin: center center; transform: translate(-50%, -50%); }
+.slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column; padding: 34px 64px 30px;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--paper);
+  overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .35s ease, visibility 0s linear .35s;
+}
+.slide.active { visibility: visible; opacity: 1; transition: opacity .35s ease; z-index: 1; }
+.slide::before { /* logo CES chìm */
+  content: ""; position: absolute; left: 50%; top: 52%; width: 1100px; height: 236px; transform: translate(-50%, -50%) rotate(-18deg);
+  background: url("../web-hoc-vien/logo-cesglobal.png") center / contain no-repeat; opacity: .035; filter: saturate(.6); pointer-events: none;
+}
+.slide > * { position: relative; }
+
+/* Đầu trang: nhãn khóa bên trái, tên buổi bên phải, gạch mảnh */
+.s-top {
+  display: flex; justify-content: space-between; gap: 24px; padding: 10px 0 12px; border-top: 1.5px solid var(--ink);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); opacity: .75;
+}
+.s-top span:last-child { text-align: right; }
+
+/* Tiêu đề */
+/* Phân cấp chữ: nhãn nhỏ (mono, nhạt) > tiêu đề lớn (serif xanh) > chữ dẫn (sans, xám đậm) > thân bài (sans, đen than) */
+.s-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin: 10px 0 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink); opacity: .7; margin: 0 0 12px; }
+.s-head h1, .s-head h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; color: var(--ink); letter-spacing: -.01em; }
+.s-head h2 { font-size: 68px; line-height: 1.28; padding-bottom: 6px; } /* giãn đủ cho dấu tiếng Việt chồng hai tầng */
+.lead { margin: 10px 0 0; font-size: 22px; line-height: 1.5; color: var(--text-2); max-width: 1150px; }
+.tag-box {
+  flex: none; margin-top: 44px; padding: 9px 14px; border: 1.5px solid var(--ink);
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.rule { height: 0; border-top: 1.5px solid var(--ink); margin: 2px 0 26px; }
+
+/* Thân trang */
+.s-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+.s-body p { margin: 0; font-size: 19px; line-height: 1.65; color: var(--text); }
+.mono { font-family: var(--font-mono); }
+code { font-family: var(--font-mono); font-size: .86em; color: var(--ink); background: var(--hl); padding: 1px 6px; }
+b, strong { color: var(--ink); font-weight: 600; }
+.s-body p + p { margin-top: 4px; }
+mark { background: var(--hl); color: var(--ink); padding: 0 4px; }
+
+/* Ghi chú giảng viên viết trong trang: luôn ẩn, chỉ hiện ở khung ghi chú (phím N) */
+.speaker-note { display: none !important; }
+
+/* Lưới thẻ; thêm class "fill" để lưới giãn hết chiều cao còn lại của trang */
+.grid { display: grid; gap: 16px; }
+.fill { flex: 1; min-height: 0; }
+/* Hàng không co nhỏ hơn nội dung: nội dung quá dài sẽ lộ ra thành tràn trang, không âm thầm đè khối bên dưới */
+.grid.fill { grid-auto-rows: minmax(min-content, 1fr); }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.card { border: 1.5px solid var(--ink); padding: 22px 26px 24px; background: rgba(243, 239, 229, 0.72); }
+.card .label { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); opacity: .7; margin: 0 0 12px; }
+.card h3 { margin: 0 0 14px; font-family: var(--font-serif); font-weight: 400; font-size: 33px; line-height: 1.32; color: var(--ink); }
+.card p, .card li { font-size: 18px; line-height: 1.6; color: var(--text); }
+.card ul { margin: 0; padding-left: 20px; }
+.card li + li { margin-top: 8px; }
+.card li::marker { color: var(--ink); }
+.card.solid { background: var(--solid); border-color: var(--solid); }
+.card.solid .label, .card.solid h3, .card.solid b, .card.solid li::marker { color: #fff; }
+.card.solid .label { opacity: .75; }
+.card.solid p, .card.solid li { color: rgba(255, 255, 255, .86); }
+.card.solid code { background: rgba(255, 255, 255, .18); color: #fff; }
+.card.solid .steps li { color: rgba(255, 255, 255, .86); }
+.card.solid .steps li::before { color: #fff; border-color: #fff; }
+.card .steps { margin-top: 4px; }
+.card .steps + p { margin-top: 14px; }
+.card.dashed { border-style: dashed; }
+/* Lưới 4 cột: thẻ hẹp nên chữ nhỏ hơn một bậc */
+.g4 .card { padding: 20px 22px 22px; }
+.g4 .card h3 { font-size: 27px; margin-bottom: 10px; }
+.g4 .card p:not(.label), .g4 .card li { font-size: 17px; line-height: 1.55; }
+
+/* Danh sách đánh số kiểu sổ tay */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 12px; }
+.steps li { counter-increment: s; position: relative; padding-left: 56px; font-size: 19px; line-height: 1.55; color: var(--text); }
+.steps li::before {
+  content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 2px; width: 36px;
+  font-family: var(--font-mono); font-size: 15px; letter-spacing: .1em; color: var(--ink); border-bottom: 1.5px solid var(--ink); padding-bottom: 1px;
+}
+
+/* Bảng */
+.table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.table th { text-align: left; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); border-bottom: 1.5px solid var(--ink); padding: 8px 12px; }
+.table td { border-bottom: 1px solid var(--ink-faint); padding: 10px 12px; vertical-align: top; line-height: 1.45; color: var(--text); }
+.table tr.hl td { background: var(--hl); }
+
+/* Ô prompt, ô lệnh và khung SKILL.md: xem slide-prompt-command-and-skill-build.css */
+
+/* Câu trích, ghi chú */
+.quote { font-family: var(--font-serif); font-style: italic; font-size: 26px; line-height: 1.4; color: var(--ink); border-left: 3px solid var(--ink); padding: 4px 0 4px 22px; }
+.note { border-left: 3px solid var(--gold); background: rgba(217, 147, 47, .1); padding: 12px 18px; font-size: 18px; line-height: 1.55; color: var(--text); }
+.note b { color: #8a5412; }
+
+/* Chân trang: "Cầm về", thanh chương, số trang */
+.s-foot { margin-top: 14px; border-top: 1.5px solid var(--ink); padding-top: 12px; }
+.take { display: flex; align-items: baseline; gap: 16px; font-size: 20px; color: var(--text); margin-bottom: 12px; }
+.take .mono { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.chapters { display: flex; gap: 6px; flex-wrap: wrap; }
+.chapters button {
+  cursor: pointer; border: 1px solid var(--ink-faint); background: transparent; color: var(--ink-soft); padding: 5px 11px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; transition: background .2s, color .2s, transform .1s;
+}
+.chapters button:hover { border-color: var(--ink); color: var(--ink); }
+.chapters button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chapters button:active { transform: scale(.95); }
+.page-no { font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; color: var(--ink); white-space: nowrap; }
+
+/* Trang bìa */
+.slide.cover .s-body { justify-content: center; gap: 26px; }
+.cover h1 { font-family: var(--font-serif); font-weight: 400; font-size: 84px; line-height: 1.24; padding-bottom: 8px; color: var(--ink); margin: 0; letter-spacing: -.015em; }
+.cover .lead { font-size: 24px; }
+.cover-meta { display: flex; gap: 28px; font-family: var(--font-mono); font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+
+/* Hiệu ứng: các khối chạy lên lần lượt khi vào trang */
+.slide.active .reveal { animation: rise .55s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* Khối bấm mới hiện (data-step): giữ chỗ sẵn để bố cục không nhảy, bấm thì trồi lên */
+.slide [data-step] { opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .4s ease, transform .45s cubic-bezier(.2, .7, .2, 1); }
+.slide [data-step].shown { opacity: 1; transform: none; pointer-events: auto; }
+.card { transition: transform .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--ink-faint); }
+
+/* Nút chuyển trang hai rìa, thanh tiến độ */
+.edge {
+  position: fixed; top: 50%; z-index: 10; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; cursor: pointer;
+  border: 1.5px solid var(--ink); background: rgba(243, 239, 229, .9); color: var(--ink); font-family: var(--font-mono); font-size: 18px;
+  opacity: .35; transition: opacity .2s, transform .1s, background .2s;
+}
+.edge:hover { opacity: 1; }
+.edge:active { transform: scale(.92); background: var(--ink); color: #fff; }
+.edge.prev { left: 14px; }
+.edge.next { right: 14px; }
+.progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--ink); z-index: 10; transition: width .35s ease; }
+
+/* Ghi chú giảng viên (phím N) và tổng quan (phím O) */
+.notes {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20; width: min(900px, 92vw);
+  background: #fffdf6; border: 1.5px solid var(--ink); padding: 14px 18px; font-size: 16px; line-height: 1.55; color: var(--ink-deep);
+  box-shadow: 8px 8px 0 var(--ink-faint);
+}
+.notes b { font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.overview { position: fixed; inset: 0; z-index: 30; overflow-y: auto; background: rgba(23, 42, 143, .92); padding: 40px; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; max-width: 1400px; margin: 0 auto; }
+.overview button {
+  text-align: left; cursor: pointer; background: var(--paper); border: 0; padding: 14px 16px; color: var(--ink);
+  font-family: var(--font-serif); font-size: 18px; line-height: 1.3; transition: transform .15s;
+}
+.overview button small { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; margin-bottom: 6px; }
+.overview button:hover { transform: translateY(-3px); }
+.overview button.on { outline: 3px solid var(--gold); }
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.active { transition: none; }
+  .slide.active .reveal { animation: none; }
+}
+
+/* Khoảng cách giữa các khối xếp chồng trong một cột */
+.stack { display: flex; flex-direction: column; gap: 18px; }

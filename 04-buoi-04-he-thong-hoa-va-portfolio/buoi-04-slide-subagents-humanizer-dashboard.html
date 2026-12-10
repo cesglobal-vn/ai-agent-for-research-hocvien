@@ -1,1889 +1,1434 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Khóa Học AI Cho Nghiên Cứu (K3) - Buổi 04: Subagents, Humanizer & Dashboard Luận Án | CES Global</title>
-  
-  <style>
-    /* ==========================================================================
-       FONT MANDATE: 100% Times New Roman theo quy chuẩn toàn cục bắt buộc
-       Monospace chỉ áp dụng cho khối Code, Terminal, Prompt và Timer.
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Times New Roman', Times, serif !important;
-    }
-
-    code, pre, .font-mono, .terminal-code, .timer-digits-text {
-      font-family: Consolas, 'Courier New', 'JetBrains Mono', monospace !important;
-    }
-
-    :root {
-      /* Theme Canvas (Executive Academic Dark) */
-      --canvas-bg: #070b14;
-      --surface-base: #0d1527;
-      --surface-card: rgba(18, 29, 53, 0.88);
-      --surface-card-hover: rgba(26, 42, 77, 0.98);
-      --surface-glass: rgba(15, 23, 42, 0.85);
-      --terminal-bg: #050811;
-
-      /* Borders & Shadows */
-      --border-subtle: #1e2c4f;
-      --border-medium: #314878;
-      --border-highlight: #38bdf8;
-      --shadow-elevation: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.08);
-      --shadow-card: 0 6px 20px -2px rgba(0, 0, 0, 0.4);
-
-      /* Typography Colors */
-      --text-main: #f8fafc;
-      --text-body: #cbd5e1;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --text-white: #ffffff;
-
-      /* Vibrant Academic Accent Colors */
-      --brand-blue: #38bdf8;
-      --brand-blue-glow: rgba(56, 189, 248, 0.25);
-      --brand-blue-deep: #0284c7;
-      --brand-gold: #f59e0b;
-      --brand-gold-glow: rgba(245, 158, 11, 0.25);
-      --brand-emerald: #10b981;
-      --brand-rose: #f43f5e;
-      --brand-purple: #c084fc;
-
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --radius-xl: 20px;
-      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Light Theme Switcher */
-    body.light-theme {
-      --canvas-bg: #f8fafc;
-      --surface-base: #ffffff;
-      --surface-card: rgba(255, 255, 255, 0.95);
-      --surface-card-hover: #ffffff;
-      --surface-glass: rgba(255, 255, 255, 0.9);
-      --terminal-bg: #0f172a;
-
-      --border-subtle: #e2e8f0;
-      --border-medium: #cbd5e1;
-      --border-highlight: #0284c7;
-      --shadow-elevation: 0 16px 36px -8px rgba(15, 23, 42, 0.12);
-      --shadow-card: 0 4px 14px -2px rgba(15, 23, 42, 0.06);
-
-      --text-main: #0f172a;
-      --text-body: #334155;
-      --text-muted: #64748b;
-      --text-dim: #94a3b8;
-      --text-white: #ffffff;
-
-      --brand-blue: #0284c7;
-      --brand-blue-glow: rgba(2, 132, 199, 0.15);
-      --brand-blue-deep: #0369a1;
-      --brand-gold: #d97706;
-      --brand-gold-glow: rgba(217, 119, 6, 0.15);
-      --brand-emerald: #059669;
-      --brand-rose: #e11d48;
-      --brand-purple: #7c3aed;
-    }
-
-    body {
-      background-color: var(--canvas-bg);
-      color: var(--text-main);
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.5;
-      position: relative;
-    }
-
-    /* Ambient Dynamic Mesh Canvas */
-    .ambient-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background: 
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 85% 20%, rgba(192, 132, 252, 0.07) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 55%),
-        linear-gradient(180deg, rgba(7, 11, 20, 0.95) 0%, var(--canvas-bg) 100%);
-      transition: background 0.4s ease;
-    }
-
-    body.light-theme .ambient-canvas {
-      background: 
-        radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(217, 119, 6, 0.04) 0%, transparent 55%),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    }
-
-    /* TOP FLOATING NAVIGATION BAR */
-    .top-navbar {
-      position: relative;
-      z-index: 50;
-      height: 56px;
-      background: var(--surface-glass);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 32px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    }
-
-    .brand-section {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .ces-logo-badge {
-      background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: bold;
-      padding: 4px 12px;
-      border-radius: var(--radius-sm);
-      letter-spacing: 0.08em;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
-    }
-
-    .course-breadcrumb {
-      font-size: 0.96rem;
-      font-weight: bold;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .session-chip {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--brand-blue);
-      font-size: 0.82rem;
-      font-weight: bold;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-highlight);
-    }
-
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .slide-badge {
-      background: var(--surface-base);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      font-weight: bold;
-      font-size: 0.88rem;
-      padding: 4px 14px;
-      border-radius: 999px;
-    }
-
-    .nav-buttons-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-icon-keynote {
-      background: var(--surface-base);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-body);
-      font-size: 0.88rem;
-      font-weight: bold;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: var(--transition);
-    }
-
-    .btn-icon-keynote:hover {
-      background: var(--border-subtle);
-      color: var(--brand-blue);
-      border-color: var(--border-highlight);
-    }
-
-    .btn-keynote-primary {
-      background: var(--brand-blue-deep);
-      color: #ffffff;
-      border: 1px solid var(--brand-blue);
-    }
-
-    .btn-keynote-primary:hover {
-      background: var(--brand-blue);
-      color: #070b14;
-    }
-
-    /* SLIDE STACK & PRESENTATION STAGE */
-    .presentation-stage {
-      position: relative;
-      z-index: 10;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 40px;
-      perspective: 1200px;
-    }
-
-    .slide-deck {
-      position: relative;
-      width: 100%;
-      max-width: 1400px;
-      height: 100%;
-      max-height: 820px;
-      display: flex;
-    }
-
-    .slide-panel {
-      position: absolute;
-      inset: 0;
-      background: var(--surface-card);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 40px 48px;
-      box-shadow: var(--shadow-elevation);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(20px) scale(0.985);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-
-    .slide-panel.active-slide {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0) scale(1);
-    }
-
-    /* SLIDE HEADER & TYPOGRAPHY */
-    .slide-header {
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-
-    .slide-tag {
-      font-size: 0.82rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--brand-blue);
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-
-    .slide-tag.gold { color: var(--brand-gold); }
-    .slide-tag.emerald { color: var(--brand-emerald); }
-    .slide-tag.rose { color: var(--brand-rose); }
-    .slide-tag.purple { color: var(--brand-purple); }
-
-    .slide-title {
-      font-size: 2.0rem;
-      font-weight: bold;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
-
-    .slide-subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .slide-content-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* GRID LAYOUTS */
-    .grid-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .grid-3col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .grid-4col {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    /* EXECUTIVE CARDS */
-    .academic-card {
-      background: var(--surface-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .academic-card:hover {
-      border-color: var(--border-medium);
-      box-shadow: var(--shadow-card);
-      transform: translateY(-2px);
-    }
-
-    .card-badge {
-      align-self: flex-start;
-      font-size: 0.76rem;
-      font-weight: bold;
-      padding: 2px 8px;
-      border-radius: var(--radius-sm);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .badge-blue { background: rgba(56, 189, 248, 0.15); color: var(--brand-blue); }
-    .badge-gold { background: rgba(245, 158, 11, 0.15); color: var(--brand-gold); }
-    .badge-emerald { background: rgba(16, 185, 129, 0.15); color: var(--brand-emerald); }
-    .badge-rose { background: rgba(244, 63, 94, 0.15); color: var(--brand-rose); }
-    .badge-purple { background: rgba(192, 132, 252, 0.15); color: var(--brand-purple); }
-
-    .card-title {
-      font-size: 1.18rem;
-      font-weight: bold;
-      color: var(--text-main);
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-
-    .card-text {
-      font-size: 0.94rem;
-      color: var(--text-body);
-      line-height: 1.5;
-    }
-
-    /* ACADEMIC DATA TABLES */
-    .table-academic {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-      margin: 6px 0;
-    }
-
-    .table-academic th, .table-academic td {
-      padding: 9px 12px;
-      border: 1px solid var(--border-subtle);
-      text-align: left;
-    }
-
-    .table-academic th {
-      background: rgba(30, 44, 79, 0.6);
-      color: var(--brand-blue);
-      font-weight: bold;
-      font-size: 0.92rem;
-    }
-
-    body.light-theme .table-academic th {
-      background: #eff6ff;
-      color: #0369a1;
-    }
-
-    .table-academic tr:hover td {
-      background: rgba(56, 189, 248, 0.04);
-    }
-
-    .table-academic .col-center { text-align: center; }
-    .table-academic .col-right { text-align: right; }
-
-    /* PROMPT TERMINAL BOX WITH 1-CLICK COPY */
-    .prompt-terminal {
-      background: var(--terminal-bg);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-    }
-
-    .terminal-header {
-      background: rgba(15, 23, 42, 0.95);
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .terminal-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .terminal-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .dot-red { background: #ef4444; }
-    .dot-yellow { background: #f59e0b; }
-    .dot-green { background: #10b981; }
-
-    .terminal-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: bold;
-    }
-
-    .btn-copy-prompt {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid var(--border-highlight);
-      color: var(--brand-blue);
-      font-size: 0.78rem;
-      font-weight: bold;
-      padding: 3px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .btn-copy-prompt:hover {
-      background: var(--brand-blue);
-      color: #070b14;
-    }
-
-    .terminal-body {
-      padding: 14px 18px;
-      overflow-x: auto;
-      max-height: 240px;
-    }
-
-    .terminal-code {
-      font-size: 0.88rem;
-      color: #38bdf8;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    body.light-theme .terminal-code {
-      color: #0284c7;
-    }
-
-    /* COMPARE BOX (BEFORE / AFTER) */
-    .compare-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .compare-box {
-      border-radius: var(--radius-md);
-      padding: 18px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .compare-bad {
-      background: rgba(244, 63, 94, 0.05);
-      border-color: rgba(244, 63, 94, 0.3);
-    }
-
-    .compare-good {
-      background: rgba(16, 185, 129, 0.05);
-      border-color: rgba(16, 185, 129, 0.3);
-    }
-
-    .compare-header {
-      font-size: 0.96rem;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .compare-bad .compare-header { color: var(--brand-rose); }
-    .compare-good .compare-header { color: var(--brand-emerald); }
-
-    /* PRACTICAL COUNTDOWN TIMER */
-    .timer-container {
-      background: var(--surface-base);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .timer-digits-text {
-      font-size: 4.2rem;
-      font-weight: bold;
-      color: var(--brand-gold);
-      letter-spacing: 0.08em;
-      text-shadow: 0 0 24px var(--brand-gold-glow);
-    }
-
-    /* BOTTOM PROGRESS BAR */
-    .bottom-bar {
-      height: 4px;
-      background: var(--border-subtle);
-      width: 100%;
-      position: relative;
-      z-index: 50;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 50%, #f59e0b 100%);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    /* OVERVIEW MODAL */
-    .overview-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 17, 0.95);
-      backdrop-filter: blur(20px);
-      z-index: 100;
-      padding: 40px;
-      display: none;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-
-    .overview-modal.active { display: flex; }
-
-    .overview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .overview-card {
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .overview-card:hover {
-      border-color: var(--brand-blue);
-      transform: scale(1.02);
-    }
-
-    .overview-card.current {
-      border-color: var(--brand-blue);
-      box-shadow: 0 0 16px var(--brand-blue-glow);
-    }
-
-    .overview-num {
-      font-size: 0.78rem;
-      font-weight: bold;
-      color: var(--brand-blue);
-    }
-
-    .overview-title {
-      font-size: 0.92rem;
-      font-weight: bold;
-      color: var(--text-main);
-    }
-
-    /* SPEAKER NOTES DRAWER */
-    .speaker-drawer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 240px;
-      background: var(--surface-glass);
-      backdrop-filter: blur(24px);
-      border-top: 1px solid var(--border-highlight);
-      z-index: 80;
-      padding: 20px 40px;
-      box-shadow: 0 -8px 24px rgba(0,0,0,0.6);
-      transform: translateY(100%);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .speaker-drawer.active { transform: translateY(0); }
-
-    .speaker-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-      font-weight: bold;
-      color: var(--brand-blue);
-    }
-
-    .speaker-body {
-      font-size: 0.94rem;
-      color: var(--text-body);
-      line-height: 1.6;
-      overflow-y: auto;
-    }
-
-    /* TOAST NOTIFICATION */
-    .toast-notification {
-      position: fixed;
-      bottom: 24px;
-      right: 32px;
-      background: var(--surface-card);
-      border: 1px solid var(--brand-blue);
-      color: var(--brand-blue);
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: bold;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      gap: 8px;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buổi 04: Agent Team và Agent Office cho nhà nghiên cứu | AI Agent for Research - CES Global</title>
+  <link rel="icon" type="image/png" href="../web-hoc-vien/favicon-ces.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="../slide-chung/slide-blueprint-theme.css">
 </head>
 <body>
+<div class="stage">
+<main class="deck" data-course="AI for Research / Buổi 04" data-session-title="Agent Team và Agent Office cho nhà nghiên cứu">
 
-  <div class="ambient-canvas"></div>
-
-  <!-- TOP NAVBAR -->
-  <header class="top-navbar">
-    <div class="brand-section">
-      <span class="ces-logo-badge">CES GLOBAL</span>
-      <span class="course-breadcrumb">K3 NCKH & Luận Án Tiến Sĩ <span style="color: var(--text-dim)">/</span></span>
-      <span class="session-chip">Buổi 04: Subagents & Dashboard Artifact</span>
+  <!-- Trang 1: bìa -->
+  <section class="slide cover" data-chapter="I. Mở đầu" data-title="Bìa buổi 04">
+    <div class="s-body">
+      <p class="eyebrow">Chương trình đào tạo NCKH và luận án tiến sĩ</p>
+      <h1>Agent Team và Agent Office<br>cho nhà nghiên cứu</h1>
+      <p class="lead">Buổi 04: từ một trợ lý duy nhất đến đội agent nghiên cứu cá nhân, chạy song song.</p>
+      <div class="grid g4">
+        <div class="card"><p class="label">Subagent</p><p>5 subagent đọc song song 5 bài báo</p></div>
+        <div class="card"><p class="label">Agent Team</p><p>Đội agent chuyên trách, ghi rõ model và effort</p></div>
+        <div class="card"><p class="label">Agent Office</p><p>Văn phòng 3D để nhìn đội agent làm việc</p></div>
+        <div class="card solid"><p class="label">Hoàn thiện và bảo vệ</p><p>Rà văn phong, làm sạch ký tự ẩn, câu hỏi phản biện</p></div>
+      </div>
+      <div class="cover-meta"><span>Giảng viên: Lưu Tuấn Anh</span><span>CES Global - Trung tâm đào tạo và ứng dụng công nghệ</span></div>
     </div>
+    <aside class="speaker-note">Chào mừng Thầy Cô và các bạn học viên đến với Buổi 04, buổi cuối của khóa học. Ba buổi trước chúng ta làm việc với một trợ lý duy nhất. Hôm nay chia việc cho nhiều agent: subagent đọc song song, agent chuyên trách, Agent Team và Agent Office. Cuối buổi dùng chính đội đó để hoàn thiện bản thảo và chuẩn bị bảo vệ trước hội đồng.</aside>
+  </section>
 
-    <div class="nav-status">
-      <span class="slide-badge" id="slideBadge">Slide 01 / 24</span>
-      <div class="nav-buttons-group">
-        <button class="btn-icon-keynote" id="btnPrev" title="Slide trước (Phím Mũi tên trái)">◀ Trước</button>
-        <button class="btn-icon-keynote btn-keynote-primary" id="btnNext" title="Slide tiếp theo (Phím Mũi tên phải)">Tiếp ▶</button>
-        <button class="btn-icon-keynote" id="btnOverview" title="Tổng quan slide (Phím O)">📑 Mục Lục [O]</button>
-        <button class="btn-icon-keynote" id="btnNotes" title="Ghi chú Giảng viên (Phím N)">🎙️ Ghi Chú [N]</button>
-        <button class="btn-icon-keynote" id="btnTheme" title="Đổi màu nền Sáng/Tối (Phím T)">🌓 [T]</button>
-        <button class="btn-icon-keynote" id="btnFullscreen" title="Toàn màn hình (Phím F)">⛶ [F]</button>
+  <!-- Trang 2: mục tiêu -->
+  <section class="slide" data-chapter="I. Mở đầu" data-title="Bốn việc làm được sau buổi này">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Mục tiêu buổi học</p>
+        <h2>Bốn việc làm được sau buổi này</h2>
+        <p class="lead">Ba buổi trước bạn làm với một trợ lý. Buổi này chia việc cho nhiều agent, mỗi agent một vai.</p>
+      </div>
+      <span class="tag-box">4 năng lực</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card"><p class="label">01 / Khái niệm</p><h3>Gọi đúng tên 4 khái niệm</h3><p>Phân biệt Workflow, Agent, Subagent và Agent Team. Biết việc nào giao cho loại nào, việc nào giữ lại tự làm cùng Claude.</p></div>
+        <div class="card"><p class="label">02 / Subagent</p><h3>Cho subagent đọc song song</h3><p>5 subagent đọc 5 bài báo cùng lúc, gom kết quả về một file Word. Thêm subagent lập ma trận lý thuyết và kiểm toán số liệu.</p></div>
+        <div class="card solid"><p class="label">03 / Đội agent</p><h3>Dựng đội agent và Agent Office</h3><p>Tạo agent chuyên trách (phân tích số liệu, viết học thuật, phản biện), vẽ sơ đồ đội có model và effort, dựng văn phòng 3D để nhìn đội làm việc.</p></div>
+        <div class="card"><p class="label">04 / Về đích</p><h3>Hoàn thiện và bảo vệ</h3><p>Rà văn phong với humanizer và vn-humanize, làm sạch ký tự ẩn, soạn bộ câu hỏi phản biện của hội đồng và câu trả lời mẫu.</p></div>
       </div>
     </div>
-  </header>
+    <p class="take"><span class="mono">Cầm về</span><span>Đội agent cho đề tài, Agent Office, bản thảo đã rà soát, bộ câu hỏi phản biện và <b>quy trình nghiên cứu cá nhân</b>.</span></p>
+    <aside class="speaker-note">Điểm qua 4 việc học viên làm được sau buổi. Nhấn mạnh sản phẩm mang về: đội agent chuyên trách cho đề tài, Agent Office để theo dõi đội, bản thảo đã rà văn phong và sạch ký tự ẩn, bộ câu hỏi phản biện dự kiến và quy trình nghiên cứu cá nhân với AI Agent.</aside>
+  </section>
 
-  <!-- PRESENTATION STAGE -->
-  <main class="presentation-stage">
-    <div class="slide-deck">
+  <!-- Trang 3: mạch buổi học -->
+  <section class="slide" data-chapter="I. Mở đầu" data-title="Mạch của buổi học">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Lộ trình trong buổi</p>
+        <h2>Mạch của buổi học</h2>
+        <p class="lead">Làm theo thứ tự, đừng nhảy cóc: chặng sau dựng trên kết quả của chặng trước.</p>
+      </div>
+      <span class="tag-box">9 chặng</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g3 fill">
+        <div class="card"><p class="label">01 / Phần 1</p><h3>Phân biệt 4 khái niệm</h3></div>
+        <div class="card"><p class="label">02 / Phần 2-3</p><h3>Subagent đọc 5 bài báo</h3></div>
+        <div class="card"><p class="label">03 / Phần 4</p><h3>Agent chuyên trách</h3></div>
+        <div class="card solid"><p class="label">04 / Phần 5</p><h3>Agent Team</h3></div>
+        <div class="card"><p class="label">05 / Phần 6</p><h3>Agent Office</h3></div>
+        <div class="card"><p class="label">06 / Phần 7</p><h3>Rà văn phong</h3></div>
+        <div class="card"><p class="label">07 / Phần 7</p><h3>Làm sạch ký tự ẩn</h3></div>
+        <div class="card"><p class="label">08 / Phần 8</p><h3>Câu hỏi phản biện</h3></div>
+        <div class="card"><p class="label">09 / Phần 9</p><h3>Quy trình cá nhân</h3></div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Agent Office dựng từ sơ đồ đội ở Phần 5; câu hỏi phản biện ở Phần 8 dùng agent phản biện tạo ở Phần 4.</span></p>
+    <aside class="speaker-note">Giới thiệu 9 chặng của buổi, số Phần khớp với web học viên để học viên dò theo. Nhắc làm đúng thứ tự: Agent Office ở Phần 6 dựng từ sơ đồ đội ở Phần 5; câu hỏi phản biện ở Phần 8 dùng agent phản biện tạo ở Phần 4.</aside>
+  </section>
 
-      <!-- SLIDE 01: COVER -->
-      <section class="slide-panel active-slide" data-slide="1" data-notes="Chào mừng Thầy Cô và các bạn học viên đến với Buổi 04 - Buổi chốt hạ và đỉnh cao nhất của khóa K3. Hôm nay chúng ta chuyển từ tư duy chat đơn lẻ sang kiến trúc Multi-Agent (Master - Worker), bóc tách và khử sạch văn phong robot bằng skill humanizer, tẩy rác ký tự ẩn, sinh Dashboard dữ liệu tương tác để bảo vệ luận án!">
-        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 20px;">
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <span class="card-badge badge-blue">Chương Trình Đào Tạo Đỉnh Cao</span>
-            <span class="card-badge badge-gold">K3 NCKH & Luận Án Tiến Sĩ</span>
+  <!-- Trang 4: chuẩn bị trước buổi -->
+  <section class="slide" data-chapter="I. Mở đầu" data-title="Chuẩn bị trước buổi">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Trước khi vào bài</p>
+        <h2>Chuẩn bị trước buổi</h2>
+        <p class="lead">Kiểm tra nhanh đầu giờ để cả lớp chạy được mọi bước thực hành trong buổi.</p>
+      </div>
+      <span class="tag-box">Checklist</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g3 fill">
+        <div class="card"><p class="label">01 / Dự án</p><h3>Dự án Buổi 1-3</h3><p>Mở bằng Claude Code trên Claude Desktop, có CLAUDE.md của đề tài, cây thư mục và <code>index.md</code>.</p></div>
+        <div class="card"><p class="label">02 / Skill</p><h3>Bộ skill của khóa</h3><p>Hỏi "Hãy liệt kê các skill bạn đang có": cần thấy <code>humanizer</code>, <code>critical-review</code>, <code>defense-prep</code>.</p></div>
+        <div class="card"><p class="label">03 / Python</p><h3>Máy có Python</h3><p>Script làm sạch ký tự ẩn ở Phần 7 cần Python. Buổi 1 đã nhờ Claude kiểm tra.</p></div>
+        <div class="card"><p class="label">04 / Bài báo</p><h3>5 bài báo PDF</h3><p>Dùng 5 bài mẫu ở Phần 2, hoặc 5 bài báo thật của đề tài bạn.</p></div>
+        <div class="card"><p class="label">05 / Bản thảo</p><h3>Một đoạn cần rà soát</h3><p>Ví dụ đoạn Thảo luận trong báo cáo phân tích dữ liệu Buổi 3.</p></div>
+        <div class="card"><p class="label">06 / Hình tham khảo</p><h3>Ảnh văn phòng 3D</h3><p>Ảnh bạn thích (tìm trên mạng), dùng làm hình tham khảo khi dựng Agent Office.</p></div>
+      </div>
+    </div>
+    <aside class="speaker-note">Cho cả lớp kiểm tra nhanh: dự án Buổi 1-3 mở được trong Claude Code, hỏi Claude danh sách skill để thấy humanizer, critical-review, defense-prep. Ai chưa có 5 bài báo thì dùng bài mẫu trong demo/01-bai-bao-pdf. Nhắc tìm sẵn một ảnh văn phòng 3D để dùng ở Phần 6.</aside>
+  </section>
+
+  <!-- Trang 5: bốn khái niệm -->
+  <section class="slide" data-chapter="II. Subagent" data-title="Bốn cách tổ chức công việc của AI">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 1 / Workflow, Agent, Subagent, Agent Team</p>
+        <h2>Bốn cách tổ chức công việc của AI</h2>
+        <p class="lead">Một trợ lý ôm cả luận án sẽ chậm và dễ rối. Trước khi chia việc, cần gọi đúng tên 4 cách.</p>
+      </div>
+      <span class="tag-box">4 khái niệm</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g4 fill">
+        <div class="card">
+          <p class="label">01 / Quy trình cố định</p>
+          <h3>Workflow</h3>
+          <p>Các bước định sẵn từ trước, AI đi đúng từng trạm như dây chuyền đóng gói. Ổn định, dễ đoán, nhưng gặp tình huống lạ thì không tự xoay xở được.</p>
+          <p><b>Dùng khi:</b> việc lặp lại y hệt, các bước đã rõ. Buổi 2 bạn đã đóng gói thành skill.</p>
+        </div>
+        <div class="card">
+          <p class="label">02 / Tác nhân tự chủ</p>
+          <h3>Agent</h3>
+          <p>Bạn giao mục tiêu. AI tự suy nghĩ, tự chọn công cụ, xem kết quả, chưa đạt thì làm lại. Claude Code bạn trò chuyện mỗi ngày chính là một agent.</p>
+          <p><b>Dùng khi:</b> việc cần bàn bạc, sửa nhiều vòng, cần bạn duyệt.</p>
+        </div>
+        <div class="card">
+          <p class="label">03 / Trợ lý con tạm thời</p>
+          <h3>Subagent</h3>
+          <p>Một phiên Claude riêng do agent chính sinh ra để làm một việc con có phạm vi rõ. Có bộ nhớ làm việc riêng, xong thì nộp kết quả rồi kết thúc.</p>
+          <p><b>Dùng khi:</b> việc đọc nhiều, kết luận gọn, làm độc lập được, nhất là khi chạy song song.</p>
+        </div>
+        <div class="card solid">
+          <p class="label">04 / Đội chuyên trách</p>
+          <h3>Agent Team</h3>
+          <p>Nhiều agent, mỗi agent giữ một vai với hướng dẫn riêng. Agent điều phối nhận việc từ bạn, chia cho đúng người và gom kết quả.</p>
+          <p><b>Dùng khi:</b> việc lặp lại theo vai trò suốt đề tài: phân tích số liệu, viết, phản biện.</p>
+        </div>
+      </div>
+      <p class="note"><b>Lưu ý:</b> đừng chia việc quá mức. Việc nhỏ làm trong một hai phút thì không cần subagent; mỗi agent phải tự đọc lại tài liệu từ đầu nên tốn thêm lượt dùng.</p>
+    </div>
+    <aside class="speaker-note">Mở bằng câu hỏi: một luận án có hàng chục bài báo, hàng trăm dòng dữ liệu, nhiều chương viết đi viết lại, dồn hết vào một cuộc trò chuyện thì sao? Nhóm nghiên cứu ngoài đời chia việc, với AI cũng vậy. Giới thiệu 4 khái niệm kèm câu "dùng khi" để học viên biết giao việc nào cho loại nào.</aside>
+  </section>
+
+  <!-- Trang 6: bảng so sánh -->
+  <section class="slide" data-chapter="II. Subagent" data-title="So sánh bốn khái niệm">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 1 / Bảng so sánh</p>
+        <h2>So sánh bốn khái niệm</h2>
+        <p class="lead">Khác nhau ở ai quyết định bước tiếp theo, bộ nhớ làm việc, thời gian tồn tại và cách trao đổi với bạn.</p>
+      </div>
+      <span class="tag-box">5 tiêu chí</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead>
+          <tr><th>Tiêu chí</th><th>Workflow</th><th>Agent</th><th>Subagent</th><th>Agent Team</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Ai quyết định bước tiếp theo</b></td><td>Người thiết kế, định sẵn từ trước</td><td>AI tự quyết theo mục tiêu</td><td>AI tự quyết, trong phạm vi tờ giấy giao việc</td><td>Agent điều phối chia việc, từng agent tự làm phần mình</td></tr>
+          <tr class="hl"><td><b>Bộ nhớ làm việc (ngữ cảnh)</b></td><td>Theo từng bước</td><td>Chung với cuộc trò chuyện của bạn</td><td>Riêng, bắt đầu trống, không thấy cuộc trò chuyện chính</td><td>Mỗi agent làm trên ngữ cảnh riêng, kết quả gom về điều phối</td></tr>
+          <tr><td><b>Tồn tại bao lâu</b></td><td>Mỗi lần chạy</td><td>Suốt cuộc trò chuyện</td><td>Xong việc là kết thúc</td><td>Lưu thành file trong dự án, gọi lại nhiều lần</td></tr>
+          <tr><td><b>Trao đổi với bạn giữa chừng</b></td><td>Không, chạy theo bước định sẵn</td><td>Có, hỏi lại và xin bạn duyệt</td><td>Không, chỉ nộp kết quả cuối</td><td>Qua agent điều phối</td></tr>
+          <tr><td><b>Ví dụ trong nghiên cứu</b></td><td>Đổi mọi file sang Markdown rồi tóm tắt theo một mẫu cố định</td><td>Cùng bạn sửa từng đoạn Chương 2</td><td>Đọc 5 bài báo, trả về 1 bảng</td><td>Đội đọc tài liệu, phân tích số liệu, viết, phản biện cho cả luận án</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="speaker-note">Đi theo từng dòng của bảng. Dừng lâu ở dòng bộ nhớ làm việc: subagent bắt đầu với bộ nhớ trống, không thấy cuộc trò chuyện chính. Đây là chìa khóa để hiểu phần subagent ngay sau.</aside>
+  </section>
+
+  <!-- Trang 7: context window và ranh giới ngữ cảnh -->
+  <section class="slide" data-chapter="II. Subagent" data-title="Context window: mặt bàn của Claude">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 2 / Context window và ranh giới ngữ cảnh</p>
+        <h2>Context window: mặt bàn của Claude</h2>
+        <p class="lead">Mọi thứ Claude đang "để trên bàn": lời dặn, CLAUDE.md, nội dung file đã đọc, kết quả lệnh đã chạy.</p>
+      </div>
+      <span class="tag-box">Mỗi bàn một việc</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card dashed">
+          <p class="label">Khi bàn quá đầy</p>
+          <h3>Claude bắt đầu "mù sương"</h3>
+          <p>Mặt bàn có giới hạn. Chỉ riêng toàn văn 5 bài báo đã chiếm hàng chục nghìn token. Bàn quá đầy thì Claude quên chỉ dẫn ban đầu trong CLAUDE.md, nhầm tên biến, dễ bịa số liệu.</p>
+          <p>Autocompact ở Buổi 3 là cách dọn bàn khi bàn đã đầy. Subagent là cách giữ cho bàn khỏi đầy ngay từ đầu.</p>
+        </div>
+        <div class="card solid">
+          <p class="label">Ranh giới ngữ cảnh / Mỗi subagent một bàn riêng</p>
+          <ul>
+            <li><b>Bắt đầu với bàn trống:</b> không thấy cuộc trò chuyện giữa bạn và Claude, không biết các file agent chính đã mở.</li>
+            <li><b>Phần ồn ào nằm lại bàn riêng:</b> toàn văn bài báo, các lần thử, thông báo trung gian không quay về cuộc trò chuyện chính.</li>
+            <li><b>Chỉ kết quả cuối đi về:</b> agent chính nhận đúng phần subagent nộp, ví dụ một bảng 5 dòng. Bàn chính vẫn gọn.</li>
+            <li><b>Chạy song song được:</b> năm subagent là năm bàn riêng, mỗi bàn một bài, nên cũng ít nhầm số liệu giữa các bài.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Dùng hình ảnh mặt bàn làm việc: context window là tất cả những gì Claude đang để trên bàn. Bàn đầy thì "mù sương". Nối lại Buổi 3: autocompact là dọn bàn khi đã đầy, còn subagent giữ bàn khỏi đầy ngay từ đầu. Đi qua 4 đặc điểm của ranh giới ngữ cảnh ở thẻ bên phải.</aside>
+  </section>
+
+  <!-- Trang 8: ví von và 2 giới hạn -->
+  <section class="slide" data-chapter="II. Subagent" data-title="Chủ nhiệm đề tài và 2 giới hạn cứng">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 2 / Ví von và giới hạn</p>
+        <h2>Chủ nhiệm đề tài và 2 giới hạn cứng</h2>
+        <p class="lead">Hình dung cả nhóm đề tài, rồi nhớ 2 giới hạn để không giao việc sai cho subagent.</p>
+      </div>
+      <span class="tag-box">Quy tắc vận hành</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Ví von / Nhóm đề tài</p>
+          <ul>
+            <li><b>Bạn:</b> chủ nhiệm đề tài.</li>
+            <li><b>Claude Code:</b> thư ký khoa học ngồi cùng phòng, nắm đề cương và CLAUDE.md.</li>
+            <li><b>Subagent:</b> trợ lý ở phòng lưu trữ bên cạnh, không nghe thầy trò trao đổi từ sáng đến giờ. Nhận một tờ giấy giao việc qua khe cửa, mở đúng 5 tập hồ sơ ra tra, đẩy lại một trang tóm tắt.</li>
+            <li><b>Agent Team:</b> cả nhóm đề tài có biên chế, mỗi thành viên một chuyên môn; thư ký khoa học phân việc và thu bài.</li>
+            <li><b>Workflow:</b> bản quy trình dán trên tường, ai làm cũng theo đúng các bước đó.</li>
+          </ul>
+        </div>
+        <div class="card dashed">
+          <p class="label">2 giới hạn cần nhớ</p>
+          <h3>Subagent không làm được</h3>
+          <ol class="steps">
+            <li><b>Không sinh thêm subagent.</b> Không có chuyện giao tầng tầng lớp lớp. Subagent là cấp làm việc cuối cùng; việc chia nhỏ là của agent chính.</li>
+            <li><b>Không hỏi lại bạn giữa chừng.</b> Subagent chạy nền còn tự từ chối những thao tác cần bạn bấm cho phép. Mọi thứ nó cần (file ở đâu, lấy thông tin gì, nộp lại dạng gì) phải có sẵn trong tờ giấy giao việc.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Kể ví von nhóm đề tài: phòng làm việc của chủ nhiệm lúc nào cũng gọn vì trợ lý chỉ đẩy lại một trang tóm tắt qua khe cửa. Nhấn mạnh 2 giới hạn để học viên không ra lệnh sai: subagent không sinh thêm subagent và không hỏi lại giữa chừng, nên tờ giấy giao việc phải đủ thông tin ngay từ đầu.</aside>
+  </section>
+
+  <!-- Trang 9: quy tắc ngón tay cái -->
+  <section class="slide" data-chapter="II. Subagent" data-title="Quy tắc ngón tay cái">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 2 / Khi nào dùng subagent</p>
+        <h2>Quy tắc ngón tay cái</h2>
+        <p class="lead">Việc nào giao cho subagent, việc nào giữ lại ở cuộc trò chuyện chính với Claude.</p>
+      </div>
+      <span class="tag-box">Phân việc</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2">
+        <div class="card solid">
+          <p class="label">Dùng subagent</p>
+          <p>Mô tả được việc là <b>"đi đọc X rồi báo tôi kết quả"</b>: đọc nhiều, chỉ cần lấy về một kết luận gọn.</p>
+        </div>
+        <div class="card">
+          <p class="label">Giữ ở cuộc trò chuyện chính</p>
+          <p>Việc cần <b>bàn qua lại</b>, cần bạn duyệt sửa file.</p>
+        </div>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>Tình huống trong luận án</th><th>Nên dùng</th><th>Vì sao</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Đọc 5-10 bài báo toàn văn để rút lý thuyết, biến, phát hiện</td><td><b>Subagent</b></td><td>Đọc rất nhiều, chỉ cần lấy về một bảng</td></tr>
+          <tr><td>Đối soát số liệu trong file CSV với báo cáo phân tích</td><td><b>Subagent</b></td><td>Dữ liệu lớn, chỉ cần báo về những chỗ lệch</td></tr>
+          <tr><td>Đóng vai phản biện độc lập, soi điểm yếu đề tài</td><td><b>Subagent</b></td><td>Cần góc nhìn không bị ảnh hưởng bởi những gì đã bàn trước đó</td></tr>
+          <tr><td>Viết và sửa từng đoạn Chương 1, Chương 2</td><td>Agent chính</td><td>Cần bạn đọc, góp ý, sửa nhiều vòng</td></tr>
+          <tr><td>Đổi cấu trúc thư mục, lưu đè, xóa file</td><td>Agent chính</td><td>Cần bạn duyệt từng thao tác</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="speaker-note">Quy tắc ngón tay cái giúp học viên quyết định ngay: mô tả được việc là "đi đọc X rồi báo tôi kết quả" thì dùng subagent; việc cần bàn qua lại, cần duyệt sửa file thì giữ ở cuộc trò chuyện chính. Đi qua 5 tình huống trong bảng, hỏi lớp đoán trước cột "Nên dùng".</aside>
+  </section>
+
+  <!-- Trang 10: thực hành 4.1 -->
+  <section class="slide" data-chapter="II. Subagent" data-title="Thực hành: 5 subagent đọc 5 bài báo">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 2 / Thực hành trên lớp</p>
+        <h2>5 subagent đọc 5 bài báo cùng lúc</h2>
+        <p class="lead">Bài mẫu ở <code>demo/01-bai-bao-pdf/</code> (5 file PDF), hoặc 5 bài báo thật của đề tài bạn.</p>
+      </div>
+      <span class="tag-box">Prompt 4.1</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="lop" data-label="4.1. 5 subagent đọc song song 5 bài báo"><pre>Dùng 5 subagent chạy song song, mỗi subagent đọc 1 file PDF bài báo tôi gửi
+Mỗi subagent trả: tác giả và năm, câu hỏi nghiên cứu, phương pháp, cỡ mẫu, kết quả chính, hạn chế.
+
+Chỉ dùng thông tin trong bài; không có thì ghi "Tài liệu không đề cập".
+Kết quả cho tôi file word báo cáo</pre></div>
+      <div class="grid g3 fill">
+        <div class="card">
+          <p class="label">Trước khi gửi</p>
+          <ol class="steps">
+            <li>Chép 5 file PDF vào thư mục tài liệu của đề tài, giữ bản gốc.</li>
+            <li>Kéo thả 5 file vào ô chat, hoặc gõ <code>@</code> rồi chọn tên file.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <p class="label">Trong lúc chạy</p>
+          <ol class="steps">
+            <li>Claude báo đang chạy nhiều agent, mỗi agent một bài. Bạn chỉ cần chờ.</li>
+            <li>Claude xin cài thư viện để tạo file Word: đọc mô tả rồi cho phép.</li>
+          </ol>
+        </div>
+        <div class="card solid" data-step="1">
+          <p class="label">Kết quả mong đợi</p>
+          <p>File Word tổng hợp 5 bài báo, mỗi bài đủ 6 mục. Cuộc trò chuyện chính chỉ hiện phần tóm tắt, không có toàn văn.</p>
+          <p>Kiểm tra chéo 1-2 ô: mở PDF gốc, dò lại cỡ mẫu và một kết quả chính.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Giảng viên chạy prompt 4.1 trên lớp: chép 5 PDF vào dự án, kéo thả 5 file vào ô chat rồi gửi. Cho lớp quan sát Claude chia việc cho nhiều agent. Nếu Claude báo không tìm thấy file, thêm một dòng cuối prompt: "Các file nằm trong thư mục [tên thư mục]". Khi có file Word, bấm sang phải để hiện kết quả mong đợi, rồi cùng lớp kiểm tra: mục nào bài không có phải ghi "Tài liệu không đề cập", không được tự điền cho đủ. Đây là kỷ luật chống bịa đã học ở Buổi 2.</aside>
+  </section>
+
+  <!-- Trang 11: tờ giấy giao việc -->
+  <section class="slide" data-chapter="II. Subagent" data-title="Tờ giấy giao việc tốt có 3 phần">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 3 / Tờ giấy giao việc</p>
+        <h2>Tờ giấy giao việc tốt có 3 phần</h2>
+        <p class="lead">Subagent chỉ biết những gì ghi trên tờ giấy. Prompt của bạn càng rõ thì tờ giấy càng đủ ý.</p>
+      </div>
+      <span class="tag-box">Nguồn, tiêu chí, đầu ra</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead>
+          <tr><th>Phần</th><th>Trả lời câu hỏi</th><th>Ví dụ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Nguồn</b></td><td>Đọc gì, nằm ở đâu?</td><td>Đường dẫn chính xác tới thư mục chứa 5 bài báo</td></tr>
+          <tr><td><b>Tiêu chí</b></td><td>Lấy những thông tin gì?</td><td>Tác giả, năm, lý thuyết nền, cỡ mẫu, biến, phát hiện, hạn chế</td></tr>
+          <tr><td><b>Đầu ra</b></td><td>Nộp lại dạng gì, dài bao nhiêu?</td><td>Một bảng 6 cột, dưới bảng là 3 khoảng trống nghiên cứu</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Thêm một dòng ràng buộc:</b> chỉ dùng thông tin có trong tài liệu, không có thì ghi rõ "không đề cập", không chép nguyên văn tài liệu vào cuộc trò chuyện chính.</p>
+      <div class="quote">Tờ giấy giao việc giống phiếu mượn sách gửi thủ thư. Ghi thiếu số kệ thì thủ thư không tìm được sách. Không ghi cần chương nào thì thủ thư mang về cả chồng.</div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Luyện viết tờ giấy giao việc với prompt 4.2 (ma trận lý thuyết) và 4.3 (kiểm toán số liệu) ở chương <b>Thực hành thêm</b>.</span></p>
+    <aside class="speaker-note">Agent chính viết tờ giấy giao việc cho subagent dựa trên prompt của học viên, nên prompt phải đủ 3 phần: nguồn, tiêu chí, đầu ra, cộng một dòng ràng buộc. Kể ví von phiếu mượn sách. Hai bài luyện ma trận lý thuyết và kiểm toán số liệu độc lập để học viên làm sau buổi.</aside>
+  </section>
+
+  <!-- Trang 12: agent chuyên trách gồm những gì -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Agent chuyên trách gồm những gì">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 4 / Agent chuyên trách</p>
+        <h2>Agent chuyên trách gồm những gì</h2>
+        <p class="lead">Subagent "vào biên chế": mỗi agent là một file .md trong <code>.claude/agents/</code>, Claude viết giúp.</p>
+      </div>
+      <span class="tag-box">5 thành phần</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2">
+        <div class="card dashed">
+          <p class="label">Subagent tạm thời / Cộng tác viên thuê theo vụ</p>
+          <p>Claude tự sinh cho từng việc rồi bỏ đi. Lần sau bạn lại phải mô tả từ đầu, lần nào cũng phải dặn lại.</p>
+        </div>
+        <div class="card solid" data-step="1">
+          <p class="label">Agent chuyên trách / Nhân viên có bản mô tả công việc</p>
+          <p>Vai trò, cách làm và công cụ viết thành file lưu trong dự án. Gọi lúc nào cũng được, lần nào cũng làm cùng một cách.</p>
+        </div>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>Thành phần</th><th>Ý nghĩa</th><th>Ví dụ với agent phản biện</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Tên</b></td><td>Tên ngắn để gọi</td><td><code>phan-bien-ban-thao</code></td></tr>
+          <tr class="hl"><td><b>Mô tả</b></td><td>Khi nào nên giao việc cho agent này. Claude đọc dòng này để tự chọn agent</td><td>Dùng khi cần soi điểm yếu về phương pháp, lập luận, cách dùng số liệu trong một chương</td></tr>
+          <tr><td><b>Công cụ</b></td><td>Agent được làm gì: chỉ đọc, hay được sửa file, chạy lệnh</td><td>Chỉ đọc file, không sửa</td></tr>
+          <tr><td><b>Model</b></td><td>Bộ não nào làm việc (xem Phần 5)</td><td>Opus</td></tr>
+          <tr><td><b>Hướng dẫn vai trò</b></td><td>Bản mô tả công việc: làm gì, theo chuẩn nào, nộp lại dạng gì</td><td>Đóng vai phản biện độc lập theo cách của skill critical-review, nộp bảng điểm yếu kèm vị trí trong bản thảo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="speaker-note">So sánh cộng tác viên thuê theo vụ (subagent tạm thời, lần nào cũng phải dặn lại) với nhân viên có bản mô tả công việc (agent chuyên trách). Bấm sang phải để hiện thẻ agent chuyên trách. Học viên không cần tự viết file agent, Claude viết giúp, nhưng cần biết 5 thành phần để đọc và sửa. Dừng ở dòng Mô tả: giống mô tả của skill ở Buổi 2, mô tả càng cụ thể (việc gì, đầu vào gì, đầu ra gì) thì Claude càng giao đúng việc.</aside>
+  </section>
+
+  <!-- Trang 13: ba agent nên có -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Ba agent nên có cho đề tài">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 4 / Gợi ý cho đề tài</p>
+        <h2>Ba agent nên có cho đề tài</h2>
+        <p class="lead">Mỗi vai kèm gợi ý điền vào chỗ [mô tả việc agent cần làm] và skill nên đi kèm.</p>
+      </div>
+      <span class="tag-box">3 vai</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g3 fill">
+        <div class="card">
+          <p class="label">Agent 1 / Gợi ý mô tả</p>
+          <h3>Phân tích số liệu</h3>
+          <p>phân tích số liệu khảo sát: kiểm tra dữ liệu, độ tin cậy thang đo, hồi quy, kiểm định trung gian, báo cáo theo APA 7, mọi con số phải lấy từ dữ liệu, không bịa</p>
+          <p><b>Skill:</b> <code>data-analysis</code></p>
+        </div>
+        <div class="card">
+          <p class="label">Agent 2 / Gợi ý mô tả</p>
+          <h3>Viết học thuật</h3>
+          <p>viết và chỉnh các chương luận án bằng văn phong học thuật tiếng Việt, đúng mức khẳng định với dữ liệu cắt ngang, giữ nguyên số liệu và trích dẫn APA 7</p>
+          <p><b>Skill:</b> <code>academic-writing</code>, <code>citation-manager</code></p>
+        </div>
+        <div class="card solid">
+          <p class="label">Agent 3 / Gợi ý mô tả</p>
+          <h3>Phản biện bản thảo</h3>
+          <p>đóng vai phản biện độc lập, chỉ đọc không sửa file, soi điểm yếu về phương pháp, lập luận và số liệu, ghi rõ vị trí trong bản thảo</p>
+          <p><b>Skill:</b> <code>critical-review</code></p>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Bắt đầu với <b>agent phản biện</b>: nó chỉ đọc nên an toàn nhất cho dữ liệu.</span></p>
+    <aside class="speaker-note">Ba vai này là nòng cốt của đội ở Phần 5. Học viên chép gợi ý mô tả vào chỗ trong ngoặc vuông của prompt ở trang sau. Khuyên bắt đầu với agent phản biện vì nó chỉ đọc, không sửa file.</aside>
+  </section>
+
+  <!-- Trang 14: thực hành 4.4 -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Thực hành: tạo agent đầu tiên">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 4 / Thực hành trên lớp</p>
+        <h2>Tạo agent chuyên trách đầu tiên</h2>
+        <p class="lead">Chọn một vai ở trang trước, thay phần trong ngoặc vuông bằng mô tả của bạn.</p>
+      </div>
+      <span class="tag-box">Prompt 4.4</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="lop" data-label="4.4. Tạo một agent theo việc của bạn"><pre>Tôi muốn bạn tạo giúp tôi 1 agent [mô tả việc agent cần làm], bạn tạo giúp tôi agent đó</pre></div>
+      <div class="grid g3 fill">
+        <div class="card">
+          <p class="label">Bước tiếp / Trả lời Claude</p>
+          <p>Claude có thể hỏi agent cần công cụ gì, lưu ở dự án này hay dùng chung cho cả máy. Với đề tài, chọn lưu trong dự án.</p>
+        </div>
+        <div class="card">
+          <p class="label">Bước tiếp / Đọc file agent</p>
+          <p>Đối chiếu 5 thành phần: tên, mô tả, công cụ, model, hướng dẫn vai trò. Chỗ nào chưa đúng ý, nói Claude sửa.</p>
+        </div>
+        <div class="card solid" data-step="1">
+          <p class="label">Kết quả mong đợi</p>
+          <p>Một file .md mới trong <code>.claude/agents/</code>. Gọi tên agent thì Claude giao việc cho nó và nhận lại kết quả đúng định dạng đã hẹn.</p>
+        </div>
+      </div>
+      <p class="note"><b>Giao quyền tối thiểu.</b> Agent chỉ đọc và nhận xét thì chỉ cho đọc. Agent được sửa file vẫn theo quy tắc an toàn dữ liệu: lưu bản cũ, đánh số file mới, không xóa hàng loạt.</p>
+    </div>
+    <aside class="speaker-note">Giảng viên chạy prompt 4.4 với vai phản biện bản thảo. Trả lời câu hỏi của Claude: lưu trong dự án. Mở file agent vừa tạo, đối chiếu 5 thành phần. Bấm sang phải để hiện kết quả mong đợi. Gọi thử agent (prompt 4.5) để học viên làm sau buổi, ở chương Thực hành thêm.</aside>
+  </section>
+
+  <!-- Trang 15: agent team vận hành -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Agent Team vận hành thế nào">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 5 / Agent Team</p>
+        <h2>Agent Team vận hành thế nào</h2>
+        <p class="lead">Đề tài cần nhiều loại việc nối nhau. Agent Team gom các agent chuyên trách thành một đội.</p>
+      </div>
+      <span class="tag-box">Điều phối</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Ba nguyên tắc của đội</p>
+          <ul>
+            <li><b>Mỗi agent một vai</b>, có hướng dẫn và công cụ riêng.</li>
+            <li><b>Có agent điều phối.</b> Trong khóa này, điều phối là Claude ở cuộc trò chuyện chính: nhận việc lớn từ bạn, chia cho đúng agent, cho chạy song song những phần độc lập, rồi gom kết quả.</li>
+            <li><b>Bạn làm việc với điều phối</b>, không phải nhắc từng agent một.</li>
+          </ul>
+        </div>
+        <div class="card solid">
+          <p class="label">Một vòng việc của đội</p>
+          <ol class="steps">
+            <li>Bạn giao việc lớn</li>
+            <li>Điều phối chia việc</li>
+            <li>Các agent làm phần mình</li>
+            <li>Điều phối gom kết quả</li>
+            <li>Bạn duyệt</li>
+          </ol>
+        </div>
+      </div>
+      <div class="quote">Chủ nhiệm đề tài chỉ nói với thư ký khoa học "Tháng này hoàn thiện Chương 2", rồi thư ký tự chia việc, thu bài và nộp lại một bản đã ghép.</div>
+    </div>
+    <aside class="speaker-note">Một agent chuyên trách lo một loại việc; đề tài cần nhiều loại việc nối nhau: đọc tài liệu, phân tích số liệu, viết, phản biện, rà văn phong. Trong khóa này điều phối là Claude ở cuộc trò chuyện chính. Đi qua vòng việc 5 bước, rồi chốt bằng ví von thư ký khoa học.</aside>
+  </section>
+
+  <!-- Trang 16: model và effort -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Chọn model và effort">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 5 / Model và effort</p>
+        <h2>Chọn model và effort cho từng agent</h2>
+        <p class="lead">Chọn đúng giúp đội vừa làm tốt vừa tiết kiệm lượt dùng.</p>
+      </div>
+      <span class="tag-box">Bộ não và mức nghĩ</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2">
+        <div class="card">
+          <p class="label">Model / Bộ não</p>
+          <p><b>Opus</b> mạnh nhất, suy luận sâu, chậm và tốn lượt hơn. <b>Sonnet</b> cân bằng giữa chất lượng và tốc độ. <b>Haiku</b> nhanh, nhẹ, hợp việc đơn giản.</p>
+        </div>
+        <div class="card">
+          <p class="label">Effort / Mức nghĩ kỹ trước khi làm</p>
+          <p>Effort cao: suy nghĩ lâu hơn, cẩn thận hơn, tốn lượt hơn. Effort thấp: làm nhanh.</p>
+        </div>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>Vai trò</th><th>Model gợi ý</th><th>Effort gợi ý</th><th>Lý do</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>Điều phối, phản biện</td><td>Opus</td><td>Cao</td><td>Cần suy luận nhiều bước, soi điểm yếu</td></tr>
+          <tr><td>Phân tích số liệu</td><td>Sonnet hoặc Opus</td><td>Vừa đến cao</td><td>Cần chính xác, có bước tự kiểm tra lại</td></tr>
+          <tr><td>Viết học thuật</td><td>Sonnet hoặc Opus</td><td>Vừa</td><td>Viết nhiều, sửa nhiều vòng</td></tr>
+          <tr><td>Đọc lướt, tra cứu, định dạng, rà chính tả</td><td>Haiku</td><td>Thấp</td><td>Việc đơn giản, cần nhanh</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Ghi nhớ:</b> bảng trên chỉ là điểm xuất phát; model và effort chọn được còn tùy gói Claude và phiên bản Claude Code. Để Claude đề xuất, chạy thử, rồi chỉnh theo kết quả thật.</p>
+    </div>
+    <aside class="speaker-note">Model là bộ não, effort là mức nghĩ kỹ trước khi làm. Đi qua bảng gợi ý theo vai trò. Nhắc: đây chỉ là điểm xuất phát, model và effort chọn được còn tùy gói Claude và phiên bản Claude Code.</aside>
+  </section>
+
+  <!-- Trang 17: thực hành 4.6 -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Thực hành: đề xuất đội và sơ đồ">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 5 / Thực hành trên lớp</p>
+        <h2>Đề xuất đội và vẽ sơ đồ HTML</h2>
+        <p class="lead">Claude dựa vào CLAUDE.md để đề xuất đội: kiểm tra file đã có đề tài, mục tiêu, phương pháp.</p>
+      </div>
+      <span class="tag-box">Prompt 4.6</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="lop" data-label="4.6. Đề xuất agent team và vẽ sơ đồ HTML"><pre>Bây giờ bạn đọc lại file claude.md trong thư mục này giúp tôi
+Bạn đề xuất và tạo giúp tôi agent team để hỗ trợ cho công việc nghiên cứu học thuật của tôi
+Bạn tạo giúp tôi sơ đồ html các agent phối hợp hoạt động, ghi rõ vai trò nhiệm vụ của từng agent và cách các agent phối hợp với nhau
+Animation đẹp</pre></div>
+      <div class="grid g2">
+        <div class="card">
+          <p class="label">Bước tiếp / Mở file sơ đồ HTML</p>
+          <p>Claude báo đường dẫn file; mở bằng trình duyệt. Đọc vai trò từng agent và đường phối hợp giữa các agent.</p>
+        </div>
+        <div class="card">
+          <p class="label">Bước tiếp / Góp ý cho đội</p>
+          <p>Thiếu vai nào, thừa vai nào, vai nào trùng nhau. Đội đầu tiên nên gọn, khoảng 4-6 agent, có đủ ba vai ở Phần 4.</p>
+        </div>
+      </div>
+      <p class="note"><b>Mẹo:</b> "Animation đẹp" chỉ là phần trình bày. Chỗ cần soi kỹ là vai trò và cách phối hợp có đúng với cách bạn thật sự làm nghiên cứu không.</p>
+    </div>
+    <aside class="speaker-note">Giảng viên mở CLAUDE.md cho lớp xem trước: file cần có đề tài, mục tiêu, phương pháp, công việc hằng ngày. Chạy prompt 4.6, mở file sơ đồ HTML Claude báo, đọc vai trò từng agent. Hỏi lớp: đội này thiếu vai nào, thừa vai nào? Đội đầu tiên nên gọn, khoảng 4-6 agent.</aside>
+  </section>
+
+  <!-- Trang 18: thực hành 4.7 -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Thực hành: model, effort, agent thật">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 5 / Thực hành trên lớp</p>
+        <h2>Ghi model, effort và tạo agent thật</h2>
+        <p class="lead">Sơ đồ mới là bản thiết kế. Dán prompt ngay trong cuộc trò chuyện vừa tạo sơ đồ.</p>
+      </div>
+      <span class="tag-box">Prompt 4.7</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="lop" data-label="4.7. Ghi model, effort và tạo agent trong dự án"><pre>Tôi chưa thấy bạn bổ sung model và effort của từng agent vào trong sơ đồ, bạn bổ sung vào sơ đồ html vừa tạo giúp tôi
+Sau đó bạn tạo agent tương ứng trong thư mục dự án hiện tại giúp tôi</pre></div>
+      <div class="grid g3 fill">
+        <div class="card">
+          <p class="label">Kiểm tra 1 / Sơ đồ</p>
+          <p>Mỗi agent phải ghi model và effort. Đối chiếu bảng gợi ý ở Phần 5, chỗ nào chưa hợp lý thì hỏi Claude vì sao chọn như vậy.</p>
+        </div>
+        <div class="card">
+          <p class="label">Kiểm tra 2 / Thư mục agent</p>
+          <p>Mỗi agent có một file trong <code>.claude/agents/</code>. Trên Mac thư mục này bị ẩn: hỏi Claude "Liệt kê các agent đang có trong dự án này".</p>
+        </div>
+        <div class="card solid" data-step="1">
+          <p class="label">Kết quả mong đợi</p>
+          <p>Sơ đồ đội HTML có vai trò, cách phối hợp, model và effort của từng agent; các file agent tương ứng trong <code>.claude/agents/</code>.</p>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Sản phẩm <b>"Đội agent chuyên trách cho đề tài"</b>. Giao thử việc lớn cho cả đội: prompt 4.8 ở Thực hành thêm.</span></p>
+    <aside class="speaker-note">Chạy prompt 4.7 ngay trong cuộc trò chuyện vừa tạo sơ đồ. Mở lại sơ đồ, kiểm tra mỗi agent có model và effort, đối chiếu bảng gợi ý. Mở thư mục .claude/agents/ (trên Mac thư mục bắt đầu bằng dấu chấm bị ẩn, hỏi Claude cho nhanh). Bấm sang phải để hiện kết quả mong đợi.</aside>
+  </section>
+
+  <!-- Trang 19: agent office là gì -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Agent Office là gì">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 6 / Agent Office</p>
+        <h2>Agent Office: nhìn thấy đội làm việc</h2>
+        <p class="lead">Dựng đội ở sơ đồ Phần 5 thành văn phòng 3D: mỗi agent là một nhân vật có tên, có hoạt cảnh giao việc.</p>
+      </div>
+      <span class="tag-box">Văn phòng 3D</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card"><p class="label">01</p><h3>Thấy ai làm gì</h3><p>Mỗi nhân vật gắn với một vai trong đội, tên theo đúng sơ đồ.</p></div>
+        <div class="card"><p class="label">02</p><h3>Thấy việc đi từ ai sang ai</h3><p>Hoạt cảnh cho thấy điều phối chia việc thế nào, kết quả quay về đâu.</p></div>
+        <div class="card"><p class="label">03</p><h3>Dễ giải thích cho người khác</h3><p>Thầy cô hướng dẫn hiểu đội agent của bạn trong một phút, không cần đọc file cấu hình.</p></div>
+        <div class="card solid"><p class="label">04</p><h3>Phát hiện chỗ chưa hợp lý</h3><p>Một agent không bao giờ nhận việc, hoặc ôm quá nhiều việc, thì quay lại chỉnh đội ở Phần 5.</p></div>
+      </div>
+      <p class="note"><b>Ghi nhớ:</b> Agent Office là trang mô phỏng dựng theo sơ đồ đội, giúp hình dung cách đội được thiết kế để làm việc. Agent nào đang thật sự chạy thì Claude Code vẫn báo ngay trong cuộc trò chuyện.</p>
+    </div>
+    <aside class="speaker-note">Sơ đồ HTML ở Phần 5 là bản thiết kế trên giấy, Agent Office dựng chính đội đó thành văn phòng 3D giống văn phòng người thật. Nói rõ đây là trang mô phỏng, không phải bảng theo dõi agent đang chạy thật.</aside>
+  </section>
+
+  <!-- Trang 20: thực hành 4.9 -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Thực hành: dựng Agent Office 3D">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 6 / Thực hành trên lớp</p>
+        <h2>Dựng Agent Office 3D</h2>
+        <p class="lead">Gắn kèm một ảnh văn phòng 3D bạn thích: đây là "hình đính kèm" trong prompt.</p>
+      </div>
+      <span class="tag-box">Prompt 4.9</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="lop" data-label="4.9. Dựng Agent Office 3D từ sơ đồ đội"><pre>Tôi muốn bạn dựa vào file html vừa rồi
+dựng giúp tôi agent office 3d, có các agent mỗi agent là 1 nhân vật 3d hoạt động tương tác với các agent khác trong đội, có animation đẹp dễ thương
+văn phòng như của con người
+mô phỏng cách các agent hoạt động giao việc,...
+Mỗi agent có tên ngắn gọn ví dụ agent phân tích số liệu, agent tổng hợp,... theo tên và sơ đồ html vừa tạo, tham khảo hình đính kèm</pre></div>
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Trước khi gửi</p>
+          <p>Dán prompt trong cùng cuộc trò chuyện vừa tạo sơ đồ để Claude biết "file html vừa rồi" là file nào. Đã sang cuộc trò chuyện mới thì thêm tên file sơ đồ vào cuối prompt.</p>
+        </div>
+        <div class="card dashed">
+          <p class="label">Mẹo / Máy chạy chậm</p>
+          <p>Trang 3D nặng hơn trang thường. Nhờ Claude giảm bớt chi tiết trang trí, giữ lại nhân vật và hoạt cảnh giao việc.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Giảng viên gắn ảnh văn phòng 3D tham khảo vào tin nhắn rồi chạy prompt 4.9 trong cùng cuộc trò chuyện vừa tạo sơ đồ. Trong lúc Claude dựng, giải thích vì sao cần cùng cuộc trò chuyện: Claude phải biết "file html vừa rồi" là file nào.</aside>
+  </section>
+
+  <!-- Trang 21: kiểm tra và dùng agent office -->
+  <section class="slide" data-chapter="III. Agent Team" data-title="Kiểm tra và dùng Agent Office">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 6 / Sau khi có file</p>
+        <h2>Kiểm tra và dùng Agent Office</h2>
+        <p class="lead">Soát đúng đội, chỉnh theo vòng, rồi giữ văn phòng khớp với đội thật.</p>
+      </div>
+      <span class="tag-box">Vận hành</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Kiểm tra</p>
+          <p>Mở file bằng trình duyệt: đủ nhân vật, đúng tên theo sơ đồ, hoạt cảnh giao việc đi đúng đường phối hợp trong sơ đồ.</p>
+        </div>
+        <div class="card">
+          <p class="label">Chỉnh theo vòng</p>
+          <p>Mỗi lần nêu 2-3 thay đổi cụ thể, ví dụ: "Nhân vật điều phối ngồi giữa phòng; thêm bảng tên trên bàn mỗi agent; chậm hoạt cảnh giao việc lại".</p>
+        </div>
+        <div class="card">
+          <p class="label">Khi vận hành đội</p>
+          <ul>
+            <li>Mở cạnh cửa sổ Claude Code khi giao việc lớn: Claude báo đang gọi agent nào thì nhìn vị trí agent đó để biết việc đang ở khâu nào.</li>
+            <li>Thêm, bớt hoặc đổi vai agent thì cập nhật cả sơ đồ và Agent Office (prompt 4.10).</li>
+          </ul>
+        </div>
+        <div class="card solid" data-step="1">
+          <p class="label">Kết quả mong đợi</p>
+          <p>Một file Agent Office mở được trên trình duyệt, mỗi agent là một nhân vật có tên, có hoạt cảnh giao việc theo sơ đồ. Đây là sản phẩm "Agent Office của nhà nghiên cứu".</p>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Mở file Agent Office vừa dựng cho lớp xem, soát đủ nhân vật và đúng tên theo sơ đồ. Làm mẫu một vòng chỉnh với 2-3 thay đổi cụ thể. Bấm sang phải để hiện kết quả mong đợi. Prompt cập nhật khi đội thay đổi (4.10) ở chương Thực hành thêm.</aside>
+  </section>
+
+  <!-- Trang 22: dấu hiệu văn AI -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Vì sao văn AI đọc lên là nhận ra">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / Rà văn phong</p>
+        <h2>Vì sao văn AI đọc lên là nhận ra</h2>
+        <p class="lead">AI chọn từ phổ biến nhất theo xác suất: câu trơn tru nhưng na ná nhau, thiếu giọng riêng của tác giả.</p>
+      </div>
+      <span class="tag-box">6 dấu hiệu</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead>
+          <tr><th>Dấu hiệu</th><th>Ví dụ</th><th>Cách sửa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Từ hoa mỹ rỗng</b></td><td>"bức tranh toàn cảnh", "minh chứng sống động", "đóng vai trò then chốt"</td><td>Dùng từ trung tính: phân tích, mối quan hệ, tác động</td></tr>
+          <tr><td><b>Cụm ba vế gượng ép</b></td><td>"toàn diện, sâu sắc và bền vững"</td><td>Chỉ nêu đúng số ý mà dữ liệu cho phép</td></tr>
+          <tr><td><b>Câu chốt kịch tính</b></td><td>"Và đó mới chính là chìa khóa thành công."</td><td>Kết đoạn bằng hàm ý lý luận hoặc thực tiễn cụ thể</td></tr>
+          <tr><td><b>"Không chỉ... mà còn" lặp lại</b></td><td>"Đây không chỉ là chuyển đổi số mà là một cuộc cách mạng"</td><td>Nói thẳng luận điểm</td></tr>
+          <tr><td><b>Dẫn nguồn vô danh</b></td><td>"Nhiều chuyên gia cho rằng..."</td><td>Ghi tác giả và năm cụ thể</td></tr>
+          <tr><td><b>Định dạng kiểu khung chat</b></td><td>In đậm tràn lan, emoji, câu "Dưới đây là..."</td><td>Bỏ hết trước khi đưa vào bản thảo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="speaker-note">Chuyển sang hoàn thiện bản thảo. Giải thích vì sao văn do AI viết đọc lên là nhận ra: AI chọn từ tiếp theo theo xác suất, từ phổ biến nhất dễ được chọn nhất. Đi qua 6 dấu hiệu hay gặp trong bản thảo học thuật, hỏi lớp có gặp dấu hiệu nào trong bản thảo của mình chưa.</aside>
+  </section>
+
+  <!-- Trang 23: trước và sau khi rà -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Trước và sau khi rà">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / Ví dụ đoạn Thảo luận</p>
+        <h2>Đoạn Thảo luận trước và sau khi rà</h2>
+        <p class="lead">Cùng một ý, viết lại theo chuẩn học thuật.</p>
+      </div>
+      <span class="tag-box">Trước / sau</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card dashed">
+          <p class="label">Trước</p>
+          <h3>Đậm mùi máy móc</h3>
+          <p>"Nghiên cứu này là một <b>minh chứng sống động</b> cho thấy chuyển đổi số <b>đóng vai trò then chốt</b> trong việc mở ra một kỷ nguyên mới cho doanh nghiệp. Đây không chỉ đơn thuần là việc áp dụng công nghệ, mà là một bước nhảy vọt giúp thúc đẩy đổi mới một cách <b>toàn diện, sâu sắc và bền vững</b>."</p>
+        </div>
+        <div class="card solid" data-step="1">
+          <p class="label">Sau</p>
+          <h3>Có số liệu, có nguồn</h3>
+          <p>"Kết quả cho thấy mối tương quan thuận chiều có ý nghĩa thống kê giữa chuyển đổi số và đổi mới sáng tạo (β = 0.428, p &lt; 0.001). Phát hiện này phù hợp với lý thuyết năng lực động (Teece, 2007): việc tích hợp công cụ số hỗ trợ doanh nghiệp nhỏ và vừa cải tiến quy trình phát triển sản phẩm."</p>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Bản sau ngắn hơn, có số liệu, có nguồn, và <b>không khẳng định quá điều dữ liệu cho phép</b>.</span></p>
+    <aside class="speaker-note">Đọc to đoạn "Trước", cho lớp chỉ ra các dấu hiệu vừa học. Bấm sang phải để hiện đoạn "Sau". Chỉ ra: bản sau ngắn hơn, có số liệu, có nguồn, không khẳng định quá điều dữ liệu cho phép.</aside>
+  </section>
+
+  <!-- Trang 24: hai skill rà văn phong và 3 vòng của humanizer -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Hai skill rà văn phong">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / humanizer và vn-humanize</p>
+        <h2>Hai skill rà văn phong</h2>
+        <p class="lead">Thứ tự hợp lý: humanizer trước để sửa theo chuẩn học thuật, vn-humanize sau, cuối cùng đối soát số liệu.</p>
+      </div>
+      <span class="tag-box">2 skill</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead>
+          <tr><th></th><th>humanizer</th><th>vn-humanize</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Nguồn</b></td><td>Bộ skill của khóa, đã cài ở Buổi 1</td><td>Kho GitHub andyluu98/vn-humanize, cài trong buổi này</td></tr>
+          <tr><td><b>Cài&nbsp;ở&nbsp;đâu</b></td><td>Trong dự án</td><td>Global: dùng được ở mọi dự án trên máy</td></tr>
+          <tr><td><b>Làm gì</b></td><td>Rà 25 mẫu văn phong máy móc theo chuẩn học thuật, quy trình 3 vòng, giữ nguyên số liệu và trích dẫn APA 7</td><td>Viết lại văn tiếng Việt cho bớt giọng AI, giữ nguyên nội dung</td></tr>
+        </tbody>
+      </table>
+      <div class="grid g3 fill">
+        <div class="card">
+          <p class="label">humanizer / Vòng 1</p>
+          <h3>Bóc tách vết tích AI</h3>
+          <p>Bỏ từ sáo rỗng (minh chứng sống động, then chốt), cắt cụm 3 vế gượng ép, xóa câu cảm thán một dòng và emoji.</p>
+        </div>
+        <div class="card">
+          <p class="label">humanizer / Vòng 2</p>
+          <h3>Tái lập cấu trúc logic</h3>
+          <p>Xây lại câu chủ đề, nối mạch giữa các đoạn, đan xen câu ngắn và câu phức, khẳng định đúng mức với dữ liệu.</p>
+        </div>
+        <div class="card solid">
+          <p class="label">humanizer / Vòng 3</p>
+          <h3>Đối soát số liệu và nguồn</h3>
+          <p>Giữ nguyên các giá trị β, p-value, R², cỡ mẫu N và trích dẫn APA 7. Không thay đổi sự thật khoa học.</p>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Rà văn phong để bản thảo rõ ràng, đúng giọng của bạn, <b>không phải để qua mặt máy dò AI</b>.</span></p>
+    <aside class="speaker-note">So sánh hai skill: humanizer có sẵn trong bộ skill của khóa, cài trong dự án; vn-humanize lấy từ kho GitHub, cài global. Giải thích 3 vòng của humanizer, quan trọng nhất là vòng 3: giữ nguyên 100% số liệu và trích dẫn APA 7. Nhấn mạnh thứ tự humanizer, rồi vn-humanize, cuối cùng đối soát số liệu. Học viên vẫn chịu trách nhiệm toàn bộ nội dung khoa học và vẫn kèm bản khai báo sử dụng AI.</aside>
+  </section>
+
+  <!-- Trang 25: thực hành 4.11 -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Thực hành: cài vn-humanize">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / Thực hành trên lớp</p>
+        <h2>Cài skill vn-humanize</h2>
+        <p class="lead">Cài ở mức global để dùng được ở mọi dự án trên máy.</p>
+      </div>
+      <span class="tag-box">Prompt 4.11</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="stack">
+          <div class="card">
+            <p class="label">Bước 1 / Kiểm tra an toàn trước khi cài</p>
+            <p>Như Buổi 2: đọc qua kho trên GitHub và nhờ Claude soát nội dung skill trước khi đưa vào máy.</p>
           </div>
-          <h1 style="font-size: 2.8rem; font-weight: bold; color: var(--text-white); max-width: 1000px; line-height: 1.2;">
-            KIẾN TRÚC ĐA TÁC NHÂN (SUBAGENTS), KHỬ DẤU VẾT AI & TRỰC QUAN HÓA DỮ LIỆU LUẬN ÁN
-          </h1>
-          <p style="font-size: 1.25rem; color: var(--brand-blue); max-width: 850px;">
-            Làm chủ Agentic Workflow trong Claude Code · Khử 25 mẫu văn phong máy móc · Giải mã Watermark ẩn · Sinh Interactive Research Data Dashboard Artifact
-          </p>
-          <div style="margin-top: 24px; padding: 12px 28px; background: rgba(56, 189, 248, 0.08); border: 1px solid var(--border-medium); border-radius: var(--radius-md); font-size: 0.96rem; color: var(--text-body);">
-            Giảng viên: <b>Lưu Tuấn Anh</b> · CES Global — Trung Tâm Đào Tạo & Ứng Dụng Công Nghệ
+          <div class="prompt" data-nguon="lop" data-label="4.11. Cài skill vn-humanize ở mức global"><pre>Cài skill từ https://github.com/andyluu98/vn-humanize ở global skill cho tôi</pre></div>
+          <div class="card">
+            <p class="label">Bước 3 / Kiểm tra đã cài</p>
+            <p>Hỏi "Hãy liệt kê các skill bạn đang có". Chưa thấy vn-humanize thì mở cuộc trò chuyện mới rồi hỏi lại.</p>
           </div>
         </div>
-      </section>
-
-      <!-- SLIDE 02: BẢN ĐỒ 4 BUỔI HỌC -->
-      <section class="slide-panel" data-slide="2" data-notes="Nhìn lại lộ trình 4 buổi để học viên thấy được mình đã đi qua những mốc son nào: B1 dựng xưởng, B2 đọc tài liệu, B3 làm sạch dữ liệu và hồi quy, và B4 là đỉnh cao tích hợp đa tác nhân, tinh chỉnh ngôn từ và trực quan hóa số liệu.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">Tổng Quan Lộ Trình</span>
-            <h2 class="slide-title">Bản Đồ 4 Buổi Học Thực Chiến: Hành Trình Làm Chủ AI Luận Án</h2>
-          </div>
-          <span class="slide-badge">Buổi 4: Về Đích</span>
+        <div class="card solid">
+          <p class="label">Tiếp theo / Rà đoạn Thảo luận</p>
+          <ol class="steps">
+            <li>Lưu bản gốc của đoạn cần rà.</li>
+            <li>Rà theo chuẩn học thuật với humanizer.</li>
+            <li>Làm câu tiếng Việt tự nhiên với vn-humanize.</li>
+            <li>Đối soát số liệu, trích dẫn với bản gốc.</li>
+          </ol>
+          <p>Đọc lại thành tiếng: giọng cuối cùng phải là giọng của bạn. Prompt 4.12-4.14 ở Thực hành thêm.</p>
         </div>
-        <div class="slide-content-area">
-          <div class="grid-4col" style="height: 100%;">
-            <div class="academic-card">
-              <span class="card-badge badge-blue">Buổi 01 · Đã xong</span>
-              <h3 class="card-title">Thiết Lập Dự Án & 8 Kỹ Năng Cốt Lõi</h3>
-              <p class="card-text">Dựng Workspace chuẩn quốc tế, tạo <code>CLAUDE.md</code> Local và nạp bộ 10 skill học thuật chuyên sâu.</p>
-            </div>
-            <div class="academic-card">
-              <span class="card-badge badge-blue">Buổi 02 · Đã xong</span>
-              <h3 class="card-title">Tổng Quan Tài Liệu & Research Gap</h3>
-              <p class="card-text">Hỏi đáp sâu trên kho tài liệu với NotebookLM, bóc tách khoảng trống nghiên cứu, viết có trích dẫn APA 7th.</p>
-            </div>
-            <div class="academic-card">
-              <span class="card-badge badge-blue">Buổi 03 · Đã xong</span>
-              <h3 class="card-title">CLAUDE.md Global & Phân Tích Dữ Liệu</h3>
-              <p class="card-text">5 Super Rules, MarkItDown tiết kiệm 80% token, làm sạch 320 mẫu, Cronbach Alpha, Hồi quy và Mediation Bootstrap 95%.</p>
-            </div>
-            <div class="academic-card" style="border-color: var(--brand-gold); box-shadow: 0 0 20px var(--brand-gold-glow);">
-              <span class="card-badge badge-gold">Buổi 04 · Hôm Nay</span>
-              <h3 class="card-title" style="color: var(--brand-gold);">Subagents, Humanizer & Dashboard Artifact</h3>
-              <p class="card-text">Master-Worker đa nhiệm, khử 25 mẫu văn phong AI, quét sạch Unicode ẩn, sinh Dashboard dữ liệu sống và bảo vệ luận án.</p>
-            </div>
-          </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Giảng viên chạy prompt 4.11 trên lớp sau khi cho lớp xem nhanh kho andyluu98/vn-humanize trên GitHub. Kiểm tra bằng câu "Hãy liệt kê các skill bạn đang có". Giới thiệu 4 bước rà đoạn Thảo luận ở thẻ bên phải; học viên luyện với prompt 4.12-4.14 sau buổi.</aside>
+  </section>
+
+  <!-- Trang 26: ký tự ẩn -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Ký tự ẩn trong bản thảo">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / Ký tự ẩn</p>
+        <h2>Ký tự ẩn: rác vô hình trong bản thảo</h2>
+        <p class="lead">Máy tính vẫn lưu nhưng màn hình không hiện. Lọt vào khi sao chép từ trang web, file PDF hay khung chat.</p>
+      </div>
+      <span class="tag-box">Unicode ẩn</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Những ký tự hay gặp</p>
+          <ul>
+            <li><code>U+200B</code>: khoảng trắng độ rộng 0.</li>
+            <li><code>U+200C</code>, <code>U+200D</code>: ký tự nối.</li>
+            <li><code>U+2060</code>, <code>U+FEFF</code>.</li>
+            <li><code>U+202A</code> đến <code>U+202E</code>: nhóm điều khiển chiều chữ.</li>
+          </ul>
         </div>
-      </section>
-
-      <!-- SLIDE 03: NHỊP BUỔI HỌC 150 PHÚT -->
-      <section class="slide-panel" data-slide="3" data-notes="Giải thích nhịp 4 khối của buổi học hôm nay. Không còn học làm website cá nhân hay deploy Vercel rườm rà nữa, mà toàn bộ 150 phút tập trung vào các vũ khí sắc bén nhất cho Luận án tiến sĩ và Bài báo Scopus.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag gold">Kế Hoạch Giảng Dạy</span>
-            <h2 class="slide-title">Nhịp Buổi Học 150 Phút: Tập Trung Tuyệt Đối Cho Luận Án</h2>
-          </div>
-          <span class="slide-badge">150 Phút Thực Chiến</span>
+        <div class="card">
+          <p class="label">Hậu quả khi để sót</p>
+          <ul>
+            <li><b>Word:</b> ngắt dòng giữa chữ, Ctrl+F không tìm thấy từ có thật.</li>
+            <li><b>LaTeX:</b> báo lỗi ký tự Unicode và không biên dịch được.</li>
+            <li><b>Hệ thống nộp bài:</b> một số nơi có thể báo lỗi mã hóa.</li>
+          </ul>
         </div>
-        <div class="slide-content-area">
-          <div class="grid-4col">
-            <div class="academic-card">
-              <span class="card-badge badge-blue">Khối 1 · 40 Phút</span>
-              <h3 class="card-title">Kiến Trúc Agent & Subagents</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
-                <li>Workflow vs Agent vs Subagent</li>
-                <li>Ranh giới Context & Cách ly 100%</li>
-                <li>Tờ giấy giao việc & Log tự hủy</li>
-                <li>P1A trích xuất 5 bài báo · P1B kiểm toán CSV</li>
-              </ul>
-            </div>
-            <div class="academic-card">
-              <span class="card-badge badge-purple">Khối 2 · 40 Phút</span>
-              <h3 class="card-title">Humanizer & Watermark Remover</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
-                <li>Bóc tách 25 mẫu câu sáo rỗng</li>
-                <li>Khử vết tích AI bằng skill</li>
-                <li>Giải mã Zero-width Unicode</li>
-                <li>Tẩy sạch ký tự rác ẩn file</li>
-              </ul>
-            </div>
-            <div class="academic-card" style="border-color: var(--brand-emerald);">
-              <span class="card-badge badge-emerald">Khối 3 · 50 Phút</span>
-              <h3 class="card-title">Dashboard Artifact Tương Tác</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
-                <li>Tư duy Dashboard học thuật</li>
-                <li>Claude sinh file HTML độc lập</li>
-                <li>Chart.js, Path Model, KPI</li>
-                <li>Bộ lọc dữ liệu tương tác sống</li>
-              </ul>
-            </div>
-            <div class="academic-card">
-              <span class="card-badge badge-rose">Khối 4 · 20 Phút</span>
-              <h3 class="card-title">Diễn Tập Bảo Vệ & Tổng Kết</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
-                <li>Skill defense-prep tạo 15 slide</li>
-                <li>Dự đoán 15 câu hỏi Hội đồng</li>
-                <li>Kịch bản trả lời đanh thép</li>
-                <li>Nghiệm thu toàn bộ khóa học</li>
-              </ul>
-            </div>
-          </div>
+      </div>
+      <p class="note"><b>Ghi nhớ:</b> script làm sạch chỉ dọn ký tự vô hình. Nó không đổi câu chữ, nên không thay được bước rà văn phong ở trên.</p>
+    </div>
+    <aside class="speaker-note">Ký tự vô hình là ký tự máy tính vẫn lưu nhưng màn hình không hiện. Kể các hậu quả thực tế: Word ngắt dòng giữa chữ, Ctrl+F không tìm thấy từ; LaTeX không biên dịch được; một số hệ thống nộp bài báo lỗi mã hóa. Nhắc: làm sạch ký tự ẩn không thay được bước rà văn phong.</aside>
+  </section>
+
+  <!-- Trang 27: làm sạch và khai báo AI -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Làm sạch ký tự ẩn và khai báo AI">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / watermark-tool và khai báo AI</p>
+        <h2>Làm sạch ký tự ẩn và khai báo AI</h2>
+        <p class="lead">Script và file mẫu ở <code>demo/watermark-tool/</code>; prompt chạy script (4.15) ở Thực hành thêm.</p>
+      </div>
+      <span class="tag-box">Làm sạch, minh bạch</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">clean_unicode_watermarks.py làm gì</p>
+          <ol class="steps">
+            <li>Liệt kê từng loại ký tự ẩn và số lần xuất hiện.</li>
+            <li>Tạo bản sao lưu có đuôi <code>_backup</code>, rồi ghi bản sạch đè lên file đang quét.</li>
+            <li>Chạy lần hai phải báo file đã sạch.</li>
+          </ol>
+          <p>Lệnh Terminal tương đương:</p>
+          <p><code>python clean_unicode_watermarks.py [đường dẫn file]</code></p>
         </div>
-      </section>
-
-      <!-- SLIDE 04: GIẢI PHẪU 3 CẤP ĐỘ AI: WORKFLOW VS AGENT VS SUBAGENT -->
-      <section class="slide-panel" data-slide="4" data-notes="Phân biệt 3 cấp độ: Workflow, Agent và Subagent theo tài liệu chuẩn 'Building Effective Agents' của Anthropic. Làm rõ vì sao luận án tiến sĩ không thể dùng Workflow cứng hay Prompt đơn lẻ, mà bắt buộc phải hiểu cơ chế Vòng lặp tự chủ (Autonomous Loop) và Tác nhân cách ly.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">Chuẩn Mực Anthropic · Building Effective Agents</span>
-            <h2 class="slide-title">Giải Phẫu 3 Cấp Độ Tự Động Hóa: Workflow vs Agent vs Subagent</h2>
-          </div>
-          <span class="slide-badge">Khối 1: Kiến Trúc Subagents</span>
+        <div class="card solid">
+          <p class="label">Khai báo sử dụng AI / Ví dụ</p>
+          <p>"Tác giả đã sử dụng Claude Code để hỗ trợ rà soát chính tả, định dạng bảng biểu và gợi ý cách diễn đạt. Toàn bộ số liệu, thiết kế mô hình và kết luận khoa học do tác giả kiểm chứng độc lập và chịu trách nhiệm."</p>
+          <p>Đặt ở Lời cảm ơn, Phương pháp hoặc mục tuyên bố riêng theo quy định của trường, tạp chí.</p>
         </div>
-        <div class="slide-content-area">
-          <div class="grid-3col">
-            <div class="academic-card" style="border-top: 4px solid var(--text-dim);">
-              <span class="card-badge">1. Workflow (Cố Định)</span>
-              <h3 class="card-title">Dây Chuyền Tuyến Tính</h3>
-              <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 0.85rem; color: var(--brand-blue); margin: 8px 0;">
-                Input ➔ Bước A ➔ Bước B ➔ Output
-              </div>
-              <p class="card-text">
-                Hệ thống chuỗi lệnh hoặc prompt chaining cố định. Giống dây chuyền đóng gói: chỉ đi theo đường ray có sẵn, <b>không có khả năng tự xoay xở</b> khi gặp kết quả hồi quy dị biệt hay lỗi file. Thất bại trước độ phức tạp 150 trang của luận án.
-              </p>
-            </div>
+      </div>
+      <p class="note"><b>Lưu ý:</b> script đọc file văn bản UTF-8 như .md, .txt. Bản thảo Word thì đổi sang Markdown bằng MarkItDown (Buổi 3) trước, hoặc nói rõ với Claude đây là file Word.</p>
+    </div>
+    <aside class="speaker-note">Giới thiệu script clean_unicode_watermarks.py: quét, liệt kê ký tự ẩn, tạo bản sao lưu _backup, ghi bản sạch; chạy lần hai phải báo sạch. Làm sạch ký tự ẩn là để file in, biên dịch và nộp không lỗi; minh bạch học thuật vẫn cần bản khai báo sử dụng AI đã học ở Buổi 3.</aside>
+  </section>
 
-            <div class="academic-card" style="border-top: 4px solid var(--brand-blue); background: rgba(56, 189, 248, 0.04);">
-              <span class="card-badge badge-blue">2. Agent (Tự Trị)</span>
-              <h3 class="card-title">Vòng Lặp Tự Chủ (Loop)</h3>
-              <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 0.85rem; color: var(--brand-emerald); margin: 8px 0;">
-                Goal ➔ Reason ➔ Tool ➔ Observe ➔ Loop
-              </div>
-              <p class="card-text">
-                Hệ thống mà <b>LLM tự điều khiển vòng lặp hành động</b>. Bạn chỉ giao mục tiêu lớn, Agent tự suy nghĩ, tự chọn công cụ (đọc file, chạy code Python, sửa lỗi) cho đến khi đạt đích. <b>Claude Code chính là một Agent</b> đang pair-programming cùng bạn.
-              </p>
-            </div>
+  <!-- Trang 28: bảo vệ là hệ thống lập luận -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Bảo vệ: một hệ thống lập luận">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 8 / Chuẩn bị bảo vệ</p>
+        <h2>Bảo vệ: một hệ thống lập luận</h2>
+        <p class="lead">Hội đồng xem khoảng trống, khung lý thuyết, phương pháp, kết quả và đóng góp có nối với nhau không.</p>
+      </div>
+      <span class="tag-box">defense-prep</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card"><p class="label">01</p><h3>Slide minh họa cho lời nói</h3><p>Không phải bản để đọc. Một slide một thông điệp.</p></div>
+        <div class="card solid"><p class="label">02</p><h3>Trả lời theo khung PREP</h3><p>Ý chính trong một câu, lý do, bằng chứng (số liệu, bảng, chương), rồi chốt về đóng góp của luận án.</p></div>
+        <div class="card"><p class="label">03</p><h3>Không giấu hạn chế</h3><p>Chuẩn bị sẵn cách giải thích trung thực.</p></div>
+        <div class="card"><p class="label">04</p><h3>Không biết thì nói chưa khảo sát sâu</h3><p>Nêu hướng kiểm tra tiếp. Không bịa số liệu hay trích dẫn.</p></div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Skill <code>defense-prep</code> trong bộ skill của khóa giúp bạn chuẩn bị theo đúng tinh thần này.</span></p>
+    <aside class="speaker-note">Hội đồng không chấm từng slide riêng lẻ mà xem cả hệ thống lập luận. Giải thích khung PREP: ý chính, lý do, bằng chứng, chốt về đóng góp. Nhấn mạnh không giấu hạn chế và không bịa khi không biết.</aside>
+  </section>
 
-            <div class="academic-card" style="border-top: 4px solid var(--brand-purple); background: rgba(168, 85, 247, 0.04);">
-              <span class="card-badge badge-purple">3. Subagent (Cách Ly)</span>
-              <h3 class="card-title">Trợ Lý Chuyên Trách</h3>
-              <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 0.85rem; color: var(--brand-purple); margin: 8px 0;">
-                Main ➔ "Tờ Giấy" ➔ Subagent ➔ Kết Quả
-              </div>
-              <p class="card-text">
-                Một <b>phiên bản Claude độc lập</b> do Agent chính sinh ra để giải quyết một tác vụ con có phạm vi xác định. Chạy trong <b>Context Window hoàn toàn riêng biệt</b>, cày xới dữ liệu thô khổng lồ, nộp báo cáo rồi tự giải phóng bộ nhớ!
-              </p>
-            </div>
-          </div>
+  <!-- Trang 29: khung slide bảo vệ -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Khung slide bảo vệ">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 8 / Khung slide</p>
+        <h2>Khung slide cho bài 20-30 phút</h2>
+        <p class="lead">Tám nhóm slide theo mạch lập luận; nhóm dự phòng chỉ dùng khi hỏi đáp.</p>
+      </div>
+      <span class="tag-box">8 nhóm slide</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead>
+          <tr><th>Nhóm slide</th><th>Nội dung</th><th>Thời lượng</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Mở đầu</b></td><td>Tên đề tài, bố cục, lý do chọn đề tài</td><td>2 phút</td></tr>
+          <tr><td><b>Vấn đề</b></td><td>Bối cảnh, khoảng trống, mục tiêu, câu hỏi nghiên cứu</td><td>4 phút</td></tr>
+          <tr><td><b>Khung lý thuyết</b></td><td>Lý thuyết nền, mô hình, giả thuyết</td><td>4 phút</td></tr>
+          <tr><td><b>Phương pháp</b></td><td>Thiết kế, mẫu, công cụ đo, cách phân tích</td><td>5 phút</td></tr>
+          <tr class="hl"><td><b>Kết quả</b></td><td>Kết quả chính theo từng câu hỏi nghiên cứu</td><td>7 phút</td></tr>
+          <tr><td><b>Thảo luận</b></td><td>Đóng góp, hàm ý</td><td>4 phút</td></tr>
+          <tr><td><b>Kết thúc</b></td><td>Hạn chế, hướng nghiên cứu tiếp, kết luận</td><td>2 phút</td></tr>
+          <tr><td><b>Dự phòng</b></td><td>Bảng phụ, kiểm định thêm, đạo đức nghiên cứu</td><td>Dùng khi hỏi đáp</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Mẹo:</b> ghi rõ cấp bảo vệ (cơ sở, phản biện độc lập, cấp trường hoặc học viện) và quy định của trường để defense-prep chuẩn bị đúng.</p>
+    </div>
+    <aside class="speaker-note">Đi qua 8 nhóm slide và thời lượng gợi ý. Nhóm Kết quả chiếm nhiều thời gian nhất. Bảo vệ luận án ở Việt Nam thường qua nhiều cấp, nên ghi rõ cấp bảo vệ khi nhờ defense-prep. Prompt dựng khung 15 slide (4.16) ở chương Thực hành thêm; có khung rồi có thể dựng slide bằng công cụ làm slide đã học ở Buổi 2.</aside>
+  </section>
 
-          <div class="academic-card" style="margin-top: 14px; background: rgba(245, 158, 11, 0.06); border-color: var(--brand-gold);">
-            <b style="color: var(--brand-gold); font-size: 0.98rem;">🎯 Kết Luận Bản Chất Dành Cho Nghiên Cứu Sinh:</b>
-            <span class="card-text" style="font-size: 0.94rem;">
-              Không dùng LLM như một công cụ gõ chữ (Workflow), hãy nâng cấp lên tư duy <b>Tổng Chỉ Huy Luận Án</b>: Bạn giao mục tiêu cho Main Agent, và Main Agent điều phối các Subagents cày cuốc tài liệu độc lập!
-            </span>
-          </div>
+  <!-- Trang 30: câu hỏi phản biện và bảo vệ thử -->
+  <section class="slide" data-chapter="IV. Bản thảo, bảo vệ" data-title="Câu hỏi phản biện và bảo vệ thử">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 8 / Phản biện</p>
+        <h2>Câu hỏi phản biện và bảo vệ thử</h2>
+        <p class="lead">Giao cho agent phản biện hoặc một subagent: đọc với cái đầu trống nên hỏi giống người ngoài.</p>
+      </div>
+      <span class="tag-box">Diễn tập</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g3 fill">
+        <div class="card">
+          <p class="label">Bước 1 / Dự đoán câu hỏi</p>
+          <p>15 câu hỏi chất vấn khó nhất, tập trung vào:</p>
+          <ul>
+            <li>Tính đại diện của mẫu và cách chọn mẫu.</li>
+            <li>Thiên lệch phương pháp chung (CMV).</li>
+            <li>Kiểm định trung gian và cách diễn đạt với dữ liệu cắt ngang.</li>
+          </ul>
         </div>
-      </section>
-
-      <!-- SLIDE 05: RANH GIỚI CONTEXT & KÊNH GIAO TIẾP 1 CHIỀU -->
-      <section class="slide-panel" data-slide="5" data-notes="Điểm mấu chốt kỹ thuật: Context Window Bloat trong Luận án 150 trang. Giải thích cơ chế cô lập 100%, kênh giao tiếp 1 chiều qua 'tờ giấy giao việc' (Task Prompt), và cơ chế tự hủy của logs dữ liệu trung gian.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag rose">Bản Chất Kỹ Thuật Lõi</span>
-            <h2 class="slide-title">Ranh Giới Context Window & Kênh Giao Tiếp 1 Chiều</h2>
-          </div>
-          <span class="slide-badge">Bảo Vệ Bộ Nhớ 150 Trang</span>
+        <div class="card">
+          <p class="label">Bước 2 / Câu trả lời mẫu</p>
+          <p>Với 5 câu nguy hiểm nhất, soạn câu trả lời theo khung PREP: khiêm tốn, cầu thị, chặt chẽ về phương pháp, dẫn đúng số liệu trong dự án, không bịa.</p>
         </div>
-        <div class="slide-content-area">
-          <div class="grid-3col">
-            <div class="academic-card" style="border-left: 4px solid var(--brand-rose);">
-              <span class="card-badge badge-rose">Cơn Ác Mộng Cũ</span>
-              <h3 class="card-title">Mù Sương Ngữ Cảnh (Saturation)</h3>
-              <p class="card-text">
-                Khi dồn hàng chục bài báo và dữ liệu khảo sát vào 1 chat duy nhất, context phình to &gt;100k tokens. AI bị loãng trí nhớ, quên các chỉ thị gốc trong <code>CLAUDE.md</code>, nhầm lẫn các biến số mô hình và bắt đầu sinh ảo giác (bịa số liệu).
-              </p>
-            </div>
-
-            <div class="academic-card" style="border-left: 4px solid var(--brand-blue);">
-              <span class="card-badge badge-blue">Sự Cô Lập 100%</span>
-              <h3 class="card-title">Context Window Tinh Sạch</h3>
-              <p class="card-text">
-                Subagent được sinh ra với một không gian bộ nhớ <b>mới tinh 100%</b>: Không thấy lịch sử chat trước đó, không biết các file cha từng mở. Bắt đầu với một cái đầu hoàn toàn trong sạch, dồn 100% trí lực phân tích cho một bài toán duy nhất.
-              </p>
-            </div>
-
-            <div class="academic-card" style="border-left: 4px solid var(--brand-emerald);">
-              <span class="card-badge badge-emerald">Kỳ Diệu Của Subagent</span>
-              <h3 class="card-title">Dữ Liệu Trung Gian Tự Hủy</h3>
-              <p class="card-text">
-                Subagent có thể đọc 50.000 từ tài liệu thô, chạy hàng chục script thử sai, sinh ra hàng ngàn dòng log... <b>TẤT CẢ TỰ HỦY HOÀN TOÀN</b> khi xong việc. Chỉ duy nhất 1 bảng kết luận sạch (500 từ) được chuyển về bàn làm việc chính!
-              </p>
-            </div>
-          </div>
-
-          <div class="academic-card" style="margin-top: 14px; background: rgba(56, 189, 248, 0.05); border-color: var(--brand-blue);">
-            <div style="display: flex; gap: 16px; align-items: center;">
-              <div style="font-size: 2.2rem;">📝</div>
-              <div>
-                <b style="color: var(--brand-blue); font-size: 1.05rem;">"Tờ Giấy Giao Việc" (Task Prompt) Là Cầu Nối Duy Nhất</b>
-                <p class="card-text" style="font-size: 0.93rem; margin-top: 2px;">
-                  Agent chính và Subagent không dùng chung não bộ. Kênh giao tiếp duy nhất là nội dung prompt giao việc. Mọi chỉ dẫn (đường dẫn file chính xác, tiêu chí lọc, cấu trúc bảng đầu ra) bắt buộc phải ghi rõ trên "tờ giấy giao việc".
-                </p>
-              </div>
-            </div>
-          </div>
+        <div class="card solid">
+          <p class="label">Bước 3 / Bảo vệ thử</p>
+          <p>Claude hỏi từng câu, chờ bạn trả lời rồi mới nhận xét: đủ ý chính, lý do, bằng chứng và phần chốt chưa, có chỗ nào nói quá điều dữ liệu cho phép không.</p>
         </div>
-      </section>
+      </div>
+      <p class="note"><b>Mẹo:</b> hội đồng có thể hỏi bạn đã dùng AI thế nào. Skill defense-prep có sẵn phần soạn tuyên bố sử dụng AI và câu trả lời ngắn.</p>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Luyện cả ba bước với prompt 4.16-4.18 ở chương <b>Thực hành thêm</b>.</span></p>
+    <aside class="speaker-note">Giải thích vì sao giao việc dự đoán câu hỏi cho agent phản biện hoặc subagent: nó đọc bản thảo với cái đầu trống, không bị ảnh hưởng bởi những gì học viên đã giải thích cho Claude, nên hỏi giống người ngoài hơn. Đọc câu trả lời mẫu chưa đủ, phải tập trả lời bằng lời của chính mình, từng câu một.</aside>
+  </section>
 
-      <!-- SLIDE 06: ẨN DỤ SƯ PHẠM & 2 GIỚI HẠN CỨNG CỦA ANTHROPIC -->
-      <section class="slide-panel" data-slide="6" data-notes="Ẩn dụ sư phạm rất trực quan: Chủ nhiệm đề tài và Trợ lý nghiên cứu qua khe cửa. Nhấn mạnh 2 giới hạn kỹ thuật cứng của Anthropic mà học viên cần biết để không ra lệnh sai: Không có Subagent lồng nhau và Không hỏi người dùng giữa chừng.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag gold">Tư Duy Điều Hành & Giới Hạn Kỹ Thuật</span>
-            <h2 class="slide-title">Ẩn Dụ Sư Phạm: "Chủ Nhiệm Đề Tài" & 2 Giới Hạn Cứng</h2>
-          </div>
-          <span class="slide-badge">Quy Tắc Vận Hành</span>
+  <!-- Trang 31: quy trình 12 bước (1-6) -->
+  <section class="slide" data-chapter="V. Tổng kết" data-title="Quy trình 12 bước: bước 1-6">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 9 / Tổng kết khóa</p>
+        <h2>Quy trình 12 bước: bước 1-6</h2>
+        <p class="lead">Bốn buổi học ghép lại thành một quy trình hoàn chỉnh, từ lúc có đề tài đến lúc đứng trước hội đồng.</p>
+      </div>
+      <span class="tag-box">Bản đồ khóa</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead>
+          <tr><th>Bước</th><th>Học ở</th><th>Công cụ, skill, agent</th><th>Sản phẩm</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>1. Đề tài</b></td><td>Buổi 1</td><td>Claude Code, <code>research-framework</code></td><td>Tên đề tài, mục tiêu, câu hỏi nghiên cứu</td></tr>
+          <tr><td><b>2. CLAUDE.md</b></td><td>Buổi 1, Buổi 3</td><td>CLAUDE.md của đề tài và CLAUDE.md chung trên máy</td><td>Bối cảnh và quy tắc làm việc cho AI</td></tr>
+          <tr><td><b>3. Tài liệu</b></td><td>Buổi 1, Buổi 3</td><td>Cây thư mục chuẩn, MarkItDown</td><td>Kho tài liệu đã đổi sang Markdown, có index.md</td></tr>
+          <tr><td><b>4. Skill phân tích</b></td><td>Buổi 2</td><td>Skill phân tích bài báo do bạn đóng gói, <code>literature-review</code></td><td>Bản phân tích từng bài, có vị trí trích dẫn</td></tr>
+          <tr><td><b>5. Ma trận tổng quan</b></td><td>Buổi 2, Buổi 4</td><td>Subagent đọc song song</td><td>Ma trận tổng quan tài liệu</td></tr>
+          <tr><td><b>6. Khoảng trống nghiên cứu</b></td><td>Buổi 2</td><td>Skill tìm khoảng trống, <code>critical-review</code></td><td>Khoảng trống và đóng góp dự kiến</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="speaker-note">Tổng kết toàn khóa: bốn buổi ghép lại thành quy trình 12 bước, từ lúc có đề tài đến lúc đứng trước hội đồng. Mỗi bước nhắc lại đã học ở buổi nào, dùng công cụ gì và ra sản phẩm gì.</aside>
+  </section>
+
+  <!-- Trang 32: quy trình 12 bước (7-12) -->
+  <section class="slide" data-chapter="V. Tổng kết" data-title="Quy trình 12 bước: bước 7-12">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 9 / Tổng kết khóa</p>
+        <h2>Quy trình 12 bước: bước 7-12</h2>
+        <p class="lead">Nửa sau của quy trình: từ phương pháp, dữ liệu đến đội agent, bản thảo và bảo vệ.</p>
+      </div>
+      <span class="tag-box">Bản đồ khóa</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead>
+          <tr><th>Bước</th><th>Học ở</th><th>Công cụ, skill, agent</th><th>Sản phẩm</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>7. Phương pháp</b></td><td>Bộ skill của khóa</td><td><code>methodology-design</code></td><td>Thiết kế, mẫu, thang đo</td></tr>
+          <tr><td><b>8. Dữ liệu</b></td><td>Buổi 3</td><td><code>data-analysis</code>, subagent kiểm toán</td><td>Dữ liệu sạch, từ điển biến, báo cáo phân tích</td></tr>
+          <tr class="hl"><td><b>9. Agent Team</b></td><td>Buổi 4</td><td>Agent chuyên trách, sơ đồ đội, Agent Office</td><td>Đội agent cho đề tài</td></tr>
+          <tr><td><b>10. Bản thảo</b></td><td>Buổi 2, Buổi 4</td><td><code>academic-writing</code>, <code>humanizer</code>, vn-humanize, watermark-tool</td><td>Bản thảo chuẩn APA 7, đã rà văn phong, sạch ký tự ẩn</td></tr>
+          <tr><td><b>11. Phản biện</b></td><td>Buổi 4</td><td>Agent phản biện, <code>critical-review</code></td><td>Danh sách điểm yếu cần sửa</td></tr>
+          <tr><td><b>12. Bảo vệ</b></td><td>Buổi 4</td><td><code>defense-prep</code></td><td>Khung slide, bộ câu hỏi phản biện, câu trả lời mẫu</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Bảng tra nhanh "việc nào mở công cụ nào": <code>demo/cheat-sheet/CHEAT_SHEET_HE_SINH_THAI.md</code>.</span></p>
+    <aside class="speaker-note">Nửa sau của quy trình 12 bước. Giới thiệu cheat sheet hệ sinh thái công cụ AI cho nghiên cứu trong thư mục demo/cheat-sheet để học viên tra nhanh việc nào mở công cụ nào. Học viên ghi quy trình này thành file của riêng mình với prompt 4.19 ở Thực hành thêm.</aside>
+  </section>
+
+  <!-- Trang 33: checklist toàn khóa -->
+  <section class="slide" data-chapter="V. Tổng kết" data-title="Checklist toàn khóa">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 9 / Checklist</p>
+        <h2>Checklist toàn khóa</h2>
+        <p class="lead">Sau 4 buổi, dự án nghiên cứu của bạn có đủ 12 mục sau.</p>
+      </div>
+      <span class="tag-box">12 mục</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Buổi 1-3 / Nền móng</p>
+          <ul>
+            <li>Dự án trên Claude Code có CLAUDE.md cho đề tài, cây thư mục chuẩn và index.md.</li>
+            <li>CLAUDE.md chung trên máy với quy tắc an toàn dữ liệu: không xóa hàng loạt, cất bản cũ vào <code>_backup</code>, đánh số file mới.</li>
+            <li>Bộ skill nghiên cứu đã cài; biết kiểm tra an toàn một skill trước khi cài.</li>
+            <li>Skill phân tích bài báo và skill tìm khoảng trống do chính bạn đóng gói.</li>
+            <li>Ma trận tổng quan và bản nháp tổng quan chuẩn APA 7, có vị trí trích dẫn.</li>
+            <li>Tài liệu đã đổi sang Markdown bằng MarkItDown; Claude đã kết nối MCP.</li>
+            <li>Dữ liệu đã làm sạch kèm từ điển biến; báo cáo phân tích diễn đạt đúng mức với dữ liệu cắt ngang.</li>
+          </ul>
         </div>
-        <div class="slide-content-area">
-          <div class="grid-2col">
-            <div class="academic-card" style="border-left: 5px solid var(--brand-gold);">
-              <span class="card-badge badge-gold">Ẩn Dụ Sư Phạm Kinh Điển</span>
-              <h3 class="card-title">Chủ Nhiệm Đề Tài & Trợ Lý Qua Khe Cửa</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
-                <li><b>Bạn (NCS):</b> Chủ nhiệm đề tài (PI), định hướng chiến lược.</li>
-                <li><b>Claude Code:</b> Thư ký trưởng (Main Agent), quản lý đề cương và hiến pháp <code>CLAUDE.md</code>.</li>
-                <li><b>Subagent:</b> Trợ lý nghiên cứu ngồi ở phòng lưu trữ kế bên. Cậu ấy không nghe được hai Thầy trò trao đổi từ sáng đến giờ.</li>
-                <li><b>Vận hành:</b> Thư ký trưởng đẩy "tờ giấy giao việc" qua khe cửa. Trợ lý cày nát 5 tệp tài liệu, ghi lại 1 trang tóm tắt, đẩy ngược lại qua khe cửa. Phòng của Chủ nhiệm luôn thoáng đãng, tinh tươm!</li>
-              </ul>
-            </div>
-
-            <div class="academic-card" style="border-left: 5px solid var(--brand-rose); background: rgba(244, 63, 94, 0.03);">
-              <span class="card-badge badge-rose">2 Giới Hạn Cứng Chuẩn Anthropic</span>
-              <h3 class="card-title">Không Thể Phá Vỡ Của Subagent</h3>
-              <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px;">
-                <div style="background: rgba(0,0,0,0.25); padding: 10px 14px; border-radius: 6px;">
-                  <b style="color: var(--brand-rose);">1. KHÔNG THỂ có Subagent lồng nhau (No Nested Subagents):</b>
-                  <p class="card-text" style="font-size: 0.9rem; margin-top: 2px;">
-                    Không có ủy quyền đa cấp (ông giao cha, cha giao con, con giao cháu). Subagent chỉ là cấp thi hành cuối cùng, không thể tự sinh thêm subagent con.
-                  </p>
-                </div>
-                <div style="background: rgba(0,0,0,0.25); padding: 10px 14px; border-radius: 6px;">
-                  <b style="color: var(--brand-rose);">2. KHÔNG THỂ hỏi người dùng giữa chừng:</b>
-                  <p class="card-text" style="font-size: 0.9rem; margin-top: 2px;">
-                    Subagent chạy tự chủ hoàn toàn và <b>tự động từ chối mọi thao tác cần xin quyền phê duyệt (permission)</b>. Tờ giấy giao việc phải độc lập, đủ thông tin và đủ đường dẫn ngay từ đầu!
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="card">
+          <p class="label">Buổi 4 / Đội agent và về đích</p>
+          <ul>
+            <li>Phân biệt được Workflow, Agent, Subagent, Agent Team và giao việc đúng loại.</li>
+            <li>Đội agent chuyên trách cho đề tài, có sơ đồ đội ghi model, effort, và Agent Office.</li>
+            <li>Bản thảo đã rà văn phong bằng humanizer và vn-humanize, đã làm sạch ký tự ẩn, có khai báo sử dụng AI.</li>
+            <li>Khung slide bảo vệ, bộ câu hỏi phản biện dự kiến và câu trả lời mẫu.</li>
+            <li>File quy trình nghiên cứu cá nhân với AI Agent nằm trong dự án.</li>
+          </ul>
         </div>
-      </section>
+      </div>
+    </div>
+    <aside class="speaker-note">Cho học viên tự đối chiếu dự án của mình với 12 mục. Mục nào còn thiếu thì làm tiếp với bài tập về nhà và các prompt ở chương Thực hành thêm.</aside>
+  </section>
 
-      <!-- SLIDE 07: QUY TẮC NGÓN TAY CÁI & BẢNG PHÂN BỔ 4 SUBAGENTS -->
-      <section class="slide-panel" data-slide="7" data-notes="Quy tắc ngón tay cái giúp học viên quyết định tức thì: việc nào nên ném cho Subagent, việc nào giữ lại ở Main Agent. Đi kèm bảng phân bổ 4 Subagents chuyên trách chuẩn mực cho Luận án tiến sĩ.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">Chiến Lược Phân Quyền</span>
-            <h2 class="slide-title">Quy Tắc Ngón Tay Cái Anthropic & Bảng Phân Bổ 4 Subagents</h2>
-          </div>
-          <span class="slide-badge">Hệ Thống Hóa</span>
+  <!-- Trang 34: mở rộng /mod -->
+  <section class="slide" data-chapter="V. Tổng kết" data-title="Mở rộng: đổi giao diện Claude Code">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 10 / Không bắt buộc</p>
+        <h2>Mở rộng: đổi giao diện Claude Code</h2>
+        <p class="lead">Đổi giao diện không ảnh hưởng dự án, skill hay agent; chỉ cho chỗ ngồi làm việc dễ chịu hơn.</p>
+      </div>
+      <span class="tag-box">Prompt 4.20</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="card">
+          <p class="label">Thao tác</p>
+          <ol class="steps">
+            <li>Mở Claude Code trên ứng dụng Claude Desktop.</li>
+            <li>Gõ lệnh dưới đây để mở phần đổi giao diện, rồi làm theo hướng dẫn hiện ra.</li>
+          </ol>
+          <p class="label">4.20. Mở phần đổi giao diện Claude Code</p>
+          <div class="prompt cmd" data-nguon="lop" data-label="4.20. Mở phần đổi giao diện Claude Code"><pre>/mod</pre></div>
+          <p>Chưa biết chọn gì: tham khảo bộ 30 giao diện có hình nền chuyển động tại</p>
+          <p><code>github.com/andyluu93/claude-code-desktop-mods</code></p>
         </div>
-        <div class="slide-content-area">
-          <div class="academic-card" style="background: rgba(16, 185, 129, 0.05); border-color: var(--brand-emerald); margin-bottom: 12px; padding: 12px 18px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <div>
-                <b style="color: var(--brand-emerald); font-size: 1rem;">👉 QUY TẮC NGÓN TAY CÁI (RULE OF THUMB):</b>
-                <span class="card-text" style="font-size: 0.92rem; margin-left: 8px;">
-                  "Nếu mô tả việc là: <b>'Đi tìm/đọc X rồi báo tôi đáp án'</b> ➔ <b>DÙNG SUBAGENT</b> (Input lớn, Output gọn, giữ context sạch).
-                  Nếu cần bàn bạc qua lại nhiều vòng, duyệt sửa file ➔ <b>GIỮ Ở MAIN AGENT</b>."
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <table class="table-academic">
-            <thead>
-              <tr>
-                <th style="width: 20%;">Tên Subagent</th>
-                <th style="width: 17%;">Skill Đi Kèm</th>
-                <th style="width: 35%;">Trọng Tâm Công Việc Cho Luận Án</th>
-                <th style="width: 28%;">Sản Phẩm Đầu Ra Tinh Sạch</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><b>1. Literature Screener</b></td>
-                <td><code>literature-review</code></td>
-                <td>Đọc 5-10 bài báo toàn văn (~50k từ), bóc tách trường phái lý thuyết, biến số và phát hiện thực nghiệm.</td>
-                <td>Bảng Ma Trận Tổng Hợp Lý Thuyết 1 trang + 3 Research Gaps.</td>
-              </tr>
-              <tr>
-                <td><b>2. Data & Method Auditor</b></td>
-                <td><code>data-analysis</code></td>
-                <td>Đối soát chéo dữ liệu thô CSV (320 mẫu) với báo cáo, rà soát Hedging tuyệt đối chống quy kết nhân quả.</td>
-                <td>Biên bản kiểm toán số liệu + Danh sách câu cần sửa Hedging.</td>
-              </tr>
-              <tr>
-                <td><b>3. Critical Reviewer</b></td>
-                <td><code>critical-review</code></td>
-                <td>Đóng vai Thầy Cô phản biện độc lập, săm soi thiết kế chọn mẫu, nguy cơ thiên lệch CMV và hạn chế mô hình.</td>
-                <td>Báo cáo phản biện độc lập + 3 khuyến nghị củng cố luận án.</td>
-              </tr>
-              <tr>
-                <td><b>4. Tone & Humanizer</b></td>
-                <td><code>humanizer</code></td>
-                <td>Khử 25 mẫu văn phong máy móc, gọt giũa câu cú tự nhiên nhưng bảo toàn 100% số liệu và trích dẫn APA 7th.</td>
-                <td>Bản thảo học thuật sắc sảo chuẩn văn phong tác giả con người.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="card dashed">
+          <p class="label">Lưu ý</p>
+          <p>Giao diện tải từ kho của người khác cũng là mã chạy trên máy bạn. Giữ thói quen của Buổi 2: đọc qua và nhờ Claude kiểm tra trước khi cài.</p>
         </div>
-      </section>
+      </div>
+    </div>
+    <aside class="speaker-note">Phần không bắt buộc, làm nếu còn thời gian. Giảng viên gõ /mod trên lớp để mở phần đổi giao diện, cho lớp xem bộ 30 giao diện tham khảo. Nhắc lại thói quen an toàn của Buổi 2: kiểm tra trước khi cài mã của người khác.</aside>
+  </section>
 
-      <!-- SLIDE 08: THAO TÁC P1A - TRÍCH XUẤT 5 BÀI BÁO TOÀN VĂN -->
-      <section class="slide-panel" data-slide="8" data-notes="Thực hành thao tác P1A: Cho Subagent đọc và trích xuất độc lập 5 bài báo toàn văn trong demo/bai-bao-toan-van/ (~50,000 từ). Học viên copy prompt và xem Subagent đốt cháy 50k tokens trong phòng cách ly và chỉ trả về 1 bảng Markdown sạch sẽ.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag emerald">Thực Hành Thao Tác P1A</span>
-            <h2 class="slide-title">P1A: Cho Subagent Trích Xuất 5 Bài Báo Toàn Văn Thành Ma Trận 1 Trang</h2>
-          </div>
-          <span class="slide-badge">Prompt Thực Chiến P1A</span>
+  <!-- Trang 35: bài tập về nhà -->
+  <section class="slide" data-chapter="V. Tổng kết" data-title="Bài tập về nhà">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 11 / Sau buổi học</p>
+        <h2>Bài tập về nhà</h2>
+        <p class="lead">Sáu việc làm trên đề tài thật của bạn, cùng hai hướng đi tiếp sau khóa.</p>
+      </div>
+      <span class="tag-box">6 bài tập</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="card">
+          <p class="label">Bài tập về nhà</p>
+          <ol class="steps">
+            <li>Cho subagent đọc 5-10 bài báo thật của đề tài, lưu ma trận lý thuyết vào thư mục tổng quan tài liệu.</li>
+            <li>Hoàn thiện đội agent: ít nhất 3 agent (phân tích số liệu, viết học thuật, phản biện), sơ đồ đội ghi rõ model và effort.</li>
+            <li>Dựng Agent Office cho đội và cập nhật mỗi khi đội thay đổi.</li>
+            <li>Rà một chương hoặc một bài báo đang viết theo đủ vòng: humanizer, vn-humanize, đối soát số liệu, làm sạch ký tự ẩn.</li>
+            <li>Soạn bộ 15 câu hỏi phản biện và tập trả lời 5 câu khó nhất với defense-prep.</li>
+            <li>Viết file quy trình nghiên cứu cá nhân và cập nhật mỗi khi xong một bước.</li>
+          </ol>
         </div>
-        <div class="slide-content-area">
-          <div style="margin-bottom: 10px;">
-            <p class="card-text" style="font-size: 0.94rem;">
-              📌 <b>Bối cảnh thực tế:</b> Thư mục <code>04-buoi-04-he-thong-hoa-va-portfolio/demo/01-bai-bao-pdf/</code> chứa 5 bài báo toàn văn định dạng PDF (~50,000 từ). Nếu Main Agent tự đọc, context window sẽ bị ngốn trọn 80%. Ta giao cho Subagent xử lý độc lập khối tài liệu lớn này!
-            </p>
-          </div>
-          <div class="prompt-terminal">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="terminal-dot dot-red"></span>
-                <span class="terminal-dot dot-yellow"></span>
-                <span class="terminal-dot dot-green"></span>
-              </div>
-              <span class="terminal-label">Prompt P1A: "Tờ Giấy Giao Việc" Chuẩn 3 Thành Phần Cho Subagent</span>
-              <button class="btn-copy-prompt" onclick="copyPrompt('promptP1A')">📋 Copy Prompt P1A</button>
-            </div>
-            <div class="terminal-body">
-              <pre class="terminal-code" id="promptP1A">Hãy dùng một subagent độc lập để thực hiện nhiệm vụ bóc tách tài liệu tổng quan sau:
-
-1. NGUỒN TÀI LIỆU CẦN ĐỌC:
-Đọc toàn bộ 5 bài báo toàn văn PDF trong thư mục:
-"04-buoi-04-he-thong-hoa-va-portfolio/demo/01-bai-bao-pdf/*.pdf" (hoặc *.md)
-
-2. TIÊU CHÍ BÓC TÁCH CHUYÊN MÔN:
-Với mỗi bài báo, hãy trích xuất chính xác 6 thông tin cốt lõi:
-- Tác giả & Năm xuất bản
-- Lý thuyết nền tảng được sử dụng (Theory)
-- Cỡ mẫu khảo sát & Đối tượng nghiên cứu (Sample)
-- Các biến số chính trong mô hình
-- Phát hiện thực nghiệm quan trọng nhất
-- Hạn chế nghiên cứu & Khoảng trống tác giả thừa nhận (Research Gap)
-
-3. ĐỊNH DẠNG ĐẦU RA BẮT BUỘC:
-- Trả về DUY NHẤT một bảng Ma Trận Tổng Hợp Lý Thuyết (Literature Synthesis Matrix) bằng Markdown gồm đúng 6 cột trên.
-- Phía dưới bảng, tóm tắt đúng 3 khoảng trống nghiên cứu (Gaps) chung mà 5 bài báo trên chưa giải quyết được.
-
-RÀNG BUỘC KỸ THUẬT: Chỉ trả về bảng kết quả và tóm tắt gap. TUYỆT ĐỐI KHÔNG đổ nguyên văn nội dung 5 bài báo vào cuộc trò chuyện chính để giữ context sạch sẽ!</pre>
-            </div>
-          </div>
-          <p style="font-size: 0.92rem; color: var(--brand-emerald); margin-top: 6px; font-weight: 500;">
-            ✓ Giá trị kỹ thuật: Toàn bộ 50,000 tokens đọc thô và logs trung gian tự hủy khi Subagent kết thúc. Bàn làm việc của bạn chỉ nhận 500 từ kết luận tinh sạch!
-          </p>
+        <div class="card dashed">
+          <p class="label">Bước tiếp theo / Tùy chọn</p>
+          <ul>
+            <li><b>Brief dựng trang portfolio nghiên cứu:</b> mô tả bằng lời để Claude Code dựng trang giới thiệu đề tài, kết quả và công bố. Làm checklist an toàn trước khi công khai.</li>
+            <li><b>Hướng dẫn viết một chương ebook</b> từ kết quả nghiên cứu: đưa phát hiện của luận án đến người đọc không chuyên.</li>
+          </ul>
         </div>
-      </section>
+      </div>
+    </div>
+    <aside class="speaker-note">Giao 6 bài tập về nhà, làm trên đề tài thật. Hai hướng đi tiếp là tùy chọn: brief dựng trang portfolio nghiên cứu và hướng dẫn viết chương ebook, cả hai có link trên web học viên.</aside>
+  </section>
 
-      <!-- SLIDE 09: THAO TÁC P1B - KIỂM TOÁN CHÉO DỮ LIỆU CSV & HEDGING -->
-      <section class="slide-panel" data-slide="9" data-notes="Thực hành thao tác P1B: Cho Subagent kiểm toán chéo dữ liệu khảo sát 320 mẫu và rà soát nguyên tắc Hedging trong báo cáo. Đảm bảo tính liêm chính và sự đanh thép của công trình.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag emerald">Thực Hành Thao Tác P1B</span>
-            <h2 class="slide-title">P1B: Cho Subagent Kiểm Toán Chéo Dữ Liệu CSV & Rà Soát Hedging</h2>
-          </div>
-          <span class="slide-badge">Prompt Thực Chiến P1B</span>
+  <!-- Trang 36: kết khóa -->
+  <section class="slide" data-chapter="V. Tổng kết" data-title="Kết khóa">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Kết khóa</p>
+        <h2>Tự kiểm tra và kết khóa</h2>
+        <p class="lead">Năm câu tự kiểm tra cuối buổi, và điều quan trọng nhất mang về sau khóa.</p>
+      </div>
+      <span class="tag-box">Về đích</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Tự kiểm tra cuối buổi</p>
+          <ul>
+            <li>Giải thích được bằng lời của mình khác nhau giữa Workflow, Agent, Subagent và Agent Team.</li>
+            <li>Có file Word tổng hợp 5 bài báo do 5 subagent đọc song song.</li>
+            <li>Có agent chuyên trách trong <code>.claude/agents/</code>, sơ đồ đội ghi model, effort và Agent Office mở được.</li>
+            <li>Có một đoạn bản thảo đã rà văn phong, đối soát số liệu và sạch ký tự ẩn.</li>
+            <li>Có bộ câu hỏi phản biện dự kiến kèm câu trả lời mẫu, và file quy trình nghiên cứu cá nhân.</li>
+          </ul>
         </div>
-        <div class="slide-content-area">
-          <div style="margin-bottom: 10px;">
-            <p class="card-text" style="font-size: 0.94rem;">
-              📌 <b>Bối cảnh thực tế:</b> File CSV khảo sát thực tế và báo cáo phân tích PDF đã được đặt sẵn tại <code>04-buoi-04-he-thong-hoa-va-portfolio/demo/02-du-lieu-va-bao-cao-kiem-toan/</code>. Subagent đối soát độc lập, cực kỳ khách quan!
-            </p>
-          </div>
-          <div class="prompt-terminal">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="terminal-dot dot-red"></span>
-                <span class="terminal-dot dot-yellow"></span>
-                <span class="terminal-dot dot-green"></span>
-              </div>
-              <span class="terminal-label">Prompt P1B: Kiểm Toán Số Liệu & Rà Soát Kỷ Luật Hedging</span>
-              <button class="btn-copy-prompt" onclick="copyPrompt('promptP1B')">📋 Copy Prompt P1B</button>
-            </div>
-            <div class="terminal-body">
-              <pre class="terminal-code" id="promptP1B">Hãy khởi tạo một subagent đóng vai trò Kiểm Toán Viên Dữ Liệu Độc Lập (Data Auditor):
+        <div class="card solid">
+          <p class="label">Lời chúc</p>
+          <h3>Chúc mừng các tân tiến sĩ và nhà khoa học</h3>
+          <p>AI làm nhanh phần đọc, tính, soạn. Phần quyết định vẫn là của bạn: chọn câu hỏi nghiên cứu, kiểm chứng số liệu và nguồn, chịu trách nhiệm trước hội đồng.</p>
+          <p>CES Global hân hạnh đồng hành cùng sự nghiệp học thuật của thầy cô.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Cho học viên tự đánh dấu 5 câu tự kiểm tra. Chốt lại thông điệp toàn khóa: AI làm nhanh phần đọc, tính, soạn; phần quyết định vẫn là của nhà nghiên cứu. Cảm ơn và chúc mừng học viên hoàn thành khóa học.</aside>
+  </section>
+
+  <!-- Trang 37: thực hành thêm, giới thiệu -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Thực hành thêm: giới thiệu">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Sau buổi học</p>
+        <h2>Thực hành thêm: 13 prompt luyện tập</h2>
+        <p class="lead">Prompt để học viên tự luyện sau buổi, không chạy trên lớp. Có đủ trên web học viên, mục Kho prompt.</p>
+      </div>
+      <span class="tag-box">Thực hành thêm</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead>
+          <tr><th>Nhóm</th><th>Prompt</th><th>Luyện gì</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Subagent</b> (Phần 3)</td><td>4.2, 4.3</td><td>Tờ giấy giao việc đủ 3 phần: ma trận lý thuyết, kiểm toán số liệu độc lập</td></tr>
+          <tr><td><b>Agent và đội</b> (Phần 4-6)</td><td>4.5, 4.8, 4.10</td><td>Gọi agent vừa tạo, giao việc lớn cho cả đội, cập nhật sơ đồ và Agent Office</td></tr>
+          <tr><td><b>Rà bản thảo</b> (Phần 7)</td><td>4.12 - 4.15</td><td>humanizer, vn-humanize, đối soát số liệu, làm sạch ký tự ẩn</td></tr>
+          <tr><td><b>Bảo vệ</b> (Phần 8)</td><td>4.16 - 4.18</td><td>Khung slide bảo vệ, 15 câu hỏi phản biện, bảo vệ thử từng câu</td></tr>
+          <tr><td><b>Quy trình cá nhân</b> (Phần 9)</td><td>4.19</td><td>Ghi quy trình 12 bước thành file của riêng bạn</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Cách dùng:</b> sao chép prompt, thay phần trong ngoặc vuông (tô vàng) bằng thông tin của bạn, rồi gửi trong dự án nghiên cứu trên Claude Code.</p>
+    </div>
+    <aside class="speaker-note">Giới thiệu nhanh chương Thực hành thêm: 13 prompt để học viên tự luyện sau buổi, không chạy trên lớp. Tất cả có trên web học viên, mục Kho prompt, lọc theo nhãn Thực hành thêm.</aside>
+  </section>
+
+  <!-- Trang 38: 4.2 (prompt dài, trang không có tiêu đề lớn để vừa khung) -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="4.2: ma trận lý thuyết">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 3</p>
+        <h2>Subagent lập ma trận lý thuyết</h2>
+        <p class="lead">Luyện tờ giấy giao việc đủ 3 phần: nguồn tài liệu, tiêu chí bóc tách, đầu ra bắt buộc.</p>
+      </div>
+      <span class="tag-box">Prompt 4.2</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt long" data-nguon="them" data-label="4.2. Subagent lập ma trận lý thuyết từ 5 bài báo"><pre>Hãy dùng một subagent độc lập để bóc tách tài liệu tổng quan:
+
+1. NGUỒN TÀI LIỆU:
+Đọc toàn bộ 5 bài báo PDF trong thư mục: [đường dẫn thư mục chứa 5 bài báo]
+
+2. TIÊU CHÍ BÓC TÁCH:
+Với mỗi bài báo, trích xuất 6 thông tin:
+- Tác giả và năm xuất bản
+- Lý thuyết nền được sử dụng
+- Cỡ mẫu và đối tượng nghiên cứu
+- Các biến chính trong mô hình
+- Phát hiện quan trọng nhất
+- Hạn chế và khoảng trống tác giả thừa nhận
+
+3. ĐẦU RA:
+- Một bảng ma trận tổng hợp tài liệu bằng Markdown, đúng 6 cột trên, mỗi bài một dòng.
+- Dưới bảng: 3 khoảng trống nghiên cứu chung mà 5 bài chưa giải quyết.
+
+RÀNG BUỘC: Chỉ dùng thông tin có trong bài, ghi số trang cho từng ý nếu có; không có thì ghi "Tài liệu không đề cập". Chỉ trả về bảng và 3 khoảng trống, không chép nguyên văn bài báo vào cuộc trò chuyện chính.</pre></div>
+    </div>
+    <aside class="speaker-note">Prompt 4.2 dài nên chữ chia 2 cột. Kết quả mong đợi: một ma trận lý thuyết 5 dòng kèm 3 khoảng trống nghiên cứu. Muốn giữ lại thì nói thêm: "Lưu bảng này thành file .md trong thư mục tổng quan tài liệu, cập nhật index.md".</aside>
+  </section>
+
+  <!-- Trang 39: 4.3 -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="4.3: kiểm toán số liệu">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 3</p>
+        <h2>Subagent kiểm toán số liệu độc lập</h2>
+        <p class="lead">Luyện giao vai kiểm toán viên: subagent bắt đầu với bàn trống, không biết bạn kỳ vọng gì.</p>
+      </div>
+      <span class="tag-box">Prompt 4.3</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="them" data-label="4.3. Subagent kiểm toán số liệu độc lập"><pre>Hãy khởi tạo một subagent đóng vai Kiểm toán viên dữ liệu độc lập:
 
 1. NGUỒN DỮ LIỆU:
-- Đọc file báo cáo phân tích: "04-buoi-04-he-thong-hoa-va-portfolio/demo/02-du-lieu-va-bao-cao-kiem-toan/bao-cao-phan-tich-du-lieu.md" (hoặc .pdf).
-- Đọc file dữ liệu khảo sát gốc: "04-buoi-04-he-thong-hoa-va-portfolio/demo/02-du-lieu-va-bao-cao-kiem-toan/khao-sat-doi-moi-dnnvv.csv".
+- Báo cáo phân tích: [đường dẫn file báo cáo, ví dụ bao-cao-phan-tich-du-lieu.pdf]
+- Dữ liệu khảo sát gốc: [đường dẫn file dữ liệu, ví dụ khao-sat-doi-moi-dnnvv.csv]
 
 2. NHIỆM VỤ KIỂM TOÁN:
-- Đối soát chéo: Con số cỡ mẫu sạch N = 302, hệ số Cronbach Alpha của 4 thang đo (DL, IP, DC, FP) và hệ số hồi quy Beta trong bài viết có khớp 100% với dữ liệu phân tích không?
-- Kiểm tra kỷ luật Hedging: Có câu văn nào trong báo cáo vi phạm nguyên tắc nghiên cứu cắt ngang (dùng từ quy kết nhân quả tuyệt đối như "chứng minh chuyển đổi số gây ra thành công", "chắc chắn dẫn đến") không?
+- Đối soát: cỡ mẫu sạch, hệ số Cronbach's Alpha của từng thang đo và các hệ số hồi quy ghi trong báo cáo có khớp với dữ liệu gốc không.
+- Kiểm tra cách diễn đạt: có câu nào quy kết nhân quả tuyệt đối với dữ liệu khảo sát cắt ngang (ví dụ "chứng minh ... gây ra", "chắc chắn dẫn đến") không.
 
-3. ĐẦU RA BẮT BUỘC:
-- Trả về đúng 1 Bảng Biên Bản Kiểm Toán gồm 4 cột: Hạng mục kiểm tra, Trạng thái (Đạt / Cảnh báo), Chi tiết phát hiện và Đề xuất câu sửa đổi chuẩn mực.</pre>
-            </div>
-          </div>
-          <p style="font-size: 0.92rem; color: var(--brand-emerald); margin-top: 6px; font-weight: 500;">
-            ✓ Giá trị kỹ thuật: Dữ liệu lớn của file CSV không làm ô nhiễm context của cuộc thảo luận. Bạn có ngay trợ lý kiểm toán độc lập, khắt khe phát hiện lỗ hổng trước Hội đồng!
-          </p>
-        </div>
-      </section>
-
-      <!-- SLIDE 10: VÌ SAO VĂN BẢN AI ĐỌC LÊN LÀ BỊ BẮT BÀI? -->
-      <section class="slide-panel" data-slide="10" data-notes="Chuyển sang Khối 2: Tinh chỉnh văn học thuật. Giải thích bản chất vì sao văn bản do AI sinh ra đọc lên là người có kinh nghiệm nhận ra ngay lập tức.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag purple">Khối 2: Tinh Chỉnh Văn Học Thuật</span>
-            <h2 class="slide-title">Vì Sao Văn Bản AI Sinh Ra Đọc Lên Là "Bị Bắt Bài" Ngay?</h2>
-          </div>
-          <span class="slide-badge">Bóc Tách Vết Tích AI</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-3col">
-            <div class="academic-card">
-              <span class="card-badge badge-purple">Cơ Chế Xác Suất</span>
-              <h3 class="card-title">Lựa Chọn Token An Toàn Nhất</h3>
-              <p class="card-text">
-                Mô hình LLM luôn đoán từ tiếp theo có xác suất thống kê cao nhất. Kết quả là tạo ra câu văn phục vụ số đông độc giả trung bình, đánh mất hoàn toàn cá tính học thuật và sự đanh thép của một chuyên gia nghiên cứu.
-              </p>
-            </div>
-            <div class="academic-card">
-              <span class="card-badge badge-rose">Từ Ngữ "Kể Công" Sáo Rỗng</span>
-              <h3 class="card-title">Lạm Dụng Tính Từ Hoa Mỹ</h3>
-              <p class="card-text">
-                Rất thích dùng: <i>delve into, testament to, pivotal role, multifaceted, vibrant landscape...</i> (Tiếng Việt: <i>bức tranh toàn cảnh, minh chứng sống động, đóng vai trò then chốt, thấu suốt...</i>) nghe rất kịch tính nhưng sáo rỗng.
-              </p>
-            </div>
-            <div class="academic-card">
-              <span class="card-badge badge-gold">Cấu Trúc Cân Đối Giả Tạo</span>
-              <h3 class="card-title">Nhịp Điệu Robot Rập Khuôn</h3>
-              <p class="card-text">
-                Luôn ép cụm 3 vế (*Forced Triads*): "toàn diện, sâu sắc và bền vững". Luôn dùng câu đối lập: "Không chỉ đơn thuần là... mà còn là...". Luôn đặt câu chốt một dòng ở cuối đoạn.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 11: 25 MẪU VĂN PHONG MÁY MÓC CỦA AI -->
-      <section class="slide-panel" data-slide="11" data-notes="Trình bày 4 nhóm lỗi kinh điển dựa trên Wikipedia Signs of AI writing và chuẩn mực quốc tế.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">Tiêu Chuẩn Quốc Tế</span>
-            <h2 class="slide-title">Nhận Diện 25 Mẫu "Vết Tích AI" Trong Bản Thảo Khoa Học</h2>
-          </div>
-          <span class="slide-badge">Wikipedia Standards</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-2col">
-            <div class="academic-card">
-              <b style="color: var(--brand-rose); font-size: 1.05rem;">Nhóm A: Làm màu thay vì khẳng định trực diện</b>
-              <ul class="card-text" style="padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
-                <li><b>Not X but Y:</b> "Không chỉ là chuyển đổi số, mà là cuộc cách mạng..."</li>
-                <li><b>Câu chốt kịch tính:</b> "Và đó mới là chìa khóa thành công."</li>
-                <li><b>Châm ngôn triết lý:</b> "Dữ liệu chính là dòng máu doanh nghiệp..."</li>
-                <li><b>Dẫn dắt rườm rà:</b> "Hãy cùng đi sâu vào...", "Có thể nói rằng..."</li>
-              </ul>
-            </div>
-            <div class="academic-card">
-              <b style="color: var(--brand-gold); font-size: 1.05rem;">Nhóm B: Phóng đại ý nghĩa & Vay mượn uy tín</b>
-              <ul class="card-text" style="padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
-                <li><b>Từ vựng AI quen mặt:</b> delve, testament, multifaceted, pivotal...</li>
-                <li><b>Thổi phồng tầm quan trọng:</b> "Đánh dấu bước ngoặt lịch sử..."</li>
-                <li><b>Đuôi phân từ (-ing) hời hợt:</b> "...thể hiện tiềm năng to lớn..."</li>
-                <li><b>Dẫn nguồn vô danh:</b> "Các chuyên gia hàng đầu tin rằng..." (không trích dẫn tác giả năm nào).</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 12: SKILL HUMANIZER: 3 VÒNG TINH CHỈNH -->
-      <section class="slide-panel" data-slide="12" data-notes="Giải thích cơ chế 3-Pass Editing Pipeline của skill humanizer. Quan trọng nhất: Bảo toàn 100% số liệu và trích dẫn APA.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag emerald">Quy Trình Tinh Chỉnh</span>
-            <h2 class="slide-title">Skill Humanizer: Quy Trình 3 Vòng Làm Mượt Văn Học Thuật</h2>
-          </div>
-          <span class="slide-badge">3-Pass Pipeline</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-3col">
-            <div class="academic-card" style="border-top: 4px solid var(--brand-rose);">
-              <span class="card-badge badge-rose">VÒNG 1</span>
-              <h3 class="card-title">Bóc Tách Vết Tích AI</h3>
-              <p class="card-text">
-                Quét sạch các từ sáo rỗng (testament, then chốt), cắt bỏ cụm 3 vế gượng gạo, xóa các câu cảm thán một dòng và toàn bộ emoji trang trí.
-              </p>
-            </div>
-            <div class="academic-card" style="border-top: 4px solid var(--brand-blue);">
-              <span class="card-badge badge-blue">VÒNG 2</span>
-              <h3 class="card-title">Tái Lập Cấu Trúc Logic</h3>
-              <p class="card-text">
-                Xây lại câu chủ đề (Topic Sentence), kết nối mạch lạc giữa các đoạn, đan xen câu ngắn và câu phức, áp dụng đúng mức độ Hedging cẩn trọng.
-              </p>
-            </div>
-            <div class="academic-card" style="border-top: 4px solid var(--brand-emerald);">
-              <span class="card-badge badge-emerald">VÒNG 3</span>
-              <h3 class="card-title">Đối Soát Số Liệu & Nguồn</h3>
-              <p class="card-text">
-                Bảo toàn 100% các giá trị Beta, p-value, R², cỡ mẫu N và danh mục tài liệu trích dẫn APA 7th. Tuyệt đối không thay đổi sự thật khoa học.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 13: SO SÁNH TRƯỚC VÀ SAU KHI HUMANIZE -->
-      <section class="slide-panel" data-slide="13" data-notes="Cho học viên thấy tận mắt một đoạn văn trước và sau khi được humanize để cảm nhận sự khác biệt giữa văn phong robot và văn phong học thuật đẳng cấp.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">Đối Chiếu Thực Tế</span>
-            <h2 class="slide-title">So Sánh Thực Nghiệm: Đoạn Thảo Luận Trước & Sau Humanize</h2>
-          </div>
-          <span class="slide-badge">Case Study</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="compare-container">
-            <div class="compare-box compare-bad">
-              <div class="compare-header">❌ Trước (Bản thảo AI thô — Đậm mùi máy móc)</div>
-              <p style="font-size: 0.92rem; color: var(--text-body); line-height: 1.6;">
-                "Nghiên cứu này là một <b>minh chứng sống động</b> cho thấy chuyển đổi số <b>đóng vai trò then chốt</b> trong việc mở ra một <b>kỷ nguyên mới</b> cho doanh nghiệp. Đây không chỉ đơn thuần là việc áp dụng công nghệ, mà là một bước nhảy vọt giúp thúc đẩy đổi mới một cách <b>toàn diện, sâu sắc và bền vững</b>. Kết quả này chứng minh rằng công nghệ luôn mang lại thành công rực rỡ."
-              </p>
-            </div>
-            <div class="compare-box compare-good">
-              <div class="compare-header">✓ Sau (Qua Skill Humanizer — Chuẩn mực khoa học)</div>
-              <p style="font-size: 0.92rem; color: var(--text-body); line-height: 1.6;">
-                "Kết quả thực nghiệm chỉ ra mối tương quan thuận chiều có ý nghĩa thống kê giữa chuyển đổi số và đổi mới sáng tạo (β = 0.428, p &lt; 0.001). Phát hiện này củng cố quan điểm của lý thuyết năng lực động (Teece, 2007), cho thấy việc tích hợp công cụ số hỗ trợ các doanh nghiệp vừa và nhỏ tối ưu hóa quy trình cải tiến sản phẩm trong bối cảnh thị trường cạnh tranh."
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 14: GIẢI MÃ CÔNG NGHỆ AI WATERMARK -->
-      <section class="slide-panel" data-slide="14" data-notes="Phân tích sâu về mặt kỹ thuật: AI Watermark là gì? Zero-width space là gì? Vì sao mắt thường không thấy nhưng máy phát hiện được.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag purple">Bóc Tách Kỹ Thuật</span>
-            <h2 class="slide-title">Giải Mã Công Nghệ AI Watermark: 2 Tầng Dấu Vết Ẩn</h2>
-          </div>
-          <span class="slide-badge">Watermarks-Remover</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-2col">
-            <div class="academic-card" style="border-left: 5px solid var(--brand-purple);">
-              <span class="card-badge badge-purple">Layer A: Watermark Kỹ Thuật (Deterministic)</span>
-              <h3 class="card-title">Ký Tự Unicode Vô Hình (Zero-Width)</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
-                <li><code>\u200B</code>: Zero-Width Space (khoảng trắng 0 độ rộng).</li>
-                <li><code>\u200C</code> / <code>\u200D</code>: Ký tự nối vô hình (Joiners).</li>
-                <li><code>\u2060</code>: Word Joiner (chống ngắt dòng ẩn).</li>
-                <li>Mắt người nhìn vào chuỗi chữ hoàn toàn bình thường, nhưng máy đọc thấy các byte ẩn xen kẽ!</li>
-              </ul>
-            </div>
-            <div class="academic-card" style="border-left: 5px solid var(--brand-blue);">
-              <span class="card-badge badge-blue">Layer B: Watermark Thống Kê (Statistical)</span>
-              <h3 class="card-title">Phân Phối Token & Danh Sách Xanh (Green-List)</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
-                <li>Mô hình AI bị ép chọn từ trong "Green-list" do thuật toán quy định.</li>
-                <li>Tạo ra một mẫu phân phối xác suất từ rất đặc trưng.</li>
-                <li>Các công cụ phát hiện AI (AI Detectors) dựa vào chỉ số <i>Perplexity</i> (độ ngạc nhiên) và <i>Burstiness</i> để chấm điểm % AI.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 15: NGUY CƠ KHI ĐỂ SÓT KÝ TỰ ẨN TRONG LUẬN ÁN -->
-      <section class="slide-panel" data-slide="15" data-notes="Cảnh báo hậu quả nghiêm trọng về mặt kỹ thuật nếu để sót các ký tự zero-width trong tài liệu luận án khi nộp bài.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag rose">Cảnh Báo Kỹ Thuật</span>
-            <h2 class="slide-title">Nguy Cơ Tai Hại Khi Để Sót Ký Tự Ẩn Trong File Luận Án</h2>
-          </div>
-          <span class="slide-badge">Hiểm Họa Thực Tế</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-3col">
-            <div class="academic-card" style="border-color: rgba(244, 63, 94, 0.4);">
-              <span class="card-badge badge-rose">Lỗi Microsoft Word</span>
-              <h3 class="card-title">Lỗi Ngắt Dòng & Tìm Kiếm</h3>
-              <p class="card-text">
-                Ký tự <code>\u200B</code> làm ngắt dòng giữa chừng ngay trong một từ tiếng Việt. Căn đều 2 bên (Justify) bị khoảng trắng khổng lồ. Nhấn <code>Ctrl+F</code> không thể tìm thấy từ khóa vì vướng mã ẩn.
-              </p>
-            </div>
-            <div class="academic-card" style="border-color: rgba(245, 158, 11, 0.4);">
-              <span class="card-badge badge-gold">Lỗi Biên Dịch LaTeX</span>
-              <h3 class="card-title">Crash Trình Biên Dịch</h3>
-              <p class="card-text">
-                Khi biên dịch sang PDF bằng Overleaf/LaTeX, hệ thống báo lỗi nghiêm trọng: <code>! Package utf8 Error: Unicode character (U+200B) not set up</code> khiến bài viết không thể xuất bản.
-              </p>
-            </div>
-            <div class="academic-card" style="border-color: rgba(56, 189, 248, 0.4);">
-              <span class="card-badge badge-blue">Cổng Nộp Bài Điện Tử</span>
-              <h3 class="card-title">Từ Chối Nhận Luận Án</h3>
-              <p class="card-text">
-                Cổng quản lý đào tạo sau đại học của các trường tự động quét file và từ chối xử lý khi phát hiện chuỗi ký tự lạ vi phạm chuẩn mã hóa TCVN 6909:2001.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 16: THAO TÁC P2 & P3: TẨY WATERMARK & LIÊM CHÍNH -->
-      <section class="slide-panel" data-slide="16" data-notes="Giới thiệu script Python dọn rác ký tự ẩn và nhấn mạnh nguyên tắc Liêm chính học thuật (AI Disclosure Statement).">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag emerald">Công Cụ Tự Động</span>
-            <h2 class="slide-title">Thao Tác P2 & P3: Quét Sạch Ký Tự Ẩn & Liêm Chính Học Thuật</h2>
-          </div>
-          <span class="slide-badge">clean_unicode_watermarks.py</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-2col">
-            <div class="prompt-terminal">
-              <div class="terminal-header">
-                <span class="terminal-label">Lệnh P3: Quét & Làm Sạch Unicode Ẩn</span>
-                <button class="btn-copy-prompt" onclick="copyPrompt('cmdP3')">📋 Copy</button>
-              </div>
-              <div class="terminal-body">
-                <pre class="terminal-code" id="cmdP3">python 04-buoi-04-he-thong-hoa-va-portfolio/demo/watermark-tool/clean_unicode_watermarks.py [ten-file-luan-an.md]</pre>
-              </div>
-            </div>
-            <div class="academic-card" style="border-left: 5px solid var(--brand-gold);">
-              <span class="card-badge badge-gold">Đạo Đức Học Thuật Bắt Buộc</span>
-              <h3 class="card-title">Tuyên Bố Khai Báo Sử Dụng AI (AI Disclosure)</h3>
-              <p class="card-text" style="font-size: 0.9rem;">
-                <i>"Tác giả đã sử dụng Claude Code như một công cụ hỗ trợ rà soát chính tả, định dạng bảng biểu và gợi ý cách diễn đạt. Toàn bộ số liệu thực nghiệm, thiết kế mô hình và kết luận khoa học được tác giả kiểm chứng độc lập và chịu trách nhiệm 100% trước Hội đồng."</i>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 17: KHỐI 3: TƯ DUY DASHBOARD HỌC THUẬT -->
-      <section class="slide-panel" data-slide="17" data-notes="Bước sang Khối 3: Trực quan hóa dữ liệu bằng Dashboard Artifact. Giải thích lý do vì sao một Bảng điều khiển tương tác vượt trội hoàn toàn so với việc chép bảng số liệu đen trắng.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag emerald">Khối 3: Trực Quan Hóa Dữ Liệu</span>
-            <h2 class="slide-title">Tư Duy Dashboard Học Thuật: Biến Bảng Số Khô Thành Công Cụ Sống</h2>
-          </div>
-          <span class="slide-badge">Interactive Artifact</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-2col">
-            <div class="academic-card" style="border-color: rgba(244, 63, 94, 0.4);">
-              <span class="card-badge badge-rose">Cách Cũ Truyền Thống</span>
-              <h3 class="card-title">Bảng Số SPSS Đen Trắng Rối Rắm</h3>
-              <p class="card-text">
-                Sao chép hàng chục bảng số liệu dày đặc từ SPSS/SmartPLS vào Word. Thầy Cô Hội đồng rất khó nắm bắt bức tranh toàn cảnh. Khi Hội đồng hỏi: <i>"Nhóm doanh nghiệp sản xuất thì thế nào?"</i>, tác giả hoàn toàn bất lực không thể minh họa ngay.
-              </p>
-            </div>
-            <div class="academic-card" style="border-color: var(--brand-emerald); box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);">
-              <span class="card-badge badge-emerald">Giải Pháp Hiện Đại</span>
-              <h3 class="card-title">Bảng Điều Khiển Nghiên Cứu Tương Tác</h3>
-              <p class="card-text">
-                Claude Code sinh ra 1 file <code>.html</code> duy nhất: Tự chạy ngay trên trình duyệt, có 4 thẻ KPI lớn, biểu đồ kiểm định Cronbach Alpha, sơ đồ hồi quy Path Model và thanh <b>Bộ lọc động</b> để bấm lọc số liệu tức thì trước mắt Hội đồng!
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 18: CẤU TRÚC 5 THÀNH PHẦN CỦA DASHBOARD -->
-      <section class="slide-panel" data-slide="18" data-notes="Mô tả cấu trúc của file dashboard-nghien-cuu-mau.html vừa được tạo trong demo.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">Kiến Trúc Giao Diện</span>
-            <h2 class="slide-title">Cấu Trúc 5 Thành Phần Của Research Data Dashboard Artifact</h2>
-          </div>
-          <span class="slide-badge">Single-File HTML</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-3col">
-            <div class="academic-card">
-              <b style="color: var(--brand-blue);">1. Khối 4 Thẻ Chỉ Số Vàng (KPIs)</b>
-              <p class="card-text">Cỡ mẫu hợp lệ ($N=302$), Cronbach Alpha TB ($0.844$), Hệ số $R^2 = 0.418$, Tác động trung gian $\beta = 0.185$.</p>
-            </div>
-            <div class="academic-card">
-              <b style="color: var(--brand-purple);">2. Biểu Đồ Cơ Cấu Mẫu (Donut)</b>
-              <p class="card-text">Trực quan hóa tỷ lệ phần trăm theo ngành nghề: Sản xuất (41.7%), Dịch vụ (39.1%), Công nghệ (19.2%).</p>
-            </div>
-            <div class="academic-card">
-              <b style="color: var(--brand-emerald);">3. Biểu Đồ Cronbach's Alpha</b>
-              <p class="card-text">Biểu đồ cột ngang hiển thị hệ số Alpha từng thang đo (DL, IP, DC, FP) kèm vạch ngưỡng chuẩn $0.70$.</p>
-            </div>
-          </div>
-          <div class="grid-2col" style="margin-top: 6px;">
-            <div class="academic-card">
-              <b style="color: var(--brand-gold);">4. Sơ Đồ Đường Dẫn Mô Hình (SVG Path Model)</b>
-              <p class="card-text">Vẽ các khối biến và mũi tên tác động $DL \to IP \to FP$ kèm trọng số $\beta$ và dấu ý nghĩa ($***$).</p>
-            </div>
-            <div class="academic-card">
-              <b style="color: var(--brand-rose);">5. Bộ Lọc Động & Nút In Ấn A4</b>
-              <p class="card-text">Bấm chuột lọc dữ liệu theo nhóm ngành, cập nhật số liệu thời gian thực và xuất PDF A4 chuẩn mực.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 19: THAO TÁC P4: SINH DASHBOARD ARTIFACT -->
-      <section class="slide-panel" data-slide="19" data-notes="Cung cấp prompt P4 để học viên copy vào Claude Code và chạy sinh file dashboard ngay tại chỗ.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag emerald">Thực Hành Thao Tác</span>
-            <h2 class="slide-title">Thao Tác P4: Ra Lệnh Claude Code Sinh Dashboard Artifact</h2>
-          </div>
-          <span class="slide-badge">Prompt Sinh Dashboard</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="prompt-terminal">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="terminal-dot dot-red"></span>
-                <span class="terminal-dot dot-yellow"></span>
-                <span class="terminal-dot dot-green"></span>
-              </div>
-              <span class="terminal-label">Prompt P4: Sinh file HTML Dashboard Artifact độc lập</span>
-              <button class="btn-copy-prompt" onclick="copyPrompt('promptP4')">📋 Copy Prompt</button>
-            </div>
-            <div class="terminal-body">
-              <pre class="terminal-code" id="promptP4">Dựa trên kết quả phân tích 302 mẫu khảo sát sạch từ Buổi 3 (Cronbach Alpha DL = 0.865, IP = 0.842, DC = 0.819, FP = 0.851; Hồi quy Beta = 0.428, p &lt; 0.001; Trung gian Bootstrap 95% = 0.185):
-
-Hãy lập trình tạo một file Dashboard Artifact HTML độc lập tên là "04_dashboard-du-lieu-nghien-cuu.html" ngay tại thư mục hiện tại:
-1. Thiết kế học thuật sang trọng: Phông chữ 100% Times New Roman, tông màu chủ đạo Xanh Navy (#1B365D), có nút "In Báo Cáo / Xuất PDF".
-2. Khối 4 thẻ KPI chỉ số vàng: Cỡ mẫu N=302, Cronbach Alpha TB 0.844, R2 = 0.418, Tác động trung gian Beta = 0.185.
-3. Biểu đồ Chart.js:
-   - Biểu đồ phân bổ cơ cấu mẫu theo ngành.
-   - Biểu đồ thanh ngang kiểm định Cronbach Alpha từng nhân tố có vạch chuẩn 0.70.
-4. Sơ đồ đường dẫn mô hình (SVG Path Diagram): Hiển thị mối quan hệ Chuyển đổi số -> ĐMST -> Hiệu quả kèm trọng số Beta và dấu ý nghĩa ***.
-5. Bảng tóm tắt kết quả kiểm định giả thuyết H1, H2, H3 chuẩn APA 7.
-6. Thanh bộ lọc tương tác: Cho phép lọc theo nhóm ngành (Sản xuất, Dịch vụ, Công nghệ) và cập nhật số liệu tương ứng.</pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 20: THAO TÁC P5: TRẢI NGHIỆM BỘ LỌC ĐỘNG -->
-      <section class="slide-panel" data-slide="20" data-notes="Hướng dẫn học viên mở file bằng trình duyệt và thao tác lọc dữ liệu sống động.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">Trải Nghiệm Trực Quan</span>
-            <h2 class="slide-title">Thao Tác P5: Khai Thác Sức Mạnh Của Dashboard Artifact</h2>
-          </div>
-          <span class="slide-badge">Hướng Dẫn Vận Hành</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-3col">
-            <div class="academic-card">
-              <span class="card-badge badge-blue">Bước 1: Mở Trực Tiếp</span>
-              <h3 class="card-title">Mở Bằng Trình Duyệt</h3>
-              <p class="card-text">
-                Trong VS Code, chuột phải vào file <code>04_dashboard-du-lieu-nghien-cuu.html</code> ➔ Chọn <b>Reveal in File Explorer</b> ➔ Bấm đúp để mở bằng Google Chrome hoặc Edge.
-              </p>
-            </div>
-            <div class="academic-card">
-              <span class="card-badge badge-emerald">Bước 2: Bấm Lọc Sống</span>
-              <h3 class="card-title">Chứng Minh Tính Vững</h3>
-              <p class="card-text">
-                Bấm vào các nút: <i>"Sản xuất"</i>, <i>"Dịch vụ"</i>, <i>"Công nghệ"</i>. Thẻ KPI và biểu đồ tự động cập nhật số liệu riêng của phân khúc, chứng minh mô hình vững chắc trên mọi nhóm mẫu.
-              </p>
-            </div>
-            <div class="academic-card">
-              <span class="card-badge badge-gold">Bước 3: In Khổ A4</span>
-              <h3 class="card-title">Kẹp Vào Phụ Lục</h3>
-              <p class="card-text">
-                Nhấn nút <b>"In Báo Cáo / Xuất PDF"</b> (hoặc <code>Ctrl + P</code>). Dashboard tự động ẩn các nút bấm, định dạng co giãn hoàn hảo trên trang giấy A4 Landscape.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 21: THỰC HÀNH 25 PHÚT + ĐỒNG HỒ ĐẾM NGƯỢC -->
-      <section class="slide-panel" data-slide="21" data-notes="Dành 25 phút để học viên tự tay tạo file dashboard của riêng mình. Có đồng hồ đếm ngược trực quan.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag gold">Thực Hành Tại Chỗ</span>
-            <h2 class="slide-title">Thực Hành 25 Phút: Sinh Dashboard Nghiên Cứu Riêng Của Bạn</h2>
-          </div>
-          <span class="slide-badge">Tác Vụ Trọng Tâm</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-2col" style="align-items: center;">
-            <div class="timer-container">
-              <span class="card-badge badge-gold">Đồng Hồ Thực Hành</span>
-              <div class="timer-digits-text" id="timerDisplay">25:00</div>
-              <div style="display: flex; gap: 10px;">
-                <button class="btn-icon-keynote btn-keynote-primary" id="btnTimerStart" onclick="toggleTimer()">Bắt đầu</button>
-                <button class="btn-icon-keynote" onclick="resetTimer()">Đặt lại</button>
-              </div>
-            </div>
-            <div class="academic-card">
-              <h3 class="card-title" style="color: var(--brand-blue);">Checklist Nghiệm Thu Tại Lớp:</h3>
-              <ul class="card-text" style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
-                <li>[ ] Đã chạy lệnh Claude Code sinh file HTML Dashboard thành công.</li>
-                <li>[ ] Mở được file trong trình duyệt, thấy rõ 4 thẻ KPI số liệu.</li>
-                <li>[ ] Biểu đồ Donut và biểu đồ thanh Cronbach Alpha hiển thị sắc nét.</li>
-                <li>[ ] Bấm nút lọc dữ liệu hoạt động mượt mà, số liệu nhảy chuẩn xác.</li>
-                <li>[ ] Sẵn sàng giơ tay để Giảng viên hỗ trợ gỡ kẹt tại chỗ!</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 22: KHỐI 4: DIỄN TẬP BẢO VỆ VỚI DEFENSE-PREP -->
-      <section class="slide-panel" data-slide="22" data-notes="Chuyển sang Khối 4: Diễn tập bảo vệ. Dùng skill defense-prep để soạn 15 slide và 15 câu hỏi phản biện.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag rose">Khối 4: Bảo Vệ Luận Án</span>
-            <h2 class="slide-title">Diễn Tập Bảo Vệ Luận Án Với Skill Defense-Prep</h2>
-          </div>
-          <span class="slide-badge">Về Đích Vang Dội</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-2col">
-            <div class="academic-card" style="border-left: 5px solid var(--brand-blue);">
-              <span class="card-badge badge-blue">Tác Vụ 1: Khung 15 Slide Chuẩn</span>
-              <h3 class="card-title">Cấu Trúc Slide Thuyết Trình 20 Phút</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
-                <li>Slide 1-3: Lý do chọn đề tài, tính cấp thiết, mục tiêu nghiên cứu.</li>
-                <li>Slide 4-6: Khung lý thuyết, khoảng trống (Gap) và mô hình đề xuất.</li>
-                <li>Slide 7-9: Phương pháp nghiên cứu, chọn mẫu, quy trình làm sạch.</li>
-                <li>Slide 10-13: Kết quả Cronbach Alpha, Hồi quy, Kiểm định trung gian.</li>
-                <li>Slide 14-15: Đóng góp lý luận, hàm ý quản trị và hạn chế đề tài.</li>
-              </ul>
-            </div>
-            <div class="academic-card" style="border-left: 5px solid var(--brand-rose);">
-              <span class="card-badge badge-rose">Tác Vụ 2: 15 Câu Hỏi Hội Đồng</span>
-              <h3 class="card-title">Dự Đoán Chất Vấn Của Các Thầy Cô Khó Tính</h3>
-              <ul class="card-text" style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
-                <li>Chất vấn về tính đại diện của 302 mẫu doanh nghiệp.</li>
-                <li>Chất vấn về hiện tượng thiên lệch phương pháp chung (CMV).</li>
-                <li>Chất vấn về cơ chế truyền dẫn của biến trung gian (Mediation).</li>
-                <li>Chất vấn về giới hạn của thiết kế nghiên cứu cắt ngang.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 23: THAO TÁC P6 & P7: PROMPT ĐỐI ĐÁP HỘI ĐỒNG -->
-      <section class="slide-panel" data-slide="23" data-notes="Prompt P6 & P7 kích hoạt skill defense-prep để sinh slide và kịch bản trả lời mẫu mực.">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag emerald">Thực Hành Thao Tác</span>
-            <h2 class="slide-title">Thao Tác P6 & P7: Kích Hoạt Defense-Prep Diễn Tập Phản Biện</h2>
-          </div>
-          <span class="slide-badge">Diễn Tập Hội Đồng</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="prompt-terminal">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="terminal-dot dot-red"></span>
-                <span class="terminal-dot dot-yellow"></span>
-                <span class="terminal-dot dot-green"></span>
-              </div>
-              <span class="terminal-label">Prompt P7: Kịch Bản Đối Đáp 15 Câu Hỏi Xoáy</span>
-              <button class="btn-copy-prompt" onclick="copyPrompt('promptP7')">📋 Copy Prompt</button>
-            </div>
-            <div class="terminal-body">
-              <pre class="terminal-code" id="promptP7">Dùng skill defense-prep.
-Hãy đóng vai Chủ tịch Hội đồng chấm Luận án Tiến sĩ chuyên ngành Kinh tế/Quản trị:
-1. Đặt ra 15 câu hỏi chất vấn hóc búa nhất xoay quanh đề tài nghiên cứu mẫu N = 302.
-2. Với 5 câu hỏi nguy hiểm nhất (về tính đại diện của mẫu, thiên lệch CMV và kiểm định trung gian Bootstrap), hãy soạn sẵn câu trả lời mẫu mực:
-   - Thái độ: Khiêm tốn, cầu thị, cảm ơn ý kiến đóng góp.
-   - Luận điểm: Đanh thép về mặt phương pháp luận, dẫn chứng chính xác con số p-value và trích dẫn lý thuyết kinh điển để bảo vệ kết quả.</pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 24: NGHIỆM THU TOÀN KHÓA & BÀN GIAO TÀI SẢN -->
-      <section class="slide-panel" data-slide="24" data-notes="Tổng kết toàn bộ 4 buổi học. Chúc mừng học viên đã tốt nghiệp xuất sắc và trang bị trọn đời bộ kỹ năng AI nghiên cứu khoa học đỉnh cao!">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag gold">Tổng Kết Khóa Học</span>
-            <h2 class="slide-title">Nghiệm Thu Toàn Khóa: Bộ Tài Sản Nghiên Cứu Trọn Đời</h2>
-          </div>
-          <span class="slide-badge">Tốt Nghiệp K3</span>
-        </div>
-        <div class="slide-content-area">
-          <div class="grid-2col">
-            <div class="academic-card" style="border-color: var(--brand-emerald);">
-              <h3 class="card-title" style="color: var(--brand-emerald);">7 Năng Lực Cốt Lõi Đã Làm Chủ:</h3>
-              <ul class="card-text" style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
-                <li>✓ <b>Workspace chuẩn mực:</b> <code>CLAUDE.md</code> Global 5 Super Rules.</li>
-                <li>✓ <b>Tổng quan không ảo giác:</b> Bóc tách Gap, APA 7th trích dẫn thật.</li>
-                <li>✓ <b>Tối ưu Token:</b> MarkItDown tiết kiệm 80% dung lượng.</li>
-                <li>✓ <b>Phân tích số liệu:</b> Alpha, Hồi quy, Mediation Bootstrap 95%.</li>
-                <li>✓ <b>Kiến trúc Đa tác nhân:</b> Điều phối Subagents chạy song song.</li>
-                <li>✓ <b>Văn phong tự nhiên:</b> Khử sạch vết tích AI & rác Unicode ẩn.</li>
-                <li>✓ <b>Dashboard sống:</b> Trực quan hóa dữ liệu thuyết trình ấn tượng.</li>
-              </ul>
-            </div>
-            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 16px; background: rgba(56, 189, 248, 0.05); border-radius: var(--radius-md); padding: 24px; border: 1px solid var(--border-medium);">
-              <h4 style="font-size: 1.5rem; color: var(--brand-blue);">🎓 CHÚC MỪNG CÁC TÂN TIẾN SĨ & NHÀ KHOA HỌC!</h4>
-              <p style="font-size: 0.96rem; color: var(--text-body); max-width: 450px;">
-                AI không thay thế nhà nghiên cứu. Nhưng nhà nghiên cứu biết làm chủ Agentic AI chắc chắn sẽ dẫn đầu và hoàn thành xuất sắc Luận án!
-              </p>
-              <div style="font-size: 0.85rem; color: var(--text-muted);">
-                CES Global hân hạnh đồng hành cùng sự nghiệp học thuật của Thầy Cô!
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+3. ĐẦU RA:
+Một bảng biên bản kiểm toán gồm 4 cột: Hạng mục kiểm tra, Trạng thái (Đạt / Cảnh báo), Chi tiết phát hiện, Đề xuất sửa.</pre></div>
+      <p>Kết quả: biên bản kiểm toán chỉ rõ con số nào khớp, câu nào cần sửa cách diễn đạt.</p>
     </div>
-  </main>
+    <aside class="speaker-note">Bộ mẫu trong demo/02-du-lieu-va-bao-cao-kiem-toan: báo cáo ghi cỡ mẫu sạch N = 302, 4 thang đo DL, IP, DC, FP, kèm dữ liệu khảo sát gốc. Việc sửa báo cáo cần bạn duyệt nên làm ở cuộc trò chuyện chính, không giao cho subagent. Nhắc: dữ liệu cắt ngang chỉ cho thấy mối liên hệ, không chứng minh nguyên nhân.</aside>
+  </section>
 
-  <!-- BOTTOM PROGRESS BAR -->
-  <div class="bottom-bar">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-
-  <!-- OVERVIEW MODAL -->
-  <div class="overview-modal" id="overviewModal">
-    <div class="overview-header">
-      <h3 style="color: var(--brand-blue); font-size: 1.4rem;">Mục Lục Các Slide Bài Giảng (Nhấn phím O để đóng)</h3>
-      <button class="btn-icon-keynote" onclick="toggleOverview()">✕ Đóng</button>
+  <!-- Trang 40: 4.5, 4.8, 4.10 -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="4.5, 4.8, 4.10: agent và đội">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 4-6</p>
+        <h2>Gọi agent, giao việc cho cả đội</h2>
+        <p class="lead">Luyện dùng agent đã tạo: gọi một agent, điều phối cả đội, giữ sơ đồ và Agent Office khớp với đội thật.</p>
+      </div>
+      <span class="tag-box">Prompt 4.5, 4.8, 4.10</span>
     </div>
-    <div class="overview-grid" id="overviewGrid"></div>
-  </div>
-
-  <!-- SPEAKER NOTES DRAWER -->
-  <div class="speaker-drawer" id="speakerDrawer">
-    <div class="speaker-header">
-      <span>🎙️ GHI CHÚ GIẢNG VIÊN (Nhấn phím N để đóng/mở)</span>
-      <button class="btn-icon-keynote" onclick="toggleNotes()">✕</button>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="them" data-label="4.5. Gọi agent vừa tạo để làm một việc"><pre>Dùng agent [tên agent vừa tạo] để [việc cần làm], đầu vào là file [tên file]. Nộp lại kết quả theo đúng định dạng đã ghi trong agent.</pre></div>
+      <div class="prompt" data-nguon="them" data-label="4.8. Giao một việc lớn cho cả agent team"><pre>Dùng agent team trong dự án này để [việc lớn, ví dụ: rà soát toàn bộ Chương 2]. Bạn điều phối: chia việc cho đúng agent, cho chạy song song các phần độc lập, gom kết quả thành một báo cáo và cho tôi biết agent nào đã làm phần nào.</pre></div>
+      <div class="prompt" data-nguon="them" data-label="4.10. Cập nhật sơ đồ và Agent Office khi đội thay đổi"><pre>Đội agent vừa thay đổi: [thêm / bớt / đổi vai agent nào]. Cập nhật sơ đồ html và Agent Office theo đúng các agent hiện có trong thư mục .claude/agents/ của dự án, giữ nguyên phong cách cũ.</pre></div>
+      <p>Kết quả: agent nộp đúng định dạng đã hẹn; Claude cho biết agent nào làm phần nào; sơ đồ và Agent Office khớp với đội thật.</p>
     </div>
-    <div class="speaker-body" id="speakerNotesContent"></div>
-  </div>
+    <aside class="speaker-note">4.5: gọi agent vừa tạo, Claude giao việc cho nó và nhận lại kết quả đúng định dạng đã hẹn. 4.8: giao một việc lớn cho cả đội, Claude điều phối và cho biết agent nào làm phần nào. 4.10: khi thêm, bớt hoặc đổi vai agent thì cập nhật cả sơ đồ và Agent Office.</aside>
+  </section>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast-notification" id="toastMsg">✓ Đã sao chép prompt vào Clipboard!</div>
+  <!-- Trang 41: 4.12, 4.13 -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="4.12, 4.13: rà đoạn Thảo luận">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 7</p>
+        <h2>Rà đoạn Thảo luận bằng hai skill</h2>
+        <p class="lead">Luyện rà văn phong đúng thứ tự: humanizer theo chuẩn học thuật trước, vn-humanize sau.</p>
+      </div>
+      <span class="tag-box">Prompt 4.12, 4.13</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="them" data-label="4.12. Rà đoạn Thảo luận bằng skill humanizer"><pre>Dùng skill humanizer. Viết lại đoạn thảo luận kết quả dưới đây.
+Yêu cầu:
+1. Bỏ các từ ngữ sáo rỗng (như "bức tranh toàn cảnh", "then chốt", "minh chứng sống động").
+2. Bỏ cấu trúc ba vế gượng ép và các câu cảm thán.
+3. Giữ nguyên 100% các con số thống kê và trích dẫn tác giả.
+4. Giọng văn học thuật tự nhiên, khiêm tốn, đúng chuẩn APA 7.
+5. Không khẳng định quan hệ nhân quả nếu dữ liệu là khảo sát cắt ngang.
 
-  <!-- JAVASCRIPT SLIDE ENGINE -->
-  <script>
-    let currentSlide = 1;
-    const slides = document.querySelectorAll('.slide-panel');
-    const totalSlides = slides.length;
+[Dán đoạn thảo luận của bạn vào đây]</pre></div>
+      <div class="prompt" data-nguon="them" data-label="4.13. Làm tự nhiên câu tiếng Việt bằng vn-humanize"><pre>Dùng skill vn-humanize cho đoạn văn vừa sửa: viết lại cho câu tiếng Việt tự nhiên, bớt giọng AI, giữ nguyên nội dung, thuật ngữ, con số và trích dẫn.</pre></div>
+    </div>
+    <aside class="speaker-note">Chọn một đoạn bản thảo, ví dụ đoạn Thảo luận trong báo cáo phân tích Buổi 3, và lưu bản gốc để đối soát. Chạy 4.12 với humanizer, rồi 4.13 với vn-humanize trên đoạn vừa sửa.</aside>
+  </section>
 
-    const slideBadge = document.getElementById('slideBadge');
-    const progressFill = document.getElementById('progressFill');
-    const overviewModal = document.getElementById('overviewModal');
-    const overviewGrid = document.getElementById('overviewGrid');
-    const speakerDrawer = document.getElementById('speakerDrawer');
-    const speakerNotesContent = document.getElementById('speakerNotesContent');
+  <!-- Trang 42: 4.14, 4.15 -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="4.14, 4.15: đối soát và làm sạch">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 7</p>
+        <h2>Đối soát và làm sạch ký tự ẩn</h2>
+        <p class="lead">Luyện bước cuối của rà bản thảo: so với bản gốc, rồi quét ký tự vô hình bằng script.</p>
+      </div>
+      <span class="tag-box">Prompt 4.14, 4.15</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="them" data-label="4.14. Đối soát số liệu và trích dẫn sau khi rà"><pre>So sánh đoạn gốc và đoạn cuối cùng. Lập bảng mọi con số, ký hiệu thống kê, tên tác giả và năm trong đoạn gốc, đánh dấu chỗ nào bị đổi, bị mất hoặc được thêm vào.</pre></div>
+      <div class="prompt" data-nguon="them" data-label="4.15. Chạy script làm sạch ký tự ẩn"><pre>Chạy script clean_unicode_watermarks.py trong thư mục [thư mục chứa script] để quét file [tên file cần làm sạch].
+Báo lại cho tôi: loại ký tự ẩn và số lượng tìm thấy, tên file sao lưu, rồi chạy lại lần hai để xác nhận file đã sạch.</pre></div>
+      <p>Kết quả: bảng đối soát cho thấy không con số hay trích dẫn nào bị đổi; lần chạy script thứ hai báo file đã sạch.</p>
+    </div>
+    <aside class="speaker-note">Sau 4.14, đọc lại đoạn văn thành tiếng; câu nào học viên không bao giờ nói như vậy thì sửa tay. Với 4.15, chạy thử trên file mẫu sample_watermark_text.md trong demo/watermark-tool trước, rồi mới làm với bản thảo thật.</aside>
+  </section>
 
-    // Build Overview Grid
-    slides.forEach((slide, idx) => {
-      const num = idx + 1;
-      const titleEl = slide.querySelector('.slide-title');
-      const title = titleEl ? titleEl.textContent : (slide.querySelector('h1') ? slide.querySelector('h1').textContent : `Slide ${num}`);
-      
-      const card = document.createElement('div');
-      card.className = `overview-card ${num === 1 ? 'current' : ''}`;
-      card.id = `ovCard-${num}`;
-      card.onclick = () => {
-        goToSlide(num);
-        toggleOverview();
-      };
-      card.innerHTML = `
-        <span class="overview-num">SLIDE ${num < 10 ? '0' + num : num}</span>
-        <div class="overview-title">${title}</div>
-      `;
-      overviewGrid.appendChild(card);
-    });
+  <!-- Trang 43: 4.16 -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="4.16: khung slide bảo vệ">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 8</p>
+        <h2>Khung slide bảo vệ với defense-prep</h2>
+        <p class="lead">Luyện dựng khung 15 slide từ toàn bộ kết quả trong dự án, đúng cấp bảo vệ và thời lượng.</p>
+      </div>
+      <span class="tag-box">Prompt 4.16</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="them" data-label="4.16. Khung slide bảo vệ với defense-prep"><pre>Dùng skill defense-prep.
+Dựa trên toàn bộ kết quả nghiên cứu trong dự án này (CLAUDE.md, tổng quan tài liệu, báo cáo phân tích dữ liệu, bản thảo) của đề tài:
+"[tên đề tài của bạn]"
 
-    function updateUI() {
-      slides.forEach((s, idx) => {
-        s.classList.toggle('active-slide', idx + 1 === currentSlide);
-      });
+Thiết kế cấu trúc 15 slide bảo vệ trước hội đồng [bảo vệ đề cương / cấp cơ sở / cấp trường], thời lượng trình bày [số phút] phút.
+Mỗi slide ghi rõ:
+- Tiêu đề slide.
+- 3 đến 4 gạch đầu dòng nội dung cốt lõi (ngắn, không để đọc chữ).
+- Biểu đồ hoặc bảng nên đưa vào slide, lấy từ file nào trong dự án.</pre></div>
+      <p>Có khung slide rồi, bạn có thể dựng slide bằng công cụ làm slide đã học ở Buổi 2.</p>
+    </div>
+    <aside class="speaker-note">Nhắc ghi rõ cấp bảo vệ và quy định của trường trong ngoặc vuông để defense-prep chuẩn bị đúng.</aside>
+  </section>
 
-      slideBadge.textContent = `Slide ${currentSlide < 10 ? '0' + currentSlide : currentSlide} / ${totalSlides < 10 ? '0' + totalSlides : totalSlides}`;
-      progressFill.style.width = `${((currentSlide - 1) / (totalSlides - 1)) * 100}%`;
+  <!-- Trang 44: 4.17, 4.18 -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="4.17, 4.18: phản biện, bảo vệ thử">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 8</p>
+        <h2>Dự đoán câu hỏi và tập trả lời</h2>
+        <p class="lead">Luyện với agent phản biện: 15 câu hỏi khó, câu trả lời mẫu theo PREP, rồi trả lời từng câu bằng lời của bạn.</p>
+      </div>
+      <span class="tag-box">Prompt 4.17, 4.18</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="them" data-label="4.17. Dự đoán 15 câu hỏi phản biện của hội đồng"><pre>Dùng skill defense-prep. Giao cho agent phản biện (hoặc một subagent độc lập) đóng vai Chủ tịch hội đồng khó tính, đọc bản thảo [tên file bản thảo]:
+1. Đặt 15 câu hỏi chất vấn khó nhất, tập trung vào:
+   - Tính đại diện của mẫu và cách chọn mẫu.
+   - Thiên lệch phương pháp chung (CMV) khi mọi biến đo bằng cùng một bảng hỏi.
+   - Kiểm định trung gian và cách diễn đạt kết quả với dữ liệu cắt ngang.
+   - [điểm bạn lo nhất trong đề tài]
+2. Với 5 câu nguy hiểm nhất, soạn câu trả lời mẫu theo khung PREP: khiêm tốn, cầu thị, chặt chẽ về phương pháp, dẫn đúng số liệu trong dự án, không bịa.
+3. Lưu thành file bộ câu hỏi phản biện trong thư mục dự án.</pre></div>
+      <div class="prompt" data-nguon="them" data-label="4.18. Bảo vệ thử: hỏi từng câu, chờ tôi trả lời"><pre>Dùng skill defense-prep, tổ chức buổi bảo vệ thử. Hỏi tôi từng câu một trong bộ câu hỏi phản biện vừa soạn, chờ tôi trả lời rồi mới nhận xét: câu trả lời đã đủ ý chính, lý do, bằng chứng và phần chốt chưa, dài hay ngắn, có chỗ nào nói quá điều dữ liệu cho phép không.</pre></div>
+    </div>
+    <aside class="speaker-note">Kết quả 4.17: một file bộ câu hỏi phản biện dự kiến, 15 câu chia theo nhóm, 5 câu khó nhất có câu trả lời mẫu dẫn đúng số liệu của đề tài. Với 4.18, học viên trả lời bằng lời của mình, từng câu một.</aside>
+  </section>
 
-      document.querySelectorAll('.overview-card').forEach((c, idx) => {
-        c.classList.toggle('current', idx + 1 === currentSlide);
-      });
+  <!-- Trang 45: 4.19 -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="4.19: quy trình cá nhân">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 9</p>
+        <h2>Quy trình nghiên cứu của riêng bạn</h2>
+        <p class="lead">Luyện ghi quy trình 12 bước theo đề tài và thói quen của bạn, lưu ngay trong dự án.</p>
+      </div>
+      <span class="tag-box">Prompt 4.19</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="them" data-label="4.19. Viết file quy trình nghiên cứu cá nhân"><pre>Đọc CLAUDE.md, index.md, danh sách skill và agent trong dự án này. Viết cho tôi file "quy-trinh-nghien-cuu-ca-nhan.md" theo 12 bước: Đề tài, CLAUDE.md, Tài liệu, Skill phân tích, Ma trận tổng quan, Khoảng trống nghiên cứu, Phương pháp, Dữ liệu, Agent Team, Bản thảo, Phản biện, Bảo vệ.
+Mỗi bước ghi: việc cần làm, skill hoặc agent dùng, file đầu vào, file đầu ra nằm ở thư mục nào trong dự án, và tôi đang ở mức nào (xong / đang làm / chưa làm).
+Cập nhật index.md sau khi tạo file.</pre></div>
+      <p class="note"><b>Kết quả mong đợi:</b> file <code>quy-trinh-nghien-cuu-ca-nhan.md</code> trong dự án, có 12 bước gắn với skill, agent và file thật của bạn. Lần sau mở ra là biết mình đang ở bước nào.</p>
+    </div>
+    <aside class="speaker-note">Quy trình 12 bước là bản chung; prompt này nhờ Claude viết lại theo đề tài và thói quen của từng học viên. Đây là sản phẩm "Quy trình nghiên cứu cá nhân với AI Agent".</aside>
+  </section>
 
-      // Update speaker notes
-      const activeEl = document.querySelector(`.slide-panel[data-slide="${currentSlide}"]`);
-      if (activeEl && activeEl.dataset.notes) {
-        speakerNotesContent.textContent = activeEl.dataset.notes;
-      } else {
-        speakerNotesContent.textContent = "Không có ghi chú riêng cho slide này.";
-      }
-    }
-
-    function goToSlide(n) {
-      if (n < 1) n = 1;
-      if (n > totalSlides) n = totalSlides;
-      currentSlide = n;
-      updateUI();
-    }
-
-    function nextSlide() {
-      if (currentSlide < totalSlides) {
-        goToSlide(currentSlide + 1);
-      }
-    }
-
-    function prevSlide() {
-      if (currentSlide > 1) {
-        goToSlide(currentSlide - 1);
-      }
-    }
-
-    function toggleOverview() {
-      overviewModal.classList.toggle('active');
-    }
-
-    function toggleNotes() {
-      speakerDrawer.classList.toggle('active');
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('light-theme');
-      showToast("🌓 Đã chuyển đổi chế độ Sáng / Tối");
-    }
-
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(err => {
-          console.log(err);
-        });
-      } else {
-        if (document.exitFullscreen) {
-          document.exitFullscreen();
-        }
-      }
-    }
-
-    function copyPrompt(elementId) {
-      const el = document.getElementById(elementId);
-      if (el) {
-        navigator.clipboard.writeText(el.textContent).then(() => {
-          showToast("✓ Đã sao chép prompt vào Clipboard!");
-        });
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toastMsg');
-      toast.textContent = msg;
-      toast.style.display = 'flex';
-      setTimeout(() => {
-        toast.style.display = 'none';
-      }, 2500);
-    }
-
-    /* PRACTICE COUNTDOWN TIMER (Slide 19) */
-    let timerSec = 25 * 60;
-    let timerRef = null;
-    const timerDisplay = document.getElementById('timerDisplay');
-    const btnTimerStart = document.getElementById('btnTimerStart');
-
-    function updateTimerDisplay() {
-      const m = Math.floor(timerSec / 60);
-      const s = timerSec % 60;
-      timerDisplay.textContent = `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
-    }
-
-    function toggleTimer() {
-      if (timerRef) {
-        clearInterval(timerRef);
-        timerRef = null;
-        btnTimerStart.textContent = 'Tiếp tục';
-        btnTimerStart.classList.remove('btn-keynote-primary');
-      } else {
-        btnTimerStart.textContent = 'Tạm dừng';
-        btnTimerStart.classList.add('btn-keynote-primary');
-        timerRef = setInterval(() => {
-          if (timerSec > 0) {
-            timerSec--;
-            updateTimerDisplay();
-          } else {
-            clearInterval(timerRef);
-            timerRef = null;
-            btnTimerStart.textContent = 'Hoàn thành';
-            showToast("⏰ Đã hết 25 phút thực hành!");
-          }
-        }, 1000);
-      }
-    }
-
-    function resetTimer() {
-      if (timerRef) {
-        clearInterval(timerRef);
-        timerRef = null;
-      }
-      timerSec = 25 * 60;
-      updateTimerDisplay();
-      btnTimerStart.textContent = 'Bắt đầu';
-      btnTimerStart.classList.add('btn-keynote-primary');
-    }
-
-    /* KEYBOARD SHORTCUTS */
-    document.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-        e.preventDefault();
-        nextSlide();
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
-        e.preventDefault();
-        prevSlide();
-      } else if (e.key.toLowerCase() === 'o') {
-        e.preventDefault();
-        toggleOverview();
-      } else if (e.key.toLowerCase() === 'n') {
-        e.preventDefault();
-        toggleNotes();
-      } else if (e.key.toLowerCase() === 't') {
-        e.preventDefault();
-        toggleTheme();
-      } else if (e.key.toLowerCase() === 'f') {
-        e.preventDefault();
-        toggleFullscreen();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        goToSlide(1);
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        goToSlide(totalSlides);
-      } else if (e.key === 'Escape') {
-        if (overviewModal.classList.contains('active')) toggleOverview();
-        if (speakerDrawer.classList.contains('active')) toggleNotes();
-      }
-    });
-
-    /* BUTTON LISTENERS */
-    document.getElementById('btnNext').addEventListener('click', nextSlide);
-    document.getElementById('btnPrev').addEventListener('click', prevSlide);
-    document.getElementById('btnOverview').addEventListener('click', toggleOverview);
-    document.getElementById('btnNotes').addEventListener('click', toggleNotes);
-    document.getElementById('btnTheme').addEventListener('click', toggleTheme);
-    document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
-
-    // Initial load
-    goToSlide(1);
-  </script>
+</main>
+</div>
+<script src="../slide-chung/slide-deck-navigation.js"></script>
 </body>
 </html>

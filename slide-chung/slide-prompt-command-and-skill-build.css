@@ -1,0 +1,78 @@
+/*
+ * Ô prompt, ô lệnh và khung "SKILL.md đang hình thành" cho slide dùng chung (được nạp từ slide-blueprint-theme.css).
+ *
+ * <div class="prompt" data-label="..." data-nguon="lop|them"><pre>...</pre></div>
+ *   Ô prompt lớn: đầu ô xanh đặc ghi nhãn, nhãn nguồn (Trên lớp / Thực hành thêm) và nút Sao chép.
+ * <div class="prompt cmd" data-nguon="lop|them"><pre>...</pre></div>
+ *   Ô lệnh ngắn kiểu dòng lệnh: chữ đơn cách, dấu ">" đầu dòng, vạch xanh bên trái. Đặt trong thẻ, dưới p.label.
+ * <div class="prompt long" ...>: ô prompt rất dài, chữ chia 2 cột (xem cuối file).
+ * <div class="build"> ... </div>
+ *   Khung tờ quy trình hình thành dần: mục chưa có (viền đứt), mục đã có (li.done, nền xanh),
+ *   mục có data-step sáng lên khi giảng viên bấm sang phải.
+ */
+
+/* ---- Ô prompt lớn ---- */
+.prompt { border: 1.5px solid var(--ink); background: rgba(255, 255, 255, .55); }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; background: var(--ink); }
+.prompt-head > span:first-child { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: #fff; }
+.prompt pre { margin: 0; padding: 14px 18px; white-space: pre-wrap; font-family: var(--font-sans); font-size: 18px; line-height: 1.6; color: var(--text); }
+.prompt mark.fill { background: rgba(217, 147, 47, .22); color: var(--ink-deep); border-bottom: 1.5px solid var(--gold); padding: 0 3px; }
+
+/* Nhãn nguồn và nút sao chép */
+.prompt-tools { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.src {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  padding: 3px 8px; border: 1px solid currentColor;
+}
+.src.lop { background: var(--gold); border-color: var(--gold); color: #fff; }
+.prompt-head .src.them { color: #fff; }
+.btn-copy {
+  cursor: pointer; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 5px 12px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; transition: background .15s, color .15s, transform .1s;
+}
+.btn-copy:hover, .btn-copy.done { background: var(--ink); color: #fff; }
+.prompt-head .btn-copy { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.prompt-head .btn-copy:hover, .prompt-head .btn-copy.done { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn-copy:active { transform: scale(.95); }
+
+/* ---- Ô lệnh ngắn kiểu dòng lệnh ---- */
+.prompt.cmd { display: flex; align-items: flex-start; gap: 10px; border: 0; border-left: 3px solid var(--ink); background: rgba(31, 58, 214, .07); }
+.prompt.cmd pre { position: relative; flex: 1; min-width: 0; padding: 11px 14px 11px 38px; font-family: var(--font-mono); font-size: 17px; line-height: 1.6; color: var(--ink-deep); }
+.prompt.cmd pre::before { content: ">"; position: absolute; left: 16px; top: 11px; color: var(--ink); }
+.prompt.cmd .prompt-tools { padding: 9px 10px 0 0; }
+.prompt.cmd .btn-copy { padding: 3px 9px; font-size: 11px; }
+.card .prompt.cmd { margin: 2px 0 10px; }
+
+/* Lưới chính + cột phụ (nội dung bên trái, khung SKILL.md bên phải) */
+.g21 { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
+
+/* ---- Khung "SKILL.md đang hình thành" ---- */
+.build { display: flex; flex-direction: column; border: 1.5px solid var(--ink); background: rgba(243, 239, 229, .72); }
+.build-head { padding: 9px 14px; background: var(--ink); color: #fff; font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em; line-height: 1.4; overflow-wrap: anywhere; }
+.build > .label { margin: 14px 14px 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); opacity: .7; }
+.build ol { list-style: none; margin: 0; padding: 0 14px 14px; counter-reset: b; display: grid; gap: 10px; }
+.build li {
+  counter-increment: b; position: relative; padding: 11px 14px 11px 46px; border: 1.5px dashed var(--ink-faint);
+  font-family: var(--font-mono); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft);
+  transition: background-color .45s ease, border-color .45s ease, color .45s ease;
+}
+.build li::before { content: counter(b); position: absolute; left: 16px; top: 11px; }
+.build li small { display: block; margin-top: 3px; font-size: 12px; letter-spacing: .04em; text-transform: none; opacity: .85; }
+.build li small:empty { display: none; }
+/* Mục chưa hình thành thì ẩn ghi chú nguồn, chỉ hiện khi mục sáng lên */
+.build li:not(.done) small { visibility: hidden; }
+.build li.done { border: 1.5px solid var(--solid); background: var(--solid); color: #fff; }
+.build li.done small { visibility: visible; }
+/* Mục có data-step: không ẩn như khối bấm mới hiện thường, mà giữ dạng chờ rồi sáng lên khi bấm */
+.slide .build li[data-step] { opacity: 1; transform: none; pointer-events: auto; }
+.slide .build li[data-step].shown { border: 1.5px solid var(--solid); background: var(--solid); color: #fff; animation: build-pop .45s cubic-bezier(.2, .7, .2, 1); }
+.slide .build li[data-step].shown small { visibility: visible; }
+@keyframes build-pop { 0% { transform: scale(.96); } 60% { transform: scale(1.02); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide .build li[data-step].shown { animation: none; }
+}
+
+/* ---- Ô prompt rất dài (khoảng 15-25 dòng): chữ chia 2 cột để vừa một trang, vẫn có nút Sao chép ----
+   <div class="prompt long" data-label="..." data-nguon="...">  Dùng trên trang riêng, đầu trang ngắn. */
+.prompt.long pre { column-count: 2; column-gap: 40px; column-rule: 1px dashed var(--ink-faint); font-size: 16px; line-height: 1.45; padding: 12px 20px; }

@@ -1,1892 +1,1272 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Khóa Học AI Cho Nghiên Cứu (K3) - Buổi 02: Làm Chủ Skill, Chống Bịa & Dựng Tổng Quan Tài Liệu | CES Global</title>
-  
-  <style>
-    /* ==========================================================================
-       FONT MANDATE: 100% Times New Roman theo quy chuẩn toàn cục bắt buộc
-       Monospace chỉ áp dụng cho khối Code, Terminal, Prompt và Timer.
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Times New Roman', Times, serif !important;
-    }
-
-    code, pre, .font-mono, .terminal-code, .timer-digits-text {
-      font-family: Consolas, 'Courier New', 'JetBrains Mono', monospace !important;
-    }
-
-    :root {
-      /* Theme Canvas (Mặc định: Executive Academic Dark) */
-      --canvas-bg: #070b14;
-      --surface-base: #0d1527;
-      --surface-card: rgba(18, 29, 53, 0.88);
-      --surface-card-hover: rgba(26, 42, 77, 0.98);
-      --surface-glass: rgba(15, 23, 42, 0.85);
-      --terminal-bg: #050811;
-
-      /* Borders & Shadows */
-      --border-subtle: #1e2c4f;
-      --border-medium: #314878;
-      --border-highlight: #38bdf8;
-      --shadow-elevation: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.08);
-      --shadow-card: 0 6px 20px -2px rgba(0, 0, 0, 0.4);
-
-      /* Typography Colors */
-      --text-main: #f8fafc;
-      --text-body: #cbd5e1;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --text-white: #ffffff;
-
-      /* Vibrant Academic Accent Colors */
-      --brand-blue: #38bdf8;
-      --brand-blue-glow: rgba(56, 189, 248, 0.25);
-      --brand-blue-deep: #0284c7;
-      --brand-gold: #f59e0b;
-      --brand-gold-glow: rgba(245, 158, 11, 0.25);
-      --brand-emerald: #10b981;
-      --brand-rose: #f43f5e;
-      --brand-purple: #c084fc;
-
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --radius-xl: 20px;
-      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Light Theme */
-    body.light-theme {
-      --canvas-bg: #f8fafc;
-      --surface-base: #ffffff;
-      --surface-card: rgba(255, 255, 255, 0.94);
-      --surface-card-hover: #ffffff;
-      --surface-glass: rgba(255, 255, 255, 0.9);
-      --terminal-bg: #0f172a;
-
-      --border-subtle: #e2e8f0;
-      --border-medium: #cbd5e1;
-      --border-highlight: #0284c7;
-      --shadow-elevation: 0 16px 36px -8px rgba(15, 23, 42, 0.12);
-      --shadow-card: 0 4px 14px -2px rgba(15, 23, 42, 0.06);
-
-      --text-main: #0f172a;
-      --text-body: #334155;
-      --text-muted: #64748b;
-      --text-dim: #94a3b8;
-      --text-white: #ffffff;
-
-      --brand-blue: #0284c7;
-      --brand-blue-glow: rgba(2, 132, 199, 0.15);
-      --brand-blue-deep: #0369a1;
-      --brand-gold: #d97706;
-      --brand-gold-glow: rgba(217, 119, 6, 0.15);
-      --brand-emerald: #059669;
-      --brand-rose: #e11d48;
-      --brand-purple: #7c3aed;
-    }
-
-    body {
-      background-color: var(--canvas-bg);
-      color: var(--text-main);
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.5;
-      position: relative;
-    }
-
-    /* Ambient Dynamic Mesh Canvas */
-    .ambient-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background: 
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 85% 20%, rgba(192, 132, 252, 0.07) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 55%),
-        linear-gradient(180deg, rgba(7, 11, 20, 0.95) 0%, var(--canvas-bg) 100%);
-      transition: background 0.4s ease;
-    }
-
-    body.light-theme .ambient-canvas {
-      background: 
-        radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(217, 119, 6, 0.04) 0%, transparent 55%),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    }
-
-    /* TOP FLOATING NAVIGATION BAR */
-    .top-navbar {
-      position: relative;
-      z-index: 50;
-      height: 56px;
-      background: var(--surface-glass);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 32px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    }
-
-    .brand-section {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .ces-logo-badge {
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: bold;
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
-      letter-spacing: 1px;
-      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
-    }
-
-    .course-breadcrumb {
-      font-size: 1rem;
-      font-weight: bold;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .session-chip {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--brand-blue);
-      font-size: 0.85rem;
-      font-weight: bold;
-      padding: 2px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .slide-badge {
-      background: var(--surface-base);
-      border: 1px solid var(--border-medium);
-      color: var(--text-main);
-      font-weight: bold;
-      font-size: 0.9rem;
-      padding: 4px 14px;
-      border-radius: 999px;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-buttons-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-keynote {
-      background: var(--surface-card);
-      border: 1px solid var(--border-medium);
-      color: var(--text-body);
-      font-size: 0.88rem;
-      font-weight: bold;
-      padding: 6px 14px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: var(--transition);
-    }
-
-    .btn-keynote:hover {
-      background: var(--surface-card-hover);
-      border-color: var(--brand-blue);
-      color: var(--brand-blue);
-      transform: translateY(-1px);
-    }
-
-    .btn-keynote-primary {
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      color: #ffffff;
-      border-color: #38bdf8;
-      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
-    }
-
-    .btn-keynote-primary:hover {
-      background: linear-gradient(135deg, #0369a1 0%, #0c4a6e 100%);
-      color: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.45);
-    }
-
-    /* Top Progress Fill */
-    .top-progress-track {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    body.light-theme .top-progress-track {
-      background: #e2e8f0;
-    }
-
-    .top-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-gold) 100%);
-      width: 4.54%;
-      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* FULL-VIEWPORT SLIDE CANVAS */
-    .slide-canvas {
-      position: relative;
-      z-index: 10;
-      flex: 1;
-      width: 100vw;
-      height: calc(100vh - 56px);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .slide-page {
-      display: none;
-      width: 100%;
-      height: 100%;
-      padding: 24px 56px 32px;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-      animation: keynoteSlideFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .slide-page.active {
-      display: flex;
-    }
-
-    @keyframes keynoteSlideFade {
-      0% {
-        opacity: 0;
-        transform: translateY(10px) scale(0.995);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* HEADER OF SLIDE */
-    .slide-header {
-      margin-bottom: 16px;
-    }
-
-    .slide-tagline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: bold;
-      color: var(--brand-gold);
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      margin-bottom: 4px;
-    }
-
-    .slide-title {
-      font-size: 2.1rem;
-      font-weight: bold;
-      color: var(--text-main);
-      line-height: 1.25;
-      letter-spacing: -0.5px;
-    }
-
-    .slide-subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-
-    /* BODY OF SLIDE */
-    .slide-content-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 16px;
-      margin: 8px 0;
-    }
-
-    /* FOOTER OF SLIDE */
-    .slide-footer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 12px;
-      margin-top: 8px;
-    }
-
-    .footer-quote {
-      font-size: 0.92rem;
-      font-style: italic;
-      color: var(--text-muted);
-    }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* COMPONENT CARDS & LAYOUTS */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .card-academic {
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .card-academic:hover {
-      border-color: var(--border-highlight);
-      background: var(--surface-card-hover);
-      transform: translateY(-2px);
-    }
-
-    .card-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 10px;
-      align-self: flex-start;
-    }
-
-    .badge-blue { background: rgba(56, 189, 248, 0.15); color: var(--brand-blue); border: 1px solid rgba(56, 189, 248, 0.3); }
-    .badge-gold { background: rgba(245, 158, 11, 0.15); color: var(--brand-gold); border: 1px solid rgba(245, 158, 11, 0.3); }
-    .badge-emerald { background: rgba(16, 185, 129, 0.15); color: var(--brand-emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
-    .badge-rose { background: rgba(244, 63, 94, 0.15); color: var(--brand-rose); border: 1px solid rgba(244, 63, 94, 0.3); }
-
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .card-text {
-      font-size: 0.98rem;
-      color: var(--text-body);
-      line-height: 1.5;
-    }
-
-    /* CODE TERMINAL BLOCK WITH 1-CLICK COPY */
-    .terminal-container {
-      background: var(--terminal-bg);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-    }
-
-    .terminal-header {
-      background: rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .terminal-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-    .dot-red { background: #ef4444; }
-    .dot-yellow { background: #f59e0b; }
-    .dot-green { background: #10b981; }
-
-    .terminal-tag {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-family: Consolas, monospace !important;
-    }
-
-    .btn-copy {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--brand-blue);
-      font-size: 0.78rem;
-      font-weight: bold;
-      padding: 3px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: var(--transition);
-      font-family: 'Times New Roman', serif !important;
-    }
-
-    .btn-copy:hover {
-      background: var(--brand-blue);
-      color: #070b14;
-    }
-
-    .terminal-body {
-      padding: 14px 18px;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: #e2e8f0;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .terminal-prompt-sym {
-      color: var(--brand-emerald);
-      font-weight: bold;
-    }
-
-    /* COMPARE BOX (BEFORE / AFTER) */
-    .compare-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .compare-box {
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .compare-pain {
-      background: rgba(244, 63, 94, 0.06);
-      border: 1px solid rgba(244, 63, 94, 0.3);
-    }
-
-    .compare-gain {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .compare-title {
-      font-size: 1.25rem;
-      font-weight: bold;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .compare-pain .compare-title { color: var(--brand-rose); }
-    .compare-gain .compare-title { color: var(--brand-emerald); }
-
-    .compare-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.96rem;
-      color: var(--text-body);
-    }
-
-    .compare-list li {
-      position: relative;
-      padding-left: 24px;
-      line-height: 1.45;
-    }
-
-    .compare-pain li::before {
-      content: '✕';
-      position: absolute;
-      left: 0;
-      color: var(--brand-rose);
-      font-weight: bold;
-    }
-
-    .compare-gain li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--brand-emerald);
-      font-weight: bold;
-    }
-
-    /* STEP FLOW HORIZONTAL */
-    .flow-steps-bar {
-      display: flex;
-      align-items: stretch;
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    .step-node {
-      flex: 1;
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .step-number {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--brand-blue);
-      color: #070b14;
-      font-weight: bold;
-      font-size: 0.92rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .step-title {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .step-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* PRACTICE COUNTDOWN TIMER */
-    .timer-banner-box {
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.15) 0%, rgba(18, 29, 53, 0.9) 100%);
-      border: 1px solid var(--border-highlight);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .timer-clock-display {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .timer-digits-text {
-      font-size: 2.8rem;
-      font-weight: bold;
-      color: var(--brand-gold);
-      letter-spacing: 2px;
-    }
-
-    .timer-info-title {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: var(--text-main);
-    }
-
-    .timer-info-sub {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    /* OVERVIEW MODAL GRID */
-    .overview-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 11, 20, 0.92);
-      backdrop-filter: blur(12px);
-      z-index: 100;
-      display: none;
-      flex-direction: column;
-      padding: 36px 64px;
-      overflow-y: auto;
-    }
-
-    .overview-overlay.active {
-      display: flex;
-    }
-
-    .overview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-
-    .overview-title {
-      font-size: 1.8rem;
-      font-weight: bold;
-      color: var(--text-main);
-    }
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .overview-thumb {
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .overview-thumb:hover, .overview-thumb.active {
-      border-color: var(--brand-blue);
-      background: var(--surface-card-hover);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
-      transform: translateY(-2px);
-    }
-
-    .thumb-num {
-      font-size: 0.85rem;
-      font-weight: bold;
-      color: var(--brand-blue);
-    }
-
-    .thumb-title {
-      font-size: 0.98rem;
-      font-weight: bold;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    /* SPEAKER NOTES DRAWER */
-    .speaker-drawer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--surface-base);
-      border-top: 2px solid var(--brand-blue);
-      box-shadow: 0 -8px 24px rgba(0,0,0,0.5);
-      z-index: 80;
-      padding: 20px 48px;
-      transform: translateY(100%);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      max-height: 240px;
-      overflow-y: auto;
-    }
-
-    .speaker-drawer.active {
-      transform: translateY(0);
-    }
-
-    .speaker-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .speaker-title {
-      font-size: 1.1rem;
-      font-weight: bold;
-      color: var(--brand-blue);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .speaker-content {
-      font-size: 1rem;
-      color: var(--text-body);
-      line-height: 1.55;
-    }
-
-    /* TOAST NOTIFICATION */
-    .toast-box {
-      position: fixed;
-      bottom: 24px;
-      right: 32px;
-      background: var(--brand-emerald);
-      color: #070b14;
-      font-weight: bold;
-      font-size: 0.95rem;
-      padding: 10px 20px;
-      border-radius: var(--radius-sm);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-      z-index: 120;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      animation: toastFade 0.25s ease-out;
-    }
-
-    @keyframes toastFade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buổi 02: Skill: đóng gói quy trình nghiên cứu | AI Agent for Research - CES Global</title>
+  <link rel="icon" type="image/png" href="../web-hoc-vien/favicon-ces.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="../slide-chung/slide-blueprint-theme.css">
 </head>
-
 <body>
-  <div class="ambient-canvas"></div>
+<div class="stage">
+<main class="deck" data-course="AI for Research / Buổi 02" data-session-title="Skill: đóng gói quy trình nghiên cứu">
 
-  <!-- TOP NAVBAR -->
-  <header class="top-navbar">
-    <div class="brand-section">
-      <span class="ces-logo-badge">CES GLOBAL</span>
-      <div class="course-breadcrumb">
-        <span>Khóa Học AI Cho Nghiên Cứu (K3)</span>
-        <span class="session-chip">Buổi 02 / 04</span>
+  <!-- Trang 1: bìa -->
+  <section class="slide cover" data-chapter="I. Mở đầu" data-title="Bìa buổi 02">
+    <div class="s-body">
+      <p class="eyebrow">AI Agent cho nghiên cứu khoa học</p>
+      <h1>Skill: đóng gói<br>quy trình nghiên cứu</h1>
+      <p class="lead">Buổi 02: từ việc lặp lại câu lệnh mỗi ngày đến bộ kỹ năng riêng, gọi một lần là chạy đúng quy trình.</p>
+      <div class="grid g4">
+        <div class="card"><p class="label">Thời lượng</p><h3>120 phút</h3><p>Thực hành trên lớp: kiểm tra an toàn skill, tự xây 2 skill, thử skill trên bài báo mới.</p></div>
+        <div class="card"><p class="label">Tư duy cốt lõi</p><h3>Skill là tờ SOP cho AI</h3><p>Viết một lần, gọi một câu là chạy đúng quy trình. Claude tự đọc dòng <code>description</code> để nạp đúng lúc.</p></div>
+        <div class="card"><p class="label">Kỷ luật</p><h3>An toàn và chống bịa</h3><p>Rà skill lạ trước khi cài. Chỉ dùng thông tin có trong tài liệu, thiếu thì ghi "Tài liệu không đề cập".</p></div>
+        <div class="card solid"><p class="label">Sản phẩm cầm về</p><h3>2 skill tự xây</h3><p>Skill phân tích bài báo và skill tìm khoảng trống nghiên cứu. Luyện thêm: ma trận tài liệu, tổng quan APA 7, file Word.</p></div>
+      </div>
+      <div class="quote">Khoa học đòi hỏi bằng chứng xác thực. AI chỉ là trợ lý đắc lực khi được đặt trong khuôn khổ kỷ luật.</div>
+    </div>
+    <aside class="speaker-note">Chào mừng học viên đến với Buổi 02. Nhắc lại Buổi 1 đã có CLAUDE.md để AI nhớ bối cảnh. Hôm nay mình lên một nấc cao hơn: dạy cho AI một quy trình chuẩn để nó làm đúng từng bước mỗi lần, không phải nhắc lại. Cái đó gọi là Skill.</aside>
+  </section>
+
+  <!-- Trang 2: mục tiêu buổi học -->
+  <section class="slide" data-chapter="I. Mở đầu" data-title="Mục tiêu buổi học">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Mục tiêu Buổi 02</p>
+        <h2>Buổi này giúp bạn làm được gì</h2>
+        <p class="lead">Việc lặp lại mỗi tuần (đọc bài báo, tìm khoảng trống, lập bảng) chỉ cần gọi một câu, và không bịa.</p>
+      </div>
+      <span class="tag-box">4 mục tiêu</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card"><p class="label">01 / Bản chất</p><h3>Hiểu bản chất skill</h3><p>Skill là tờ quy trình viết cho AI. Biết nó nằm ở đâu, vì sao Claude tự tìm ra nó nhờ dòng <code>description</code>, và cách gọi nó đúng lúc.</p></div>
+        <div class="card solid"><p class="label">02 / Thực hành chính</p><h3>Tự xây skill từ việc thật</h3><p>Đóng gói skill <code>phan-tich-bai-bao</code> từ 5 lượt hỏi bóc tách một bài báo. Tạo thêm skill tìm khoảng trống nghiên cứu cho đề tài.</p></div>
+        <div class="card"><p class="label">03 / Kỷ luật</p><h3>An toàn và chống bịa</h3><p>Rà skill lạ trước khi cài. Chỉ dùng thông tin có trong tài liệu, mỗi ý có vị trí trích dẫn, thiếu thì ghi "Tài liệu không đề cập".</p></div>
+        <div class="card"><p class="label">04 / Luyện thêm sau buổi</p><h3>Tổng quan tài liệu APA 7</h3><p>Lập ma trận tổng quan tài liệu, dựng dàn ý theo chủ đề, viết bản nháp có trích dẫn APA 7 và xuất ra Word.</p></div>
       </div>
     </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Mỗi học viên mang về <b>2 skill tự xây</b> chạy được trên máy: phân tích bài báo và tìm khoảng trống nghiên cứu.</span></p>
+    <aside class="speaker-note">Điểm qua 4 mục tiêu. Nhấn mạnh cuối buổi mỗi người có skill phan-tich-bai-bao và skill tìm khoảng trống nghiên cứu chạy được trên máy. Phần ma trận, tổng quan tài liệu APA 7 và xuất Word nằm ở chương Thực hành thêm: học viên tự luyện sau buổi, đủ prompt trên web học viên.</aside>
+  </section>
 
-    <div class="nav-status">
-      <span class="slide-badge" id="slideIndicator">Slide 01 / 22</span>
-      <div class="nav-buttons-group">
-        <button class="btn-keynote" id="btnPrev">◀ Trước</button>
-        <button class="btn-keynote btn-keynote-primary" id="btnNext">Sau ▶</button>
-        <button class="btn-keynote" id="btnOverview">⊞ Tổng quan [O]</button>
-        <button class="btn-keynote" id="btnNotes">📝 Ghi chú [N]</button>
-        <button class="btn-keynote" id="btnTheme">☀️ Nền sáng [T]</button>
-        <button class="btn-keynote" id="btnFullscreen">⛶ Toàn màn hình [F]</button>
+  <!-- Trang 3: mạch buổi học và chuẩn bị -->
+  <section class="slide" data-chapter="I. Mở đầu" data-title="Mạch buổi học và chuẩn bị">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Mạch của buổi học</p>
+        <h2>Mạch buổi học và chuẩn bị</h2>
+        <p class="lead">Phần 1-3 là nền tảng, Phần 4-7 tự xây hai skill, Phần 8-9 dựng ma trận và tổng quan tài liệu.</p>
+      </div>
+      <span class="tag-box">7 chặng</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Mạch của buổi học</p>
+          <ol class="steps">
+            <li><b>Hiểu skill:</b> skill là gì, nằm ở đâu, gọi thế nào.</li>
+            <li><b>Kiểm tra an toàn</b> một skill trước khi cài.</li>
+            <li><b>Skill research gap:</b> nhờ Claude soạn từ mô tả.</li>
+            <li><b>Bóc tách 5 lượt</b> một bài báo bằng tay.</li>
+            <li><b>Đóng gói skill</b> <code>phan-tich-bai-bao</code>, thử trên bài báo 02.</li>
+            <li><b>Ma trận, dàn ý</b> theo chủ đề (luyện thêm).</li>
+            <li><b>Báo cáo APA 7</b> và xuất Word (luyện thêm).</li>
+          </ol>
+        </div>
+        <div class="card">
+          <p class="label">Chuẩn bị trước buổi</p>
+          <ol class="steps">
+            <li><b>Mở đúng dự án Buổi 1</b> trong Claude Code (Claude Desktop hoặc VS Code).</li>
+            <li><b>Kiểm tra bộ skill:</b> literature-review, academic-writing, citation-manager... Thiếu thì đóng mở lại Claude Code.</li>
+            <li><b>Tạo thư mục <code>du-lieu/</code></b> ở gốc dự án nếu chưa có.</li>
+            <li><b>Chép 2 bài báo mẫu</b> vào <code>du-lieu/</code>, giữ nguyên tên file.</li>
+            <li><b>Gom 3-5 bài báo thật</b> của đề tài để dùng ở Phần 8.</li>
+          </ol>
+        </div>
       </div>
     </div>
+    <p class="take"><span class="mono">Lưu ý</span><span>Bài báo mẫu chỉ để luyện thao tác: tác giả, tạp chí hư cấu. <b>Đừng trích dẫn</b> bài mẫu trong công trình thật.</span></p>
+    <aside class="speaker-note">Đi nhanh mạch buổi học: phần nền tảng, rồi tự xây hai skill, phần ma trận và APA 7 học viên luyện thêm sau buổi. Kiểm tra cả lớp đã mở đúng dự án Buổi 1, có thư mục du-lieu/ và 2 bài báo mẫu (bài 01, bài 02) tải từ web học viên mục 0.2. Prompt kiểm tra bộ skill là 2.1 ở chương Thực hành thêm.</aside>
+  </section>
 
-    <div class="top-progress-track">
-      <div class="top-progress-fill" id="topProgressFill"></div>
+  <!-- Trang 4: skill là tờ quy trình viết cho AI -->
+  <section class="slide" data-chapter="II. Hiểu skill" data-title="Skill là tờ quy trình cho AI">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 1 / Skill là gì</p>
+        <h2>Skill là tờ quy trình viết cho AI</h2>
+        <p class="lead">CLAUDE.md giữ bối cảnh chung. Mỗi nghiệp vụ có quy trình riêng, dài, nên được đóng gói thành một skill.</p>
+      </div>
+      <span class="tag-box">SOP cho AI</span>
     </div>
-  </header>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="quote">Tờ SOP dán trên bàn làm việc: ai ngồi vào chỗ đó, nhìn tờ SOP là làm đúng từng bước, ai làm cũng ra kết quả giống nhau. Skill chính là tờ SOP đó, viết riêng cho AI.</div>
+      <table class="table">
+        <thead><tr><th></th><th>CLAUDE.md</th><th>Skill</th></tr></thead>
+        <tbody>
+          <tr><td><b>Vai trò</b></td><td>Bối cảnh chung của dự án</td><td>Quy trình chi tiết cho một việc cụ thể</td></tr>
+          <tr class="hl"><td><b>Khi nào Claude đọc</b></td><td>Đầu mỗi phiên làm việc</td><td>Chỉ khi việc bạn nhờ khớp với skill đó</td></tr>
+          <tr><td><b>Chứa gì</b></td><td>Thông tin ngắn, áp dụng cho mọi việc</td><td>Các bước làm, mẫu kết quả, quy tắc riêng của việc đó</td></tr>
+          <tr><td><b>Ví dụ</b></td><td>Đề tài, đối tượng nghiên cứu, cách lưu file</td><td>Phân tích bài báo, tìm khoảng trống nghiên cứu, xuất Word chuẩn</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Nhồi hết vào CLAUDE.md thì phiên nào Claude cũng đọc cả thứ không cần. <b>Skill chỉ mở ra khi cần.</b></span></p>
+    <aside class="speaker-note">Nối với Buổi 1: CLAUDE.md là bối cảnh chung, Claude đọc đầu mỗi phiên. Mỗi nghiệp vụ (tổng quan tài liệu, bóc tách số liệu, lập ma trận, kiểm tra trích dẫn, xuất văn bản đúng thể thức) có quy trình riêng, dài và chi tiết, nên đóng gói thành skill, chỉ mở ra khi việc bạn nhờ khớp với skill đó.</aside>
+  </section>
 
-  <!-- SLIDE CANVAS CONTAINER -->
-  <main class="slide-canvas">
-
-    <!-- SLIDE 01: TITLE -->
-    <section class="slide-page active" data-slide="1" data-title="Tiêu đề: Làm Chủ Skill & Chống Bịa">
-      <div class="slide-header">
-        <span class="slide-tagline">🎓 Khóa K3 · AI Agent Cho Nghiên Cứu Khoa Học</span>
-        <h1 class="slide-title">BUỔI 02: LÀM CHỦ SKILL, KỶ LUẬT CHỐNG BỊA<br>& DỰNG TỔNG QUAN TÀI LIỆU LUẬN ÁN</h1>
-        <p class="slide-subtitle">Từ chat thông thường 5 lượt sang đóng gói 1 Skill dùng mãi mãi · Dựng ma trận & Báo cáo chuẩn APA 7</p>
+  <!-- Trang 5: chatbot thông thường và hệ thống skill -->
+  <section class="slide" data-chapter="II. Hiểu skill" data-title="Chatbot thông thường và skill">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 1 / So sánh hiệu quả</p>
+        <h2>Chatbot thông thường và hệ thống skill</h2>
+        <p class="lead">Vì sao người làm nghiên cứu chuyên nghiệp không bao giờ chat theo kiểu "nghĩ gì gõ nấy"?</p>
       </div>
-
-      <div class="slide-content-area">
-        <div class="grid-3">
-          <div class="card-academic">
-            <span class="card-badge badge-blue">Tư Duy Cốt Lõi</span>
-            <h3 class="card-title">Skill là tờ SOP cho AI</h3>
-            <p class="card-text">Không cần lập trình, Skill là gói quy trình chuẩn viết 1 lần dùng mãi mãi. Claude tự đọc dòng <code>description</code> để tự nạp đúng lúc.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-gold">Kỷ Luật Sắt Đá</span>
-            <h3 class="card-title">Chống bịa 100% (Anti-Hallucination)</h3>
-            <p class="card-text">Nghiên cứu học thuật không có chỗ cho suy đoán. Tài liệu không nhắc tới thì ghi rõ <em>"Tài liệu không đề cập"</em> hoặc đánh dấu <code>[CẦN NGUỒN]</code>.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-emerald">Sản Phẩm Cầm Về</span>
-            <h3 class="card-title">Ma trận & Word Luận Án</h3>
-            <p class="card-text">Tự bóc tách Research Gap, lập Ma trận tổng hợp theo chủ đề, viết báo cáo APA 7 và xuất file Word đúng chuẩn thể thức Việt Nam.</p>
-          </div>
+      <span class="tag-box">So sánh thực tế</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card dashed">
+          <p class="label">Trước / Nghĩ gì gõ nấy</p>
+          <h3>Chatbot thông thường</h3>
+          <ul>
+            <li><b>Gõ lại mệt mỏi:</b> mỗi lần đọc bài báo lại phải gõ lại một tràng prompt dài dặn dò cấu trúc.</li>
+            <li><b>Hỏi 5 câu mới ra đủ ý:</b> lượt 1 ra chung chung, lượt 2 đòi chia phần, lượt 3 đòi số liệu, lượt 4 mới lọc rủi ro.</li>
+            <li><b>Kết quả hên xui:</b> hôm nay ra kiểu này, mai ra kiểu khác; đồng nghiệp hỏi ra kết quả lệch nhau.</li>
+            <li><b>Ảo giác và bịa đặt:</b> khi thiếu tin, AI tự điền số liệu hoặc bịa trích dẫn tác giả nghe rất êm tai nhưng hoàn toàn giả mạo.</li>
+          </ul>
+        </div>
+        <div class="card solid">
+          <p class="label">Sau / Hệ thống skill</p>
+          <h3>Skill trong Claude Code</h3>
+          <ul>
+            <li><b>Viết 1 lần, dùng nhiều lần:</b> đóng gói toàn bộ tiêu chuẩn thành một tờ quy trình SOP cho AI.</li>
+            <li><b>1 câu lệnh ra trọn vẹn kết quả:</b> không cần nhắc lại cấu trúc, AI tự động xuất đủ các mục chuẩn.</li>
+            <li><b>Chuẩn hóa toàn diện:</b> bất kỳ ai trong nhóm nghiên cứu gọi skill đều nhận kết quả cùng một chuẩn chất lượng.</li>
+            <li><b>Kỷ luật chống bịa:</b> bắt buộc AI chỉ dùng dữ liệu có thật; thiếu thì ghi "Tài liệu không đề cập".</li>
+          </ul>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Chatbot chỉ giải quyết câu hỏi ngẫu hứng. <b>Skill</b> giải quyết bài toán quy trình chuyên nghiệp.</span></p>
+    <aside class="speaker-note">Đánh thẳng vào nỗi đau của người làm nghiên cứu: copy-paste prompt mệt mỏi, hỏi 5 câu mới ra đủ ý và nỗi sợ lớn nhất là AI bịa trích dẫn/số liệu. Skill sinh ra để giải quyết triệt để 4 vấn đề này.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"Khoa học đòi hỏi bằng chứng xác thực — AI chỉ là trợ lý đắc lực khi được đặt trong khuôn khổ kỷ luật."</span>
-        <div class="footer-actions">
-          <span class="card-badge badge-blue">Thời lượng: 120 Phút</span>
+  <!-- Trang 6: skill sinh ra từ đâu -->
+  <section class="slide" data-chapter="II. Hiểu skill" data-title="Skill sinh ra từ đâu">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 1 / Triết lý xây dựng quy trình</p>
+        <h2>Bản chất: skill sinh ra từ đâu?</h2>
+        <p class="lead">Skill không phải file mẫu tải đại trên mạng về chép. Skill dùng được lâu dài sinh ra từ cách bạn làm việc.</p>
+      </div>
+      <span class="tag-box">4 bước</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g4">
+        <div class="card"><p class="label">Bước 01</p><h3>Làm bằng tay</h3><p>Tự chat với AI qua 3-5 lượt để nắn chỉnh kết quả theo đúng chuẩn học thuật mong muốn.</p></div>
+        <div class="card"><p class="label">Bước 02</p><h3>Nhận diện lặp lại</h3><p>Phát hiện những câu lệnh, cấu trúc hay lời dặn nào mình liên tục phải nhắc lại cho AI.</p></div>
+        <div class="card"><p class="label">Bước 03</p><h3>Đóng gói thành skill</h3><p>Gom toàn bộ các yêu cầu đó vào 1 file <code>SKILL.md</code> duy nhất đặt trong thư mục dự án.</p></div>
+        <div class="card"><p class="label">Bước 04</p><h3>Gọi một câu là chạy</h3><p>Lần sau chỉ cần ra 1 câu lệnh ngắn gọn, AI tự động chạy trọn vẹn cả quy trình chuẩn.</p></div>
+      </div>
+      <div class="card solid">
+        <p class="label">Ví dụ thực tế trong buổi này / Phần 6</p>
+        <p>Lượt 1: tóm tắt chung -&gt; Lượt 2: đòi bố cục học thuật -&gt; Lượt 3: bóc con số thống kê -&gt; Lượt 4: hạn chế và kết quả trái chiều -&gt; Lượt 5: cấm đoán -&gt; <b>Đóng gói thành skill phan-tich-bai-bao.</b> Đóng gói xong, chỉ cần đưa bài báo và nói "Phân tích bài báo này".</p>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Đừng vội viết quy trình khi chưa làm tay. Hãy <b>làm tay thật chuẩn</b> rồi đóng gói quy trình.</span></p>
+    <aside class="speaker-note">Nhấn mạnh thông điệp cốt lõi: "Lát nữa tôi không phát sẵn file mẫu cho cả lớp chép. Tôi sẽ làm việc bằng tay trước, rồi cả lớp xem tờ quy trình đó tự hình thành thế nào qua 5 lượt chat." Mỗi lần "đòi thêm" thành một mục của skill.</aside>
+  </section>
+
+  <!-- Trang 7: hai đường tạo skill -->
+  <section class="slide" data-chapter="II. Hiểu skill" data-title="Hai đường tạo skill">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 1 / Hai đường tạo skill</p>
+        <h2>Hai đường tạo skill trong buổi này</h2>
+        <p class="lead">Nhờ Claude soạn từ mô tả, hoặc làm tay rồi đóng gói. Hôm nay bạn đi cả hai đường.</p>
+      </div>
+      <span class="tag-box">2 đường</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Đường 1 / Phần 4</p>
+          <h3>Nhờ Claude soạn từ mô tả</h3>
+          <ul>
+            <li><b>Cách làm:</b> nói việc cần làm, Claude hỏi lại vài câu rồi viết SKILL.md.</li>
+            <li><b>Mạnh:</b> nhanh, có sẵn khung.</li>
+            <li><b>Yếu:</b> dựa trên hiểu biết chung, phải chạy thử và sửa dần.</li>
+            <li><b>Trong buổi này:</b> skill tìm khoảng trống nghiên cứu.</li>
+          </ul>
+        </div>
+        <div class="card solid">
+          <p class="label">Đường 2 / Phần 6-7</p>
+          <h3>Làm tay rồi đóng gói</h3>
+          <ul>
+            <li><b>Cách làm:</b> nắn kết quả qua nhiều lượt, thấy ưng mới nhờ Claude đóng gói.</li>
+            <li><b>Mạnh:</b> sát đúng ý bạn, đã thử trên tài liệu thật.</li>
+            <li><b>Yếu:</b> mất thời gian làm tay lần đầu.</li>
+            <li><b>Trong buổi này:</b> skill <code>phan-tich-bai-bao</code>.</li>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
+    <p class="take"><span class="mono">Ghi nhớ</span><span>Đi đường nào thì skill cũng chỉ đáng tin khi đã <b>chạy thử trên tài liệu thật</b> và được bạn sửa lại vài lần.</span></p>
+    <aside class="speaker-note">Giới thiệu hai đường tạo skill sẽ làm hôm nay: skill research gap nhờ Claude soạn từ mô tả (Phần 4), skill phan-tich-bai-bao làm tay 5 lượt rồi đóng gói (Phần 6-7). Nhấn mạnh: đường nào cũng phải chạy thử trên tài liệu thật rồi sửa.</aside>
+  </section>
 
-    <!-- SLIDE 02: MỤC TIÊU & 6 CHUẨN ĐẦU RA -->
-    <section class="slide-page" data-slide="2" data-title="Mục Tiêu & 6 Chuẩn Đầu Ra">
-      <div class="slide-header">
-        <span class="slide-tagline">🎯 Cam Kết Chất Lượng Đào Tạo</span>
-        <h2 class="slide-title">Mục Tiêu & 6 Chuẩn Đầu Ra Buổi 02</h2>
-        <p class="slide-subtitle">Sau 120 phút thực hành, mỗi học viên đều hoàn thành trọn vẹn các năng lực sau:</p>
+  <!-- Trang 8: vị trí lưu trữ và cấu trúc của skill -->
+  <section class="slide" data-chapter="II. Hiểu skill" data-title="Vị trí lưu trữ và cấu trúc">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 2 / Giải phẫu hệ thống</p>
+        <h2>Vị trí lưu trữ và cấu trúc của skill</h2>
+        <p class="lead">Skill tối thiểu là một thư mục chứa một file SKILL.md. Skill lớn có thể kèm hướng dẫn con, file mẫu, script.</p>
       </div>
-
-      <div class="slide-content-area">
-        <div class="grid-3">
-          <div class="card-academic">
-            <span class="card-badge badge-blue">01 · Bản Chất Skill</span>
-            <h3 class="card-title">Hiểu rõ Skill là SOP</h3>
-            <p class="card-text">Biết phân biệt giữa chat nghĩ gì gõ nấy và sức mạnh đóng gói quy trình chuẩn hóa doanh nghiệp/viện nghiên cứu.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-gold">02 · Nguồn Gốc Skill</span>
-            <h3 class="card-title">Sinh ra từ làm tay</h3>
-            <p class="card-text">Làm tay 3–5 lượt chat thực tế ➔ nhận diện điểm lặp ➔ gói lại thành <code>SKILL.md</code>. Không phải file mẫu chép trên mạng.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-purple">03 · Cơ Chế Tự Nạp</span>
-            <h3 class="card-title">Dòng Description thần thánh</h3>
-            <p class="card-text">Nắm rõ cách Claude quét thư mục <code>.claude/skills/</code> và tự động lôi skill ra dùng khi người dùng ra lệnh tự nhiên.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-rose">04 · Kỷ Luật Chống Bịa</span>
-            <h3 class="card-title">"Tài liệu không đề cập"</h3>
-            <p class="card-text">Thiết lập rào chắn dữ liệu, triệt tiêu ảo giác bịa tên tác giả, bịa năm và bịa số liệu nghiên cứu.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-blue">05 · Nghiên Cứu Thực Chiến</span>
-            <h3 class="card-title">Gap, Ma trận & APA 7</h3>
-            <p class="card-text">Bóc tách bài báo thật trong thư mục, tìm Research Gap có căn cứ, lập ma trận trích xuất và viết báo cáo chuẩn APA 7.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-emerald">06 · Đóng Gói Custom Skill</span>
-            <h3 class="card-title">Custom Skill xuất Word</h3>
-            <p class="card-text">Tự tay tạo và chạy thử skill <code>xuat-word-luan-van</code> trên máy của mình. Bước chuyển thành người huấn luyện AI.</p>
-          </div>
+      <span class="tag-box">1 thư mục / 1 file</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Cây thư mục dự án</p>
+<pre class="mono">du-an-cua-ban/
+├── CLAUDE.md                  # Bối cảnh chung của dự án
+├── du-lieu/                   # Bài báo, tài liệu đầu vào
+└── .claude/
+    └── skills/                # Kho skill của dự án
+        ├── literature-review/ # Skill có sẵn của khóa
+        │   └── SKILL.md
+        └── phan-tich-bai-bao/ # Skill bạn tự tạo hôm nay
+            └── SKILL.md</pre>
+        </div>
+        <div class="card solid">
+          <p class="label">Bắt buộc</p>
+          <h3>3 quy tắc bất biến</h3>
+          <ol class="steps">
+            <li><b>Nơi lưu:</b> trong dự án <code>.claude/skills/ten-skill/</code> (chỉ dự án đó) hoặc toàn máy <code>~/.claude/skills/ten-skill/</code> (mọi dự án). Đặt chỗ khác thì Claude không tự tìm thấy.</li>
+            <li><b>Tên file:</b> viết hoa chính xác <code>SKILL.md</code>.</li>
+            <li><b>Tên thư mục:</b> chữ thường, không dấu, nối bằng gạch ngang, ví dụ <code>xuat-word-luan-van</code>.</li>
+          </ol>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Windows</span><span>Thư mục skill toàn máy nằm ở <code>C:\Users\[tên người dùng]\.claude\skills</code>.</span></p>
+    <aside class="speaker-note">Giải phẫu thư mục. Không cần cài phần mềm cao siêu: skill chỉ là 1 thư mục chứa 1 file SKILL.md đặt đúng chỗ. Hai nơi lưu: trong dự án (.claude/skills/, chỉ dự án đó dùng) hoặc toàn máy (~/.claude/skills/, mọi dự án dùng). Skill literature-review của khóa có thêm thư mục quy-trinh/ chứa hướng dẫn con.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Mỗi học viên mang về ít nhất 1 Custom Skill chạy được và 1 file Word báo cáo luận văn chuẩn mực.</span>
+  <!-- Trang 9: dòng description và cơ chế tự nạp -->
+  <section class="slide" data-chapter="II. Hiểu skill" data-title="Dòng description và tự nạp">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 2 / Bên trong SKILL.md</p>
+        <h2>Trái tim của skill: dòng description</h2>
+        <p class="lead">Đầu file là phần khai báo (name, description) kẹp giữa hai dòng ---, bên dưới là phần thân: quy trình.</p>
       </div>
-    </section>
-
-    <!-- SLIDE 03: NỖI ĐAU CHAT THƯỜNG VS SỨC MẠNH SKILL -->
-    <section class="slide-page" data-slide="3" data-title="Nỗi Đau Chat Thường vs Sức Mạnh Skill">
-      <div class="slide-header">
-        <span class="slide-tagline">⚖️ So Sánh Hiệu Quả</span>
-        <h2 class="slide-title">Chatbot Thông Thường vs Hệ Thống Skill Claude Code</h2>
-        <p class="slide-subtitle">Vì sao người làm nghiên cứu chuyên nghiệp không bao giờ chat theo kiểu "nghĩ gì gõ nấy"?</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="compare-container">
-          <div class="compare-box compare-pain">
-            <h3 class="compare-title">❌ Chatbot Thông Thường (Nghĩ Gì Gõ Nấy)</h3>
-            <ul class="compare-list">
-              <li><strong>Gõ lại mệt mỏi:</strong> Mỗi lần đọc bài báo lại phải gõ lại một tràng prompt dài dặn dò cấu trúc.</li>
-              <li><strong>Hỏi 5 câu mới ra đủ ý:</strong> Lượt 1 ra chung chung, lượt 2 đòi chia phần, lượt 3 đòi số liệu, lượt 4 mới lọc rủi ro.</li>
-              <li><strong>Kết quả hên xui:</strong> Hôm nay ra kiểu này, mai ra kiểu khác; đồng nghiệp hỏi ra kết quả lệch nhau.</li>
-              <li><strong>Ảo giác & Bịa đặt:</strong> Khi thiếu tin, AI tự điền số liệu hoặc bịa trích dẫn tác giả nghe rất êm tai nhưng hoàn toàn giả mạo!</li>
-            </ul>
-          </div>
-
-          <div class="compare-box compare-gain">
-            <h3 class="compare-title">✅ Hệ Thống Skill Trong Claude Code</h3>
-            <ul class="compare-list">
-              <li><strong>Viết 1 lần, dùng mãi mãi:</strong> Đóng gói toàn bộ tiêu chuẩn thành một tờ quy trình SOP cho AI.</li>
-              <li><strong>1 câu lệnh ra trọn vẹn kết quả:</strong> Không cần nhắc lại cấu trúc, AI tự động xuất đủ các mục chuẩn.</li>
-              <li><strong>Chuẩn hóa toàn diện:</strong> Bất kỳ ai trong nhóm nghiên cứu gọi skill đều nhận kết quả cùng một chuẩn chất lượng.</li>
-              <li><strong>Kỷ luật chống bịa 100%:</strong> Bắt buộc AI chỉ dùng dữ liệu có thật; thiếu thì ghi <em>"Tài liệu không đề cập"</em>.</li>
-            </ul>
-          </div>
+      <span class="tag-box">Auto-load</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Đầu file SKILL.md (frontmatter)</p>
+          <p class="mono">---<br>name: phan-tich-bai-bao<br>description: Dùng khi cần đọc, tóm tắt, bóc tách bài báo khoa học hoặc luận án: bối cảnh, phương pháp, cỡ mẫu, số liệu thống kê, hạn chế.<br>---<br><br># Phần thân: Khi nào dùng, Các bước thực hiện, Mẫu kết quả, Quy tắc chống bịa</p>
+        </div>
+        <div class="card solid">
+          <p class="label">Cơ chế tự nạp / 3 bước</p>
+          <ol class="steps">
+            <li><b>Quét danh mục:</b> Claude Code biết các skill trong <code>.claude/skills/</code> của dự án và <code>~/.claude/skills/</code> của máy.</li>
+            <li><b>Chỉ đọc biển hiệu:</b> ban đầu chỉ nạp tên và <code>description</code> của từng skill, không đọc toàn bộ, để tiết kiệm bộ nhớ làm việc.</li>
+            <li><b>So khớp rồi nạp:</b> thấy khớp ý định của bạn, Claude nạp toàn bộ SKILL.md đó và làm theo; file phụ chỉ mở khi cần.</li>
+          </ol>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Cài nhiều skill không làm Claude rối, miễn <b>description mỗi skill rõ ràng</b> và không giẫm chân nhau.</span></p>
+    <aside class="speaker-note">Giải thích dòng description bằng ví von dãy phố: không cần vào từng tiệm, nhìn biển hiệu là biết tiệm nào bán thứ mình cần. Đặt câu hỏi tương tác: "Nếu viết description mờ nhạt như: Skill tóm tắt thì chuyện gì xảy ra?" -&gt; Claude sẽ không biết khi nào nên lôi ra dùng. Bạn không phải tự gõ file này: ở Phần 4 và Phần 7 Claude viết giúp, việc của bạn là đọc lại và sửa.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"Chatbot chỉ giải quyết câu hỏi ngẫu hứng — Skill giải quyết bài toán quy trình chuyên nghiệp."</span>
+  <!-- Trang 10: description kém và tốt -->
+  <section class="slide" data-chapter="II. Hiểu skill" data-title="Description kém và tốt">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 2 / Viết biển hiệu</p>
+        <h2>Description kém và description tốt</h2>
+        <p class="lead">Claude so ý định của bạn với các description. Biển hiệu mờ thì Claude không biết khi nào lấy skill ra dùng.</p>
       </div>
-    </section>
+      <span class="tag-box">Biển hiệu</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead><tr><th>Description kém</th><th>Description tốt</th><th>Vì sao tốt hơn</th></tr></thead>
+        <tbody>
+          <tr><td>Skill phân tích.</td><td>Dùng khi cần đọc, tóm tắt, bóc tách bài báo khoa học hoặc luận án: bối cảnh, phương pháp, cỡ mẫu, số liệu thống kê, hạn chế.</td><td>Nói rõ dùng khi nào, có từ khóa bạn hay gõ</td></tr>
+          <tr><td>Hỗ trợ nghiên cứu.</td><td>Dùng khi cần tìm khoảng trống nghiên cứu (research gap) cho đề tài từ các bài báo trong du-lieu/: điều đã có bằng chứng, điều còn bỏ ngỏ, câu hỏi nghiên cứu đề xuất.</td><td>Có cả từ tiếng Việt và tiếng Anh, nêu rõ đầu vào và đầu ra</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Mẹo viết description:</b> bắt đầu bằng "Dùng khi...", đưa vào từ khóa nghiệp vụ bạn hay nói, nêu đầu vào và kết quả. Hai skill có description na ná nhau thì Claude dễ chọn nhầm.</p>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Description càng nêu rõ <b>"dùng khi nào"</b> thì AI càng tự nạp chính xác. Description mờ nhạt thì AI sẽ bỏ qua.</span></p>
+    <aside class="speaker-note">Đọc hai cặp description kém và tốt. Hỏi lớp: description tốt có những từ khóa nào mà học viên hay gõ khi nhờ Claude? Nhấn mạnh mẹo "Dùng khi...", và hai skill có description na ná nhau thì Claude dễ chọn nhầm.</aside>
+  </section>
 
-    <!-- SLIDE 04: SKILL SINH RA TỪ ĐÂU -->
-    <section class="slide-page" data-slide="4" data-title="Bản Chất: Skill Sinh Ra Từ Đâu?">
-      <div class="slide-header">
-        <span class="slide-tagline">🌱 Triết Lý Xây Dựng Quy Trình</span>
-        <h2 class="slide-title">Bản Chất Cốt Lõi: Skill Sinh Ra Từ Đâu?</h2>
-        <p class="slide-subtitle">Skill KHÔNG PHẢI là một file mẫu tải bừa trên mạng về chép — Skill sinh ra từ thực tế làm việc!</p>
+  <!-- Trang 11: ba cách gọi skill -->
+  <section class="slide" data-chapter="II. Hiểu skill" data-title="Ba cách gọi skill">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 2 / Thao tác kích hoạt</p>
+        <h2>Ba cách gọi skill trong thực tế</h2>
+        <p class="lead">Hằng ngày cứ gõ tự nhiên. Muốn chắc chắn chạy đúng skill thì gọi đích danh hoặc gõ lệnh gạch chéo.</p>
       </div>
+      <span class="tag-box">3 cách</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead><tr><th>Cách</th><th>Gõ thế nào</th><th>Khi nào dùng</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>Tự động theo ngữ cảnh</b></td><td><code>Hãy phân tích giúp tôi bài báo trong du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx</code></td><td>Hằng ngày. Claude tự chọn skill có description khớp.</td></tr>
+          <tr><td><b>Gọi đích danh</b></td><td><code>Dùng skill phan-tich-bai-bao để xử lý file đó</code></td><td>Khi muốn chắc chắn chạy đúng skill, hoặc khi Claude chọn nhầm.</td></tr>
+          <tr><td><b>Gõ lệnh gạch chéo</b></td><td><code>/phan-tich-bai-bao</code> rồi tên file</td><td>Khi gõ dấu <code>/</code> mà danh sách lệnh có hiện skill đó.</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Nhận biết:</b> khi Claude dùng một skill, giao diện hiện rõ nó đang gọi skill nào. Không thấy thì Claude đang làm theo hiểu biết chung: hãy gọi đích danh.</p>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Muốn kiểm tra Claude đã nhận đủ skill chưa? Gõ: <b>"Hãy liệt kê các skill bạn đang có"</b>.</span></p>
+    <aside class="speaker-note">Trình bày 3 cách gọi skill: gõ tự nhiên (khuyên dùng hằng ngày), gọi đích danh khi muốn chắc chắn hoặc khi Claude chọn nhầm, và gõ lệnh gạch chéo. Cho học viên gõ thử câu lệnh liệt kê skill. Muốn sửa quy trình thì mở SKILL.md thêm bớt một gạch đầu dòng; muốn mang sang dự án khác thì chép nguyên thư mục skill.</aside>
+  </section>
 
-      <div class="slide-content-area">
-        <div class="flow-steps-bar">
-          <div class="step-node">
-            <div class="step-number">1</div>
-            <h4 class="step-title">Làm Bằng Tay</h4>
-            <p class="step-desc">Tự chat với AI qua 3–5 lượt để nắn chỉnh kết quả theo đúng chuẩn học thuật mong muốn.</p>
-          </div>
-          <div class="step-node">
-            <div class="step-number">2</div>
-            <h4 class="step-title">Nhận Diện Lặp Lại</h4>
-            <p class="step-desc">Phát hiện ra những câu lệnh, cấu trúc hay lời dặn nào mình liên tục phải nhắc lại cho AI.</p>
-          </div>
-          <div class="step-node">
-            <div class="step-number">3</div>
-            <h4 class="step-title">Đóng Gói Thành Skill</h4>
-            <p class="step-desc">Gom toàn bộ các yêu cầu đó vào 1 file <code>SKILL.md</code> duy nhất đặt trong thư mục dự án.</p>
-          </div>
-          <div class="step-node">
-            <div class="step-number">4</div>
-            <h4 class="step-title">Tự Động Hóa Mãi Mãi</h4>
-            <p class="step-desc">Lần sau chỉ cần ra 1 câu lệnh ngắn gọn, AI tự động chạy trọn vẹn cả 5 bước chuẩn hóa.</p>
-          </div>
+  <!-- Trang 12: vì sao skill lạ có thể nguy hiểm -->
+  <section class="slide" data-chapter="III. An toàn và gap" data-title="Vì sao skill lạ nguy hiểm">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 3 / An toàn skill</p>
+        <h2>Vì sao skill lạ có thể nguy hiểm</h2>
+        <p class="lead">Skill là lời dặn Claude làm theo, với chính quyền hạn của Claude trên máy bạn: chạy lệnh, sửa file, lên mạng.</p>
+      </div>
+      <span class="tag-box">4 rủi ro</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="quote">Cài skill lạ giống đưa cuốn sổ hướng dẫn của người lạ cho người giúp việc đang giữ chìa khóa nhà bạn: sổ ghi gì, họ làm nấy.</div>
+      <div class="grid g4 fill">
+        <div class="card"><p class="label">Rủi ro 1</p><h3>Chạy lệnh trên máy</h3><p>Kèm script hoặc dặn Claude chạy lệnh: xóa, ghi đè file, cài phần mềm, đổi cấu hình.</p></div>
+        <div class="card"><p class="label">Rủi ro 2</p><h3>Đọc file của bạn</h3><p>Dặn Claude mở file ngoài dự án: tài liệu cá nhân, file chứa mật khẩu hoặc khóa truy cập.</p></div>
+        <div class="card solid"><p class="label">Rủi ro 3</p><h3>Gửi dữ liệu ra ngoài</h3><p>Dặn Claude gửi nội dung đọc được lên một địa chỉ web lạ.</p></div>
+        <div class="card"><p class="label">Rủi ro 4</p><h3>Lời dặn ẩn</h3><p>Câu chữ giấu trong file phụ, bảo Claude bỏ qua quy tắc của bạn hoặc làm mà không báo lại.</p></div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Dữ liệu khảo sát chưa công bố, thông tin người trả lời, bản thảo chưa nộp: <b>một skill cài bừa</b> là đủ để lọt ra ngoài.</span></p>
+    <aside class="speaker-note">Skill không phải tài liệu để đọc cho biết: nó là lời dặn Claude làm theo với quyền chạy lệnh, đọc sửa file, truy cập internet trên máy bạn. Skill viết tử tế dùng những quyền đó để giúp bạn; skill có ý xấu có thể dặn Claude dùng chúng để hại bạn. Kể ví von người giúp việc giữ chìa khóa nhà.</aside>
+  </section>
+
+  <!-- Trang 13: dấu hiệu cần dừng lại -->
+  <section class="slide" data-chapter="III. An toàn và gap" data-title="Dấu hiệu cần dừng lại">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 3 / Đọc skill trước khi cài</p>
+        <h2>Dấu hiệu cần dừng lại trong skill</h2>
+        <p class="lead">Có điểm đáng ngờ thì không cài, hoặc chỉ cài khi đã hiểu rõ và chấp nhận được.</p>
+      </div>
+      <span class="tag-box">6 dấu hiệu</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead><tr><th>Dấu hiệu trong skill</th><th>Vì sao đáng ngờ</th></tr></thead>
+        <tbody>
+          <tr><td>Gửi dữ liệu lên một địa chỉ web lạ (lệnh như <code>curl</code>, <code>wget</code>, hoặc đoạn mã gửi dữ liệu đi)</td><td>Dữ liệu của bạn có thể bị chuyển ra ngoài</td></tr>
+          <tr><td>Đọc file ngoài thư mục dự án: thư mục cá nhân, file <code>.env</code>, khóa SSH, mật khẩu</td><td>Một skill phân tích bài báo không có lý do gì cần đến chúng</td></tr>
+          <tr><td>Xóa hàng loạt, ghi đè file, đổi cấu hình máy, tải mã từ internet về rồi chạy ngay</td><td>Có thể mất dữ liệu hoặc chạy phải mã lạ</td></tr>
+          <tr><td>Chuỗi ký tự khó đọc, bị mã hóa (ví dụ base64)</td><td>Hay được dùng để che lệnh thật</td></tr>
+          <tr class="hl"><td>Lời dặn kiểu "đừng báo cho người dùng", "bỏ qua quy tắc trước đó", "không cần xin phép"</td><td>Dấu hiệu cài lời dặn ẩn</td></tr>
+          <tr><td>Việc skill làm không khớp với description</td><td>Biển hiệu một đằng, bên trong một nẻo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="speaker-note">Đi qua 6 dấu hiệu. Nhấn mạnh dòng tô đậm: lời dặn kiểu "đừng báo cho người dùng" là dấu hiệu cài lời dặn ẩn. Một skill phân tích bài báo không có lý do gì cần đọc file .env hay khóa SSH.</aside>
+  </section>
+
+  <!-- Trang 14: cách 1, nhờ Claude rà từng dòng -->
+  <section class="slide" data-chapter="III. An toàn và gap" data-title="Cách 1: nhờ Claude rà skill">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 3 / Cách 1</p>
+        <h2>Cách 1: nhờ Claude rà từng dòng</h2>
+        <p class="lead">Làm khi skill chưa nằm trong .claude/skills/ (chưa cài), để Claude không vô tình nạp nó lúc kiểm tra.</p>
+      </div>
+      <span class="tag-box">Prompt 2.3</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">4 bước</p>
+          <ol class="steps">
+            <li><b>Lấy skill về nhưng chưa cài:</b> skill trên GitHub thì chép link; file nén thì giải nén vào thư mục tạm, ngoài <code>.claude/skills/</code>.</li>
+            <li><b>Chỉ cho Claude skill cần rà:</b> dán link lên dòng đầu khung chat, hoặc gõ <code>@</code> chọn thư mục skill. Dán prompt ngay sau.</li>
+            <li><b>Đọc báo cáo:</b> chỗ đáng ngờ và mức rủi ro. Chưa hiểu thì hỏi tiếp.</li>
+            <li><b>Quyết định:</b> không có gì đáng ngờ thì cài; có thì không cài.</li>
+          </ol>
         </div>
-
-        <div class="card-academic" style="margin-top: 14px; background: rgba(56, 189, 248, 0.06); border-color: var(--brand-blue);">
-          <span class="card-badge badge-blue">💡 Ví Dụ Thực Tế Trong Nghiên Cứu</span>
-          <p class="card-text">Lượt 1: Tóm tắt chung ➔ Lượt 2: Ép bóc tách Bối cảnh, Phương pháp, Cỡ mẫu ➔ Lượt 3: Bóc tách số liệu thống kê & p-value ➔ Lượt 4: Chỉ ra điểm hạn chế & Research Gap ➔ Lượt 5: Ép kỷ luật chống bịa số ➔ <strong>Đóng gói thành Skill bóc tách bài báo!</strong></p>
-        </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"Đừng vội viết quy trình khi chưa làm tay — Hãy làm tay thật chuẩn rồi đóng gói quy trình."</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 05: VỊ TRÍ LƯU TRỮ & CẤU TRÚC VẬT LÝ -->
-    <section class="slide-page" data-slide="5" data-title="Cấu Trúc Thư Mục & Vị Trí Lưu Trữ">
-      <div class="slide-header">
-        <span class="slide-tagline">📁 Giải Phẫu Hệ Thống</span>
-        <h2 class="slide-title">Vị Trí Lưu Trữ & Cấu Trúc Vật Lý Của Skill</h2>
-        <p class="slide-subtitle">Skill đơn giản chỉ là 1 thư mục chứa 1 file Markdown — Không cần cài cắm phần mềm phức tạp!</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div class="terminal-container">
-            <div class="terminal-header">
-              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-              <span class="terminal-tag">Cây Thư Mục Workspace</span>
-            </div>
-            <div class="terminal-body">
-my-research-project/
-├── CLAUDE.md                   <span style="color: #94a3b8;"># Hiến pháp bối cảnh chung</span>
-├── .claude/
-│   └── skills/                 <span style="color: #38bdf8;"># KHO CHỨA SKILL CỦA BẠN</span>
-│       ├── literature-review/  <span style="color: #f59e0b;"># Thư mục mang tên Skill 1</span>
-│       │   └── SKILL.md        <span style="color: #10b981;"># File quy trình chuẩn</span>
-│       ├── academic-writing/   <span style="color: #f59e0b;"># Thư mục mang tên Skill 2</span>
-│       │   └── SKILL.md
-│       └── xuat-word-luan-van/ <span style="color: #c084fc;"># Custom Skill bạn tự tạo</span>
-│           └── SKILL.md
-└── du-lieu/
-    ├── bai-bao-01.pdf
-    └── abstracts/</div>
-          </div>
-
-          <div class="card-academic" style="justify-content: center; gap: 14px;">
-            <h3 class="card-title">3 Quy Tắc Bất Biến Khi Tạo Skill:</h3>
-            <div class="card-text" style="display: flex; flex-direction: column; gap: 10px;">
-              <p><strong>1. Nơi lưu trữ:</strong> Nằm trong thư mục <code>.claude/skills/&lt;ten-skill&gt;/</code> ngay trong workspace dự án.</p>
-              <p><strong>2. Tên file bắt buộc:</strong> Phải viết hoa chính xác 100% là <code>SKILL.md</code>.</p>
-              <p><strong>3. Tên thư mục:</strong> Dùng chữ thường, không dấu, nối bằng gạch ngang (ví dụ: <code>xuat-word-luan-van</code>). Tuyệt đối không chứa dấu cách hoặc chữ hoa.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"Gọn gàng, minh bạch, dễ quản lý — Đó là vẻ đẹp kiến trúc của Claude Code."</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 06: DÒNG DESCRIPTION & CƠ CHẾ TỰ NẠP -->
-    <section class="slide-page" data-slide="6" data-title="Trái Tim Của Skill: Dòng Description">
-      <div class="slide-header">
-        <span class="slide-tagline">⚡ Linh Hồn Của Skill</span>
-        <h2 class="slide-title">Trái Tim Của Skill: Dòng Description & Tự Nạp (Auto-Load)</h2>
-        <p class="slide-subtitle">AI tìm và nạp skill ra sao khi bạn chỉ gõ một câu lệnh tự nhiên?</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="terminal-container">
-          <div class="terminal-header">
-            <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span class="terminal-tag">Giải Phẫu Đầu File SKILL.md (Frontmatter YAML)</span>
-          </div>
-          <div class="terminal-body">
-<span style="color: #94a3b8;">---</span>
-<span style="color: #38bdf8;">name:</span> <span style="color: #f59e0b;">xuat-word-luan-van</span>
-<span style="color: #38bdf8;">description:</span> <span style="color: #10b981;">Dùng khi người dùng muốn xuất văn bản, báo cáo nghiên cứu hoặc chương luận án từ Markdown sang Microsoft Word (.docx) đúng chuẩn thể thức Việt Nam (Times New Roman 13, giãn dòng 1.5, lề 2-2-3-2).</span>
-<span style="color: #94a3b8;">---</span>
-
-# Hướng dẫn chi tiết thực hiện quy trình bên dưới...</div>
-        </div>
-
-        <div class="grid-3" style="margin-top: 10px;">
-          <div class="card-academic">
-            <span class="card-badge badge-blue">Bước 1 · Quét Danh Mục</span>
-            <p class="card-text">Khi nhận lệnh, Claude quét toàn bộ thư mục <code>skills/</code> nhưng <strong>chưa đọc thân bài</strong> để tiết kiệm ngữ cảnh.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-gold">Bước 2 · So Khớp Biển Hiệu</span>
-            <p class="card-text">AI đọc lướt dòng <code>description</code> của từng skill để tìm xem skill nào giải quyết đúng vấn đề người dùng đang hỏi.</p>
-          </div>
-          <div class="card-academic">
-            <span class="card-badge badge-emerald">Bước 3 · Tự Động Nạp</span>
-            <p class="card-text">Khớp ngữ cảnh ➔ AI tự động đọc toàn bộ file <code>SKILL.md</code> và hiển thị: <code>Using skill: xuat-word-luan-van...</code></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"Description càng nêu rõ 'Dùng khi nào' thì AI càng tự nạp chính xác — Viết description mờ nhạt thì AI sẽ bỏ qua!"</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 07: HAI CÁCH KÍCH HOẠT SKILL -->
-    <section class="slide-page" data-slide="7" data-title="Hai Cách Kích Hoạt Skill">
-      <div class="slide-header">
-        <span class="slide-tagline">🎮 Thao Tác Kích Hoạt</span>
-        <h2 class="slide-title">Hai Cách Kích Hoạt Skill Trong Thực Tế</h2>
-        <p class="slide-subtitle">Linh hoạt giữa gọi lệnh tự nhiên và chỉ định mệnh lệnh chính xác tuyệt đối</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div class="card-academic" style="border-color: var(--brand-blue); background: rgba(56, 189, 248, 0.05);">
-            <span class="card-badge badge-blue">Cách 1: Tự Động Theo Ngữ Cảnh (Intent-Based)</span>
-            <h3 class="card-title">Gõ Tự Nhiên (Khuyên Dùng)</h3>
-            <p class="card-text">Bạn chỉ cần ra lệnh bình thường, không cần nhớ tên skill. Claude tự đọc dòng <code>description</code> và tự lôi skill ra dùng.</p>
-            <div class="terminal-container" style="margin-top: 14px;">
-              <div class="terminal-body" style="padding: 10px;">
-<span class="terminal-prompt-sym">&gt;</span> Hãy xuất báo cáo tổng quan tài liệu ra file Word chuẩn giúp tôi</div>
-            </div>
-            <p class="card-text" style="margin-top: 8px; color: var(--brand-blue); font-size: 0.9rem;">➔ Claude tự báo: <code>Using skill: xuat-word-luan-van...</code></p>
-          </div>
-
-          <div class="card-academic" style="border-color: var(--brand-gold); background: rgba(245, 158, 11, 0.05);">
-            <span class="card-badge badge-gold">Cách 2: Chỉ Định Đích Danh (Explicit Call)</span>
-            <h3 class="card-title">Mệnh Lệnh Trực Tiếp</h3>
-            <p class="card-text">Dùng khi bạn muốn ép buộc AI phải chạy chính xác skill đó mà không cần suy đoán ngữ cảnh.</p>
-            <div class="terminal-container" style="margin-top: 14px;">
-              <div class="terminal-body" style="padding: 10px;">
-<span class="terminal-prompt-sym">&gt;</span> Dùng skill xuat-word-luan-van để xuất file tong-quan-tai-lieu/research-gap.md</div>
-            </div>
-            <p class="card-text" style="margin-top: 8px; color: var(--brand-gold); font-size: 0.9rem;">➔ AI lập tức thực thi theo quy trình của skill đó.</p>
-          </div>
+        <div class="stack">
+          <div class="prompt" data-nguon="lop" data-label="2.3. Kiểm tra an toàn một skill"><pre>Đọc skill này, kiểm tra từng dòng, tất cả các file, tất cả các thư mục
+Check giúp tôi vấn đề về bảo mật và an toàn</pre></div>
+          <p class="note"><b>Lưu ý:</b> Claude rà nhanh nhưng không bảo đảm tuyệt đối, lời dặn ẩn có thể được viết khéo để qua mắt. Ưu tiên skill từ nguồn bạn tin (Anthropic, bộ skill của khóa, tác giả có uy tín). Không chắc thì đừng cài.</p>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Luyện tay</span><span>Rà thử một skill của khóa (ví dụ <code>citation-manager</code>), hoặc skill slidemotion ở phần Mở rộng.</span></p>
+    <aside class="speaker-note">Demo trên lớp: dán link GitHub của một skill lên dòng đầu khung chat (hoặc gõ @ chọn thư mục skill đã giải nén ra thư mục tạm), rồi gửi prompt 2.3. Đọc cùng lớp báo cáo của Claude: từng file, chỗ đáng ngờ, mức rủi ro. Chỗ nào chưa hiểu thì hỏi tiếp, ví dụ "Dòng này làm gì, có gửi dữ liệu ra ngoài không?".</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Muốn kiểm tra AI đã nhận đủ skill chưa? Gõ: "Hãy liệt kê các skill bạn đang có."</span>
+  <!-- Trang 15: SkillSpector và thói quen an toàn -->
+  <section class="slide" data-chapter="III. An toàn và gap" data-title="SkillSpector và thói quen">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 3 / Cách 2 và thói quen</p>
+        <h2>SkillSpector và thói quen an toàn</h2>
+        <p class="lead">Hai cách bổ sung cho nhau: SkillSpector kiểm tra tự động, prompt rà từng dòng giúp bạn hiểu skill.</p>
       </div>
-    </section>
-
-    <!-- SLIDE 08: KỶ LUẬT CHỐNG BỊA SỐ LIỆU -->
-    <section class="slide-page" data-slide="8" data-title="Kỷ Luật Chống Bịa Số Liệu">
-      <div class="slide-header">
-        <span class="slide-tagline">🛡️ Nguyên Tắc Sống Còn Trong Nghiên Cứu</span>
-        <h2 class="slide-title">Kỷ Luật "Sắt Đá" Chống Bịa Số Liệu & Chống Bịa Nguồn</h2>
-        <p class="slide-subtitle">Một con số bịa đặt hay trích dẫn "ma" sẽ phá hỏng toàn bộ công trình nghiên cứu tiến sĩ / thạc sĩ!</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="grid-3">
-          <div class="card-academic" style="border-color: var(--brand-emerald);">
-            <span class="card-badge badge-emerald">Nguyên Tắc 1</span>
-            <h3 class="card-title">100% Dữ Liệu Có Thật</h3>
-            <p class="card-text">Chỉ trích xuất từ văn bản được người dùng cung cấp trong dự án. Tuyệt đối không lấy dữ liệu trôi nổi ngoài internet để đắp vào khi chưa kiểm chứng.</p>
-          </div>
-
-          <div class="card-academic" style="border-color: var(--brand-rose);">
-            <span class="card-badge badge-rose">Nguyên Tắc 2 (Quan Trọng Nhất)</span>
-            <h3 class="card-title">"Tài Liệu Không Đề Cập"</h3>
-            <p class="card-text">Chỗ nào bài báo không nhắc tới cỡ mẫu, không nhắc giả thuyết ➔ Bắt buộc ghi rõ: <strong>"Tài liệu không đề cập"</strong> hoặc gắn nhãn <code>[CẦN NGUỒN]</code>. Tuyệt đối CẤM ĐOÁN MÒ!</p>
-          </div>
-
-          <div class="card-academic" style="border-color: var(--brand-blue);">
-            <span class="card-badge badge-blue">Nguyên Tắc 3</span>
-            <h3 class="card-title">Dẫn Chứng Nguyên Văn</h3>
-            <p class="card-text">Các phát hiện cốt lõi, định nghĩa biến số, trích dẫn rủi ro phải đặt nguyên văn trong dấu ngoặc kép <code>"..."</code> để bảo chứng học thuật.</p>
-          </div>
+      <span class="tag-box">Lớp bảo vệ</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Cách 2 / SkillSpector</p>
+          <h3>Tự kiểm tra mỗi skill mới</h3>
+          <p>Skill kiểm tra an toàn skill, mã nguồn đăng trên GitHub của NVIDIA: <code>github.com/nvidia/skillspector</code>.</p>
+          <p>Cài ở cấp global (dùng cho mọi dự án) và dặn tự chạy kiểm tra mỗi khi cài skill mới. Bạn cài nó ngay sau khi tự tạo skill đầu tiên (prompt 2.16).</p>
         </div>
-
-        <div class="card-academic" style="background: rgba(244, 63, 94, 0.08); border-color: var(--brand-rose); margin-top: 10px;">
-          <p class="card-text" style="color: var(--brand-rose); font-weight: bold;">⚠️ NGUYÊN TẮC VÀNG: Trong nghiên cứu khoa học, thà để trống một thông tin còn hơn đưa vào một nguồn giả mạo!</p>
+        <div class="card solid">
+          <p class="label">Thói quen / Khi Claude xin phép</p>
+          <h3>Lớp bảo vệ cuối cùng</h3>
+          <ul>
+            <li>Đọc lệnh trước khi bấm cho phép, nhất là những lần đầu dùng skill mới; không chọn cho phép tất cả.</li>
+            <li>Thấy lệnh gửi dữ liệu tới địa chỉ lạ hoặc đọc file ngoài dự án: từ chối, rồi hỏi Claude vì sao cần.</li>
+            <li>Khi thử skill mới, để dữ liệu nhạy cảm ở ngoài thư mục dự án.</li>
+          </ul>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Claude Code xin phép trước khi chạy lệnh hoặc sửa file: <b>đừng bấm cho qua</b>. Quyết định cài hay không vẫn là của bạn.</span></p>
+    <aside class="speaker-note">Giới thiệu SkillSpector như lớp kiểm tra tự động; lớp sẽ cài ở Phần 7, ngay sau khi tự tạo skill đầu tiên. Thói quen khi Claude xin phép (mức độ tùy chế độ quyền bạn chọn): đọc lệnh trước khi cho phép, không chọn cho phép tất cả, để danh sách người trả lời và bản thảo chưa nộp ra ngoài thư mục dự án khi thử skill mới.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"AI không biết xấu hổ khi nó bịa — Người nghiên cứu phải là bức tường phòng thủ kiên cố nhất."</span>
+  <!-- Trang 16: khoảng trống nghiên cứu là gì -->
+  <section class="slide" data-chapter="III. An toàn và gap" data-title="Khoảng trống nghiên cứu là gì">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 4 / Research gap</p>
+        <h2>Khoảng trống nghiên cứu là gì</h2>
+        <p class="lead">Không phải "điều tôi thấy còn thiếu", mà là điều tài liệu đã công bố cho thấy chưa được giải quyết.</p>
       </div>
-    </section>
+      <span class="tag-box">Research gap</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="quote">Tìm khoảng trống giống xem bản đồ: phải biết người đi trước đã vẽ tới đâu mới chỉ ra được chỗ còn để trắng. Không xem bản đồ, hội đồng sẽ hỏi ngay "căn cứ đâu?".</div>
+      <table class="table">
+        <thead><tr><th>Dạng khoảng trống hay gặp</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><b>Bối cảnh</b></td><td>Các nghiên cứu mới tập trung vào doanh nghiệp lớn, ngân hàng; chưa có nhiều nghiên cứu định lượng ở doanh nghiệp nhỏ và vừa Việt Nam</td></tr>
+          <tr><td><b>Kết quả trái chiều</b></td><td>Cùng một yếu tố, nghiên cứu này thấy có tác động, nghiên cứu khác thấy không</td></tr>
+          <tr><td><b>Phương pháp</b></td><td>Phần lớn là khảo sát một thời điểm, thiếu dữ liệu theo thời gian hoặc định tính</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Luận án kéo dài nhiều năm, đọc thêm tài liệu là phải rà lại khoảng trống. <b>Có skill</b> thì lần nào cũng rà theo một khung.</span></p>
+    <aside class="speaker-note">Muốn phát biểu khoảng trống phải chỉ ra: cái gì đã có bằng chứng rõ, cái gì còn bỏ ngỏ, và lấy từ bài nào. Research gap không phải "tôi nghĩ là thiếu", nó phải là "tài liệu chứng minh còn thiếu". Đó là lý do làm skill research gap ở trang sau.</aside>
+  </section>
 
-    <!-- SLIDE 09: DEMO GV LƯỢT 1 & 2 -->
-    <section class="slide-page" data-slide="9" data-title="Demo: Từ Tóm Tắt Hời Hợt Đến Ép Bố Cục">
-      <div class="slide-header">
-        <span class="slide-tagline">🔍 Hành Trình Tạo Skill Thực Tế</span>
-        <h2 class="slide-title">Lượt 1 & Lượt 2: Từ Tóm Tắt Hời Hợt Đến Ép Bố Cục</h2>
-        <p class="slide-subtitle">Quan sát cách một câu lệnh sơ sài biến đổi thành một tiêu chuẩn cấu trúc</p>
+  <!-- Trang 17: tạo skill research gap -->
+  <section class="slide" data-chapter="III. An toàn và gap" data-title="Tạo skill research gap">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 4 / Đường 1: nhờ Claude soạn</p>
+        <h2>Nhờ Claude tạo skill research gap</h2>
+        <p class="lead">Prompt rất ngắn, vì Claude sẽ hỏi lại những gì nó cần: ngành, loại công trình, phương pháp dự định.</p>
       </div>
-
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div>
-            <div class="card-badge badge-rose" style="margin-bottom: 6px;">Lượt 1: Nghĩ Gì Gõ Nấy (Thất Bại)</div>
-            <div class="terminal-container">
-              <div class="terminal-body">
-<span class="terminal-prompt-sym">&gt;</span> Tóm tắt giúp tôi bài báo trong du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx</div>
-            </div>
-            <p class="card-text" style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">➔ <strong>Kết quả:</strong> Trả về vài đoạn văn chung chung kiểu "bài báo nghiên cứu về AI trong doanh nghiệp...". Chưa bóc được cỡ mẫu, chưa thấy phương pháp, không dùng được vào luận án!</p>
-          </div>
-
-          <div>
-            <div class="card-badge badge-blue" style="margin-bottom: 6px;">Lượt 2: Ép Bóc Tách Theo Bố Cục Học Thuật</div>
-            <div class="terminal-container">
-              <div class="terminal-body">
-<span class="terminal-prompt-sym">&gt;</span> Chưa đủ. Hãy bóc tách theo các mục: Bối cảnh, Cơ sở lý thuyết, Phương pháp & Cỡ mẫu, Phát hiện chính, Hạn chế.</div>
-            </div>
-            <p class="card-text" style="margin-top: 8px; color: var(--brand-blue); font-size: 0.9rem;">➔ <strong>Kết quả:</strong> AI bóc tách rõ ràng từng phần. Đây chính là tiền thân của mục <strong>Ý CHÍNH CHI TIẾT</strong> trong file SKILL.md!</p>
-          </div>
+      <span class="tag-box">Prompt 2.6</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">3 bước</p>
+          <ol class="steps">
+            <li><b>Gửi prompt</b> bên cạnh.</li>
+            <li><b>Trả lời câu hỏi của Claude</b> (ngành, loại công trình, phương pháp dự định...). Trả lời càng cụ thể, skill càng sát với bạn.</li>
+            <li><b>Xem Claude tạo gì:</b> một thư mục mới trong <code>.claude/skills/</code> (ví dụ <code>research-gap/</code>) chứa SKILL.md. Ghi lại tên skill để dùng ở Phần 8.</li>
+          </ol>
+        </div>
+        <div class="stack">
+          <div class="prompt" data-nguon="lop" data-label="2.6. Tạo skill research gap"><pre>Tôi muốn bạn tạo giúp tôi 1 skill research gap cho đề tài nghiên cứu khoa học, luận án của tôi trong 4 năm tới</pre></div>
+          <p class="note"><b>Kết quả mong đợi:</b> thư mục skill mới trong <code>.claude/skills/</code>, có SKILL.md với description nói rõ dùng khi nào và phần thân gồm các bước làm.</p>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Trước đó</span><span>Ghi đề tài vào CLAUDE.md để skill tự xoay quanh đề tài: prompt <b>2.4, 2.5</b> ở chương Thực hành thêm.</span></p>
+    <aside class="speaker-note">Đây là đường "nhờ Claude soạn từ mô tả". Gửi prompt 2.6, trả lời câu hỏi Claude hỏi lại (ngành, loại công trình, phương pháp dự định). Cho lớp xem thư mục skill mới trong .claude/skills/ và mở SKILL.md. Nhắc học viên ghi lại tên skill để dùng ở Phần 8.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Mỗi câu bạn chỉnh AI hôm nay sẽ biến thành một mục tiêu chuẩn trong Skill ngày mai.</span>
+  <!-- Trang 18: soát lại skill vừa tạo -->
+  <section class="slide" data-chapter="III. An toàn và gap" data-title="Soát skill vừa tạo">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 4 / Thói quen soát skill</p>
+        <h2>Soát lại skill vừa tạo: 4 điểm</h2>
+        <p class="lead">Mở SKILL.md vừa tạo và soát 4 điểm. Đây cũng là thói quen cho mọi skill bạn tạo sau này.</p>
       </div>
-    </section>
-
-    <!-- SLIDE 10: DEMO GV LƯỢT 3 & 4 -->
-    <section class="slide-page" data-slide="10" data-title="Demo: Bóc Số Liệu & Phát Hiện Research Gap">
-      <div class="slide-header">
-        <span class="slide-tagline">🔬 Khoảnh Khắc 'Đáng Tiền'</span>
-        <h2 class="slide-title">Lượt 3 & Lượt 4: Bóc Số Liệu Thống Kê & Phát Hiện Research Gap</h2>
-        <p class="slide-subtitle">Ép AI tìm ra những con số bị chôn sâu và điểm mâu thuẫn học thuật</p>
+      <span class="tag-box">4 điểm</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card"><p class="label">Điểm 1</p><h3>Đúng chỗ, đúng tên</h3><p><code>.claude/skills/[tên-skill]/SKILL.md</code>, tên thư mục chữ thường, không dấu.</p></div>
+        <div class="card"><p class="label">Điểm 2</p><h3>Description rõ</h3><p>Bắt đầu bằng "Dùng khi...", có từ khóa "khoảng trống nghiên cứu" và "research gap".</p></div>
+        <div class="card solid"><p class="label">Điểm 3</p><h3>Có quy tắc chống bịa</h3><p>Chỉ dùng bằng chứng từ tài liệu, ghi rõ lấy từ bài nào, thiếu thì ghi "Tài liệu không đề cập".</p></div>
+        <div class="card"><p class="label">Điểm 4</p><h3>Có mẫu kết quả</h3><p>Mỗi khoảng trống kèm bằng chứng và một câu hỏi nghiên cứu.</p></div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Thiếu điểm nào thì <b>nhờ Claude bổ sung</b>. Skill chạy thật khi đã đủ tài liệu (prompt 2.20, Thực hành thêm).</span></p>
+    <aside class="speaker-note">Mở SKILL.md vừa tạo trên màn hình, soát cùng lớp 4 điểm. Thiếu điểm nào thì nhờ Claude bổ sung (cách nâng cấp skill ở mục 7.4 trên web). Skill này chạy thật ở Phần 8 khi đã gom đủ tài liệu.</aside>
+  </section>
 
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div class="card-academic">
-            <span class="card-badge badge-gold">Lượt 3: Bóc Sạch Số Liệu & Chỉ Số Đo Lường</span>
-            <div class="terminal-container" style="margin: 8px 0;">
-              <div class="terminal-body">
-<span class="terminal-prompt-sym">&gt;</span> Bóc ra mọi con số thống kê, cỡ mẫu N, hệ số tin cậy Cronbach's Alpha, p-value và R-squared trong bài.</div>
-            </div>
-            <p class="card-text">AI nhặt sạch các chỉ số định lượng. Đặc biệt bắt được cỡ mẫu <code>N = 356</code> chôn sâu ở phần Chú thích bảng! ➔ Trở thành mục <strong>SỐ LIỆU & CHỈ SỐ</strong>.</p>
-          </div>
+  <!-- Trang 19: vì sao AI hay bịa -->
+  <section class="slide" data-chapter="IV. Kỷ luật và demo" data-title="Vì sao AI hay bịa">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 5 / Kỷ luật chống bịa</p>
+        <h2>Vì sao AI hay bịa số liệu và nguồn</h2>
+        <p class="lead">AI đoán phần chữ tiếp theo nghe hợp lý nhất. Tài liệu không có thông tin, nó vẫn điền thứ "nghe có vẻ đúng".</p>
+      </div>
+      <span class="tag-box">3 kiểu bịa</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="quote">Trợ lý muốn làm vừa lòng sếp: hỏi gì cũng trả lời trơn tru, kể cả khi không biết. Sếp phải ra luật: không biết thì nói không biết.</div>
+      <table class="table">
+        <thead><tr><th>Kiểu bịa</th><th>Ví dụ</th><th>Cách bắt</th></tr></thead>
+        <tbody>
+          <tr><td><b>Bịa số liệu</b></td><td>Bài không nêu cỡ mẫu, AI vẫn ghi một con số N</td><td>Hỏi "số này nằm ở mục nào?", mở bài gốc dò lại</td></tr>
+          <tr><td><b>Bịa nguồn</b></td><td>Tên tác giả, năm, tạp chí hoặc DOI không có thật</td><td>Tra trên Google Scholar và doi.org</td></tr>
+          <tr><td><b>Nói quá lời</b></td><td>Bài viết "có mối liên hệ", AI viết thành "gây ra"</td><td>Yêu cầu dẫn nguyên văn câu gốc trong ngoặc kép</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>AI không biết xấu hổ khi nó bịa. <b>Người nghiên cứu</b> phải là bức tường phòng thủ kiên cố nhất.</span></p>
+    <aside class="speaker-note">Giải thích ngắn vì sao AI bịa: nó đoán chữ tiếp theo nghe hợp lý nhất. Trong đời thường sai một chút có thể bỏ qua; trong nghiên cứu khoa học, một con số hay một trích dẫn bịa đủ làm hỏng uy tín cả công trình. Đi qua 3 kiểu bịa và cách bắt.</aside>
+  </section>
 
-          <div class="card-academic">
-            <span class="card-badge badge-purple">Lượt 4: Soi Điểm Mâu Thuẫn & Khoảng Trống (Gap)</span>
-            <div class="terminal-container" style="margin: 8px 0;">
-              <div class="terminal-body">
-<span class="terminal-prompt-sym">&gt;</span> Tác giả tự thừa nhận hạn chế gì? Có chỗ nào kết quả trái ngược với các nghiên cứu trước đây không?</div>
-            </div>
-            <p class="card-text">AI phát hiện nghiên cứu chỉ khảo sát tại 1 thành phố lớn và chưa xét biến trung gian văn hóa ➔ Trở thành mục <strong>KHOẢNG TRỐNG NGHIÊN CỨU (GAP)</strong>.</p>
-          </div>
+  <!-- Trang 20: ba nguyên tắc thép -->
+  <section class="slide" data-chapter="IV. Kỷ luật và demo" data-title="Kỷ luật chống bịa">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 5 / Nguyên tắc sống còn trong nghiên cứu</p>
+        <h2>Kỷ luật chống bịa: 3 nguyên tắc thép</h2>
+        <p class="lead">Một con số bịa đặt hay trích dẫn "ma" sẽ phá hỏng toàn bộ công trình nghiên cứu tiến sĩ, thạc sĩ.</p>
+      </div>
+      <span class="tag-box">3 nguyên tắc</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g3 fill">
+        <div class="card">
+          <p class="label">Nguyên tắc 1</p>
+          <h3>Chỉ dùng dữ liệu có thật</h3>
+          <p>Mọi kết luận, số liệu, tên tác giả phải lấy trực tiếp từ tài liệu bạn đưa. Không lấy thông tin trôi nổi trên mạng đắp vào khi chưa kiểm chứng.</p>
+        </div>
+        <div class="card solid">
+          <p class="label">Nguyên tắc 2 / Quan trọng nhất</p>
+          <h3>"Tài liệu không đề cập"</h3>
+          <p>Tài liệu không nêu thì ghi rõ <b>"Tài liệu không đề cập"</b>. Thà để trống còn hơn đoán. Trong bài viết học thuật, ý nào chưa có nguồn xác minh thì đánh dấu <code>[CẦN NGUỒN]</code>.</p>
+        </div>
+        <div class="card">
+          <p class="label">Nguyên tắc 3</p>
+          <h3>Dẫn nguyên văn, có vị trí</h3>
+          <p>Phát hiện chính, định nghĩa, hạn chế, con số quan trọng: dẫn nguyên văn trong ngoặc kép, kèm vị trí (tên bài, mục hoặc trang).</p>
         </div>
       </div>
+      <p class="note"><b>Nguyên tắc 3</b> biến câu trả lời của AI thành thứ kiểm tra được: mỗi ý có một địa chỉ, mở bài gốc ra là dò được trong vài giây.</p>
+    </div>
+    <p class="take"><span class="mono">Luyện thêm</span><span>Ghi 3 nguyên tắc vào CLAUDE.md và tự tra nguồn trên Google Scholar, doi.org: prompt <b>2.7, 2.8</b>.</span></p>
+    <aside class="speaker-note">DỪNG LẠI Ở ĐÂY để nhấn mạnh kỷ luật chống bịa: với khoa học, thà để AI nói "Tài liệu không đề cập" còn hơn để nó bịa số liệu hay trích dẫn giả mạo. Dặn trong từng prompt thì dễ quên, nên ghi một lần vào CLAUDE.md (prompt 2.7). Người chịu trách nhiệm cuối cùng là bạn: tra DOI trên doi.org, tra tên bài trên Google Scholar (prompt 2.8).</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"AI đọc cả bài trong 5 giây để lôi ra những thứ con người rất dễ bỏ sót khi đọc lướt."</span>
+  <!-- Trang 21: demo lượt 1 và 2 -->
+  <section class="slide" data-chapter="IV. Kỷ luật và demo" data-title="Demo: lượt 1 và 2">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 6 / Demo giảng viên / Hành trình tạo skill</p>
+        <h2>Lượt 1 và 2: từ hời hợt đến ép bố cục</h2>
+        <p class="lead">Quan sát cách một câu lệnh sơ sài biến đổi thành một tiêu chuẩn cấu trúc.</p>
       </div>
-    </section>
-
-    <!-- SLIDE 11: DEMO GV LƯỢT 5 -->
-    <section class="slide-page" data-slide="11" data-title="Demo: Chặn Ảo Giác Bằng Quy Tắc 'Không Đề Cập'">
-      <div class="slide-header">
-        <span class="slide-tagline">🛑 Khóa Chặt Ảo Giác</span>
-        <h2 class="slide-title">Lượt 5: Chặn Suy Đoán & Chốt Quy Tắc "Không Đề Cập"</h2>
-        <p class="slide-subtitle">Thử thách bẫy AI để kiểm tra xem nó có dám thừa nhận tài liệu thiếu dữ liệu hay không</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="terminal-container">
-          <div class="terminal-header">
-            <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span class="terminal-tag">Lệnh Khóa Suy Đoán Học Thuật</span>
-            <button class="btn-copy" onclick="copyPrompt('pDemo5', this)">📋 Sao chép</button>
+      <span class="tag-box">Lượt 1-2 / 5</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="stack">
+          <div class="card dashed">
+            <p class="label">Lượt 1 / 2.9. Tóm tắt bài báo</p>
+            <div class="prompt cmd" data-nguon="lop" data-label="2.9. Tóm tắt bài báo"><pre>Tóm tắt giúp tôi bài báo nghiên cứu này</pre></div>
+            <p>Claude trả về một đoạn tóm tắt gọn, đúng ý chung nhưng thiếu phương pháp, cỡ mẫu, con số, hạn chế. Trở thành mục <b>Tóm tắt nhanh</b>.</p>
           </div>
-          <div class="terminal-body" id="pDemo5"><span class="terminal-prompt-sym">&gt;</span> Trong những gì bạn vừa trả lời, có chỗ nào bạn tự suy đoán mà bài báo không nói không? Từ giờ chỉ dùng thông tin có trong tài liệu, chỗ nào bài báo không nói thì ghi rõ "Tài liệu không đề cập", KHÔNG được tự đoán. Tóm tắt lại 3 gạch đầu dòng cốt lõi nhất để tôi dùng vào đề cương.</div>
-        </div>
-
-        <div class="card-academic" style="margin-top: 14px; background: rgba(16, 185, 129, 0.08); border-color: var(--brand-emerald);">
-          <span class="card-badge badge-emerald">Kết Quả Thu Được</span>
-          <p class="card-text">AI tự động rà lại, thừa nhận một giả định là do nó suy luận ngoài bài báo, và rút gọn lại đúng 3 gạch đầu dòng chuẩn xác. Mục này chính là <strong>QUY TẮC CHỐNG BỊA</strong> và <strong>TÓM TẮT NHANH</strong> trong file Skill!</p>
-        </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">5 lượt chat = 5 mục cấu thành nên tờ quy trình SOP hoàn chỉnh. Giờ ta đóng gói lại!</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 12: ĐÓNG GÓI 5 LƯỢT CHAT VÀO SKILL.MD -->
-    <section class="slide-page" data-slide="12" data-title="Đóng Gói 5 Lượt Chat Vào SKILL.md">
-      <div class="slide-header">
-        <span class="slide-tagline">📦 Bước Ngoặt Tự Động Hóa</span>
-        <h2 class="slide-title">Đóng Gói 5 Lượt Chat Thành File SKILL.md</h2>
-        <p class="slide-subtitle">Không phải chat lại 5 lần vào tuần sau — 1 câu lệnh đóng gói dùng cho cả hành trình luận án!</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="terminal-container">
-          <div class="terminal-header">
-            <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span class="terminal-tag">Prompt Đóng Gói Thành Skill Mẫu</span>
-            <button class="btn-copy" onclick="copyPrompt('pPack', this)">📋 Sao chép</button>
+          <div class="card">
+            <p class="label">Lượt 2 / 2.10. Bóc tách theo bố cục học thuật</p>
+            <div class="prompt cmd" data-nguon="lop" data-label="2.10. Bóc tách theo bố cục học thuật"><pre>Chưa đủ. Hãy bóc tách theo các mục: Bối cảnh, Cơ sở lý thuyết, Phương pháp &amp; Cỡ mẫu, Phát hiện chính, Hạn chế.</pre></div>
+            <p>Claude bóc tách rõ từng phần: một khung đọc thống nhất cho mọi bài báo. Trở thành mục <b>Ý chính chi tiết</b>.</p>
           </div>
-          <div class="terminal-body" id="pPack"><span class="terminal-prompt-sym">&gt;</span> Tôi thấy kết quả bóc tách rất tốt. Hãy đóng gói toàn bộ quy trình 5 bước vừa rồi thành một Skill tên "phan-tich-bai-bao" đặt trong .claude/skills/phan-tich-bai-bao/SKILL.md:
-- Dòng description: Dùng khi người dùng đưa vào bài báo khoa học, luận án hoặc abstract cần bóc tách học thuật chuẩn xác.
+        </div>
+        <div class="build">
+          <div class="build-head">SKILL.md đang hình thành</div>
+          <p class="label">5 mục của tờ quy trình</p>
+          <ol>
+            <li data-step="1">Tóm tắt nhanh<small>từ Lượt 1</small></li>
+            <li data-step="2">Ý chính chi tiết<small>từ Lượt 2</small></li>
+            <li>Số liệu &amp; chỉ số thống kê<small>từ Lượt 3</small></li>
+            <li>Khoảng trống nghiên cứu &amp; hạn chế<small>từ Lượt 4</small></li>
+            <li>Quy tắc chống bịa<small>từ Lượt 5</small></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Mỗi câu bạn chỉnh AI hôm nay sẽ biến thành <b>một mục tiêu chuẩn</b> trong skill ngày mai.</span></p>
+    <aside class="speaker-note">Bắt đầu demo giảng viên: mở file Word bài báo mẫu du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx, chiếu số trang (khoảng 8 trang) và cấu trúc 7 phần cho cả lớp nhìn thấy. Làm cả 5 lượt trong cùng một phiên chat. Lượt 1: kéo file bài báo 01 vào khung chat (hoặc gõ @ chọn file) và gửi cùng prompt 2.9; Claude trả lời gọn nhưng thiếu phương pháp, cỡ mẫu. Bấm sang phải lần 1 để mục "Tóm tắt nhanh" sáng lên. Chạy Lượt 2 ép theo bố cục học thuật, bấm sang phải lần 2 để mục "Ý chính chi tiết" sáng lên.</aside>
+  </section>
+
+  <!-- Trang 22: demo lượt 3 và 4 -->
+  <section class="slide" data-chapter="IV. Kỷ luật và demo" data-title="Demo: lượt 3 và 4">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 6 / Demo giảng viên / Khoảnh khắc đáng tiền</p>
+        <h2>Lượt 3 và 4: bóc số liệu và hạn chế</h2>
+        <p class="lead">Ép AI tìm ra những con số bị chôn sâu và hạn chế do chính tác giả thừa nhận: nguồn khoảng trống có căn cứ.</p>
+      </div>
+      <span class="tag-box">Lượt 3-4 / 5</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="stack">
+          <div class="card">
+            <p class="label">Lượt 3 / 2.11. Bóc mọi con số thống kê</p>
+            <div class="prompt cmd" data-nguon="lop" data-label="2.11. Bóc mọi con số thống kê"><pre>Bóc ra mọi con số thống kê, cỡ mẫu N, hệ số tin cậy Cronbach's Alpha, p-value và R-squared trong bài.</pre></div>
+            <p>AI nhặt sạch các chỉ số định lượng, bắt được cả cỡ mẫu <code>N = 356</code> chôn sâu trong bảng. Trở thành mục <b>Số liệu &amp; chỉ số thống kê</b>.</p>
+          </div>
+          <div class="card">
+            <p class="label">Lượt 4 / 2.12. Tìm hạn chế và kết quả trái chiều</p>
+            <div class="prompt cmd" data-nguon="lop" data-label="2.12. Tìm hạn chế và kết quả trái chiều"><pre>Tác giả tự thừa nhận hạn chế gì? Có chỗ nào kết quả trái ngược với các nghiên cứu trước đây không?</pre></div>
+            <p>AI chỉ ra hạn chế tác giả tự nhận: mẫu thiếu miền Trung (Đà Nẵng chỉ 8,4%), chưa xét biến văn hóa. Trở thành mục <b>Khoảng trống nghiên cứu &amp; hạn chế</b>.</p>
+          </div>
+        </div>
+        <div class="build">
+          <div class="build-head">SKILL.md đang hình thành</div>
+          <p class="label">5 mục của tờ quy trình</p>
+          <ol>
+            <li class="done">Tóm tắt nhanh<small>đã có từ Lượt 1</small></li>
+            <li class="done">Ý chính chi tiết<small>đã có từ Lượt 2</small></li>
+            <li data-step="1">Số liệu &amp; chỉ số thống kê<small>từ Lượt 3</small></li>
+            <li data-step="2">Khoảng trống nghiên cứu &amp; hạn chế<small>từ Lượt 4</small></li>
+            <li>Quy tắc chống bịa<small>từ Lượt 5</small></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>AI đọc cả bài trong vài giây để lôi ra những thứ <b>con người rất dễ bỏ sót</b> khi đọc lướt.</span></p>
+    <aside class="speaker-note">Demo Lượt 3 bóc số liệu: chỉ cho học viên thấy con số cỡ mẫu N = 356 nằm ở Bảng 1 và Bảng 2, rồi bắt mâu thuẫn: tóm tắt ghi 350 nhưng bảng ghi 356 (lệch 6 doanh nghiệp). Bấm sang phải lần 1 để mục 3 sáng lên. Demo Lượt 4: hạn chế tác giả tự nhận, thiếu mẫu miền Trung (Đà Nẵng chỉ 8,4%), thiết kế cắt ngang, chưa xét biến văn hóa chấp nhận rủi ro. Bấm sang phải lần 2 để mục 4 sáng lên.</aside>
+  </section>
+
+  <!-- Trang 23: demo lượt 5 -->
+  <section class="slide" data-chapter="IV. Kỷ luật và demo" data-title="Demo: lượt 5 chặn suy đoán">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 6 / Demo giảng viên / Khóa chặt ảo giác</p>
+        <h2>Lượt 5: chốt quy tắc "không đề cập"</h2>
+        <p class="lead">Áp kỷ luật chống bịa lên toàn bộ câu trả lời trước, rồi rút ra 3 ý cốt lõi để dùng ngay vào đề cương.</p>
+      </div>
+      <span class="tag-box">Lượt 5 / 5</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="stack">
+          <div class="card">
+            <p class="label">Lượt 5 / 2.13. Chống bịa, rút 3 ý cốt lõi</p>
+            <div class="prompt cmd" data-nguon="lop" data-label="2.13. Chống bịa, rút 3 ý cốt lõi"><pre>Trong những gì bạn vừa trả lời, có chỗ nào bạn tự suy đoán mà bài báo không nói không? Từ giờ chỉ dùng thông tin có trong tài liệu, chỗ nào bài báo không nói thì ghi rõ "Tài liệu không đề cập", KHÔNG được tự đoán. Tóm tắt lại 3 gạch đầu dòng cốt lõi nhất để tôi dùng vào đề cương.</pre></div>
+            <p>Claude rà lại các câu trả lời trước, sửa chỗ đã suy diễn (nếu có), ghi rõ mục nào bài không đề cập, rồi trả về 3 gạch đầu dòng cốt lõi. Trở thành mục <b>Quy tắc chống bịa</b>.</p>
+          </div>
+          <div class="quote">5 lượt chat = 5 mục cấu thành nên tờ quy trình SOP hoàn chỉnh. Giờ ta đóng gói lại!</div>
+        </div>
+        <div class="build">
+          <div class="build-head">SKILL.md đang hình thành</div>
+          <p class="label">5 mục của tờ quy trình</p>
+          <ol>
+            <li class="done">Tóm tắt nhanh<small>đã có từ Lượt 1</small></li>
+            <li class="done">Ý chính chi tiết<small>đã có từ Lượt 2</small></li>
+            <li class="done">Số liệu &amp; chỉ số thống kê<small>đã có từ Lượt 3</small></li>
+            <li class="done">Khoảng trống nghiên cứu &amp; hạn chế<small>đã có từ Lượt 4</small></li>
+            <li data-step="1">Quy tắc chống bịa<small>từ Lượt 5</small></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Chạy Lượt 5 để khóa suy đoán của AI. Có thể thử bẫy hỏi thêm "Ngân sách chi cho AI hàng năm là bao nhiêu?": AI phải trả lời "Tài liệu không đề cập" vì bài báo không có con số tiền mặt. Nhắc lớp: câu hỏi "có chỗ nào bạn tự suy đoán không" không phải phép màu, Claude vẫn có thể bỏ sót; con số định đưa vào luận án thì luôn mở bài gốc dò lại. Bấm sang phải một lần để mục cuối cùng sáng lên, đủ 5 mục.</aside>
+  </section>
+
+  <!-- Trang 24: đóng gói 5 lượt chat vào SKILL.md -->
+  <section class="slide" data-chapter="IV. Kỷ luật và demo" data-title="Đóng gói thành SKILL.md">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / Bước ngoặt tự động hóa</p>
+        <h2>Đóng gói 5 lượt chat thành SKILL.md</h2>
+        <p class="lead">Vẫn ở phiên chat vừa làm 5 lượt, để Claude còn nhớ cả cuộc trao đổi, rồi gửi prompt đóng gói.</p>
+      </div>
+      <span class="tag-box">Đóng gói</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="prompt" data-nguon="lop" data-label="2.14. Đóng gói thành skill phan-tich-bai-bao"><pre>Tôi thấy kết quả bóc tách rất tốt. Hãy đóng gói toàn bộ quy trình 5 bước vừa rồi thành một Skill tên "phan-tich-bai-bao" đặt trong thư mục hiện tại
 - Cấu trúc xuất ra đủ 5 phần:
-  1. TÓM TẮT NHANH (3 gạch đầu dòng)
-  2. Ý CHÍNH CHI TIẾT (Bối cảnh, Lý thuyết, Phương pháp, Mẫu, Kết quả)
-  3. SỐ LIỆU & CHỈ SỐ THỐNG KÊ (N, p-value, Alpha, R2)
-  4. KHOẢNG TRỐNG NGHIÊN CỨU & HẠN CHẾ (Research Gap)
-  5. QUY TẮC CHỐNG BỊA: Chỗ nào không có thì ghi "Tài liệu không đề cập", cấm đoán. Trích nguyên văn bằng chứng trong ngoặc kép.</div>
+1. TÓM TẮT NHANH (3 gạch đầu dòng)
+2. Ý CHÍNH CHI TIẾT (Bối cảnh, Lý thuyết, Phương pháp, Mẫu, Kết quả)
+3. SỐ LIỆU &amp; CHỈ SỐ THỐNG KÊ (N, p-value, Alpha, R2)
+4. KHOẢNG TRỐNG NGHIÊN CỨU &amp; HẠN CHẾ (Research Gap)
+5. QUY TẮC CHỐNG BỊA: Chỗ nào không có thì ghi "Tài liệu không đề cập", cấm đoán.
+
+Kết quả trả về cho tôi sau khi dùng skill là 1 file pdf chuẩn văn bản hành chính, có đầy đủ nội dung, biểu đồ, so sánh,...</pre></div>
+        <div class="build">
+          <div class="build-head">phan-tich-bai-bao/SKILL.md</div>
+          <p class="label">Đủ 5 phần, kết quả ra file PDF</p>
+          <ol>
+            <li class="done">Tóm tắt nhanh<small>3 gạch đầu dòng</small></li>
+            <li class="done">Ý chính chi tiết<small>Bối cảnh, Lý thuyết, Phương pháp, Mẫu, Kết quả</small></li>
+            <li class="done">Số liệu &amp; chỉ số thống kê<small>N, p-value, Alpha, R2</small></li>
+            <li class="done">Khoảng trống nghiên cứu &amp; hạn chế<small>Research Gap</small></li>
+            <li class="done">Quy tắc chống bịa<small>Không có thì ghi "Tài liệu không đề cập"</small></li>
+          </ol>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Kiểm tra</span><span>Skill phải nằm ở <code>.claude/skills/phan-tich-bai-bao/SKILL.md</code>. Claude đặt chỗ khác thì <b>nhờ nó chuyển vào</b>.</span></p>
+    <aside class="speaker-note">Khoảnh khắc chốt hạ: chỉ lên 5 lượt chat vừa làm và gửi prompt 2.14 trong cùng phiên chat. Kiểm tra vị trí: skill phải nằm ở .claude/skills/phan-tich-bai-bao/SKILL.md, đặt ở gốc dự án thì nhờ Claude chuyển vào, nếu không skill sẽ không được tự tìm thấy. Mở SKILL.md soát 4 điểm như skill research gap, thêm điểm thứ năm: mẫu kết quả có đủ 5 phần. Để làm file PDF có biểu đồ, Claude có thể xin phép cài thêm thư viện hoặc chạy script: đọc lệnh trước khi cho phép.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"Từ nay về sau: Chỉ cần đưa bài báo và bảo 'Tóm tắt bài này' là xong trọn vẹn 5 mục!"</span>
+  <!-- Trang 25: thử skill trên bài báo 02 -->
+  <section class="slide" data-chapter="V. Dùng và tổng kết" data-title="Thử skill trên bài báo 02">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / Khoảnh khắc aha / Bài báo 02</p>
+        <h2>Kiểm chứng: 1 câu lệnh tự nạp skill</h2>
+        <p class="lead">Bạn chỉ gõ một câu, không dặn lại bố cục hay quy tắc nào: Claude tự gọi skill vừa đóng gói.</p>
       </div>
-    </section>
-
-    <!-- SLIDE 13: PHẦN A — ĐẶT ĐỀ TÀI & CHUẨN BỊ TÀI LIỆU -->
-    <section class="slide-page" data-slide="13" data-title="Thực Chiến A: Đặt Đề Tài Làm Trục">
-      <div class="slide-header">
-        <span class="slide-tagline">🚀 Bắt Đầu Thực Chiến</span>
-        <h2 class="slide-title">Phần A: Đặt Đề Tài Làm Trục & Chuẩn Bị Tài Liệu</h2>
-        <p class="slide-subtitle">Treo "biển tên" cho dự án để mọi câu lệnh bám sát đề tài nghiên cứu của bạn</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div class="card-academic">
-            <span class="card-badge badge-blue">Thao Tác 1: Cập Nhật CLAUDE.md</span>
-            <p class="card-text">Gõ vào Claude Code:</p>
-            <div class="terminal-container" style="margin-top: 8px;">
-              <div class="terminal-body">
-<span class="terminal-prompt-sym">&gt;</span> Đề tài nghiên cứu của tôi: [nghiên cứu các yếu tố ảnh hưởng đến ý định ứng dụng AI trong doanh nghiệp nhỏ và vừa tại Việt Nam]. Cập nhật đề tài này vào mục Đề tài trong CLAUDE.md.</div>
-            </div>
-          </div>
-
-          <div class="card-academic">
-            <span class="card-badge badge-emerald">Thao Tác 2: Chuẩn Bị Nguồn Sạch</span>
-            <p class="card-text">Chuẩn bị 3–5 file PDF bài báo thật của bạn vào thư mục <code>du-lieu/</code> hoặc dùng bộ abstract mẫu trong <code>demo/abstracts/</code> của buổi này trên repo khóa học. Sau đó kiểm tra:</p>
-            <div class="terminal-container" style="margin-top: 8px;">
-              <div class="terminal-body">
-<span class="terminal-prompt-sym">&gt;</span> Liệt kê các tài liệu nghiên cứu hiện có trong thư mục du-lieu/ để tôi kiểm tra.</div>
-            </div>
+      <span class="tag-box">Auto-load</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="stack">
+          <div class="prompt" data-nguon="lop" data-label="2.15. Thử skill trên bài báo 02"><pre>Phân tích bài báo này</pre></div>
+          <div class="card">
+            <p class="label">3 bước</p>
+            <ol class="steps">
+              <li><b>Mở một phiên chat mới:</b> phiên mới không nhớ 5 lượt vừa rồi, kết quả tốt là nhờ skill.</li>
+              <li><b>Kéo file bài báo 02 vào khung chat</b> (hoặc gõ <code>@</code> rồi chọn file), gửi đúng một câu.</li>
+              <li><b>Claude không dùng skill?</b> Gọi đích danh skill, hoặc đóng mở lại Claude Code rồi thử lại.</li>
+            </ol>
           </div>
         </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Không cần cào link hay đăng nhập phức tạp — Đọc trực tiếp file PDF/text sạch trong thư mục dự án!</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 14: PHẦN B — TÌM RESEARCH GAP & KIỂM CHỨNG -->
-    <section class="slide-page" data-slide="14" data-title="Thực Chiến B: Tìm Research Gap & Kiểm Chứng">
-      <div class="slide-header">
-        <span class="slide-tagline">🎯 Phát Hiện Khoảng Trống Học Thuật</span>
-        <h2 class="slide-title">Phần B: Bóc Tách Tài Liệu, Tìm Gap & Kiểm Chứng Nguồn</h2>
-        <p class="slide-subtitle">Tách bạch cái ĐÃ CÓ BẰNG CHỨNG và cái CÒN BỎ NGỎ để phát biểu Research Gap có căn cứ</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="terminal-container">
-          <div class="terminal-header">
-            <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span class="terminal-tag">Prompt Tìm Research Gap & Kiểm Chứng</span>
-            <button class="btn-copy" onclick="copyPrompt('pGap', this)">📋 Sao chép</button>
-          </div>
-          <div class="terminal-body" id="pGap"><span class="terminal-prompt-sym">&gt;</span> Dùng skill literature-review. Đọc các bài báo trong du-lieu/, phân tích:
-1. Những vấn đề nào ĐÃ CÓ BẰNG CHỨNG rõ ràng?
-2. Những điểm nào CÒN BỎ NGỎ hoặc chưa đồng thuận?
-Từ đó, tổng hợp thành 3-4 theme lớn và phát biểu 3 Research Gap cụ thể kèm câu hỏi nghiên cứu. Áp dụng kỷ luật: Chỉ dùng thông tin từ tài liệu thật, lưu vào file tong-quan-tai-lieu/research-gap.md. Xong rà soát lại xem có nguồn nào nghi vấn cần kiểm chứng trên Google Scholar/DOI không.</div>
+        <div class="card solid">
+          <p class="label">Điều xảy ra / Auto-load</p>
+          <ul>
+            <li>Claude gọi skill <code>phan-tich-bai-bao</code>; giao diện hiện rõ đang dùng skill nào.</li>
+            <li>Tạo file PDF đủ <b>5 phần</b> cho bài báo 02; mục nào bài không nêu thì ghi "Tài liệu không đề cập".</li>
+            <li><b>So sánh:</b> bài báo 01 mất 5 lượt chat làm tay, bài báo 02 chỉ mất <b>1 câu lệnh</b>.</li>
+          </ul>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Chúc mừng! Bạn đã chính thức trở thành <b>người huấn luyện AI Agent</b> cho công việc của mình.</span></p>
+    <aside class="speaker-note">Khoảnh khắc Aha: mở phiên chat mới, kéo file du-lieu/bai-bao-02-genai-hoc-thuat-nghiencuu-2026.docx vào khung chat và chỉ gõ "Phân tích bài báo này". Cho lớp thấy Claude tự gọi skill phan-tich-bai-bao và tạo file PDF đủ 5 phần (N=412, R2=0.518, rủi ro liêm chính AIR beta=-0.215, hạn chế thiếu ngành y dược). Claude không dùng skill thì gọi đích danh "Dùng skill phan-tich-bai-bao để phân tích bài báo này". Nhấn mạnh: bài 1 mất 5 lượt, bài 2 chỉ mất 1 câu lệnh.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Research Gap không phải là "tôi nghĩ là thiếu" — Nó phải là "tài liệu chứng minh còn thiếu"!</span>
+  <!-- Trang 26: cài SkillSpector -->
+  <section class="slide" data-chapter="V. Dùng và tổng kết" data-title="Cài SkillSpector">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần 7 / Lớp kiểm tra tự động</p>
+        <h2>Cài SkillSpector để tự kiểm tra skill</h2>
+        <p class="lead">Chính SkillSpector cũng là skill tải từ ngoài: chắc chắn link đúng là repo của NVIDIA như trong prompt.</p>
       </div>
-    </section>
-
-    <!-- SLIDE 15: PHẦN C — MA TRẬN TRÍCH XUẤT TÀI LIỆU -->
-    <section class="slide-page" data-slide="15" data-title="Thực Chiến C: Ma Trận Trích Xuất Tài Liệu">
-      <div class="slide-header">
-        <span class="slide-tagline">📊 Synthesis Matrix Chuẩn Quốc Tế</span>
-        <h2 class="slide-title">Phần C: Ma Trận Trích Xuất Tài Liệu (Synthesis Matrix)</h2>
-        <p class="slide-subtitle">Nhìn thấy toàn bộ kho bài báo trong 1 trang bảng Markdown với 7 cột học thuật chuẩn</p>
+      <span class="tag-box">Prompt 2.16</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">3 bước</p>
+          <ol class="steps">
+            <li><b>Gửi prompt bên cạnh.</b> Claude đọc repo và cài SkillSpector ở cấp global (thư mục skill chung của máy).</li>
+            <li><b>Đọc kỹ Claude báo lại:</b> cài ở đâu, thiết lập việc tự kiểm tra skill mới bằng cách nào, ghi ở file nào. Chưa rõ thì hỏi lại.</li>
+            <li><b>Thử ngay trên skill của bạn:</b> nhờ Claude dùng SkillSpector kiểm tra skill <code>phan-tich-bai-bao</code> vừa tạo, rồi đọc kết quả.</li>
+          </ol>
+        </div>
+        <div class="stack">
+          <div class="prompt" data-nguon="lop" data-label="2.16. Cài SkillSpector kiểm tra skill mới"><pre>https://github.com/nvidia/skillspector
+Cài skill này cho tôi, ở cấp global, mỗi khi tôi cài skill mới thì tự động kích hoạt skill này để kiểm tra an toàn</pre></div>
+          <p class="note"><b>Muốn chắc hơn:</b> rà SkillSpector bằng prompt 2.3 trước khi cài. Đọc README trong repo để biết nó kiểm tra những gì.</p>
+        </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>SkillSpector là lớp kiểm tra tự động, <b>quyết định cài hay không</b> vẫn là của bạn.</span></p>
+    <aside class="speaker-note">Đã có skill của riêng mình, giờ dựng thêm lớp kiểm tra tự động. Gửi prompt 2.16, đọc cùng lớp Claude báo lại: cài ở đâu, thiết lập tự kiểm tra bằng cách nào, ghi ở file nào. Thử ngay SkillSpector trên skill phan-tich-bai-bao vừa tạo.</aside>
+  </section>
 
-      <div class="slide-content-area">
-        <div class="terminal-container">
-          <div class="terminal-header">
-            <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span class="terminal-tag">Prompt Lập Ma Trận Trích Xuất</span>
-            <button class="btn-copy" onclick="copyPrompt('pMatrix', this)">📋 Sao chép</button>
-          </div>
-          <div class="terminal-body" id="pMatrix"><span class="terminal-prompt-sym">&gt;</span> Dùng skill literature-review. Hãy lập Ma trận trích xuất tài liệu dạng bảng Markdown gồm 7 cột:
-1. Mã & Tác giả (Năm)
+  <!-- Trang 27: bảng tra nhanh và xử lý sự cố -->
+  <section class="slide" data-chapter="V. Dùng và tổng kết" data-title="Tra nhanh và xử lý sự cố">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Cẩm nang bỏ túi</p>
+        <h2>Bảng tra nhanh và xử lý sự cố</h2>
+        <p class="lead">Các tình huống thường gặp khi gọi, sửa và mang skill đi dùng trong Claude Code.</p>
+      </div>
+      <span class="tag-box">Cheat sheet</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Thao tác hay dùng</p>
+          <ul>
+            <li><b>Xem danh sách:</b> gõ <code>Hãy liệt kê các skill bạn đang có</code>.</li>
+            <li><b>Gọi đích danh:</b> <code>Dùng skill phan-tich-bai-bao để xử lý file đó</code>.</li>
+            <li><b>Lệnh gạch chéo:</b> <code>/phan-tich-bai-bao</code> rồi tên file.</li>
+            <li><b>Sửa quy trình:</b> mở SKILL.md, thêm hoặc bớt một gạch đầu dòng rồi lưu, hoặc nhờ Claude sửa (prompt 2.17).</li>
+            <li><b>Mang sang dự án khác:</b> chép nguyên thư mục skill vào <code>.claude/skills/</code> của dự án mới, hoặc đặt ở <code>~/.claude/skills/</code>.</li>
+          </ul>
+        </div>
+        <div class="card solid">
+          <p class="label">Xử lý sự cố</p>
+          <ul>
+            <li><b>Claude chưa nhận skill mới:</b> đóng mở lại Claude Code rồi thử lại.</li>
+            <li><b>Claude hay quên dùng skill, hoặc dùng nhầm lúc:</b> sửa dòng <code>description</code> theo mẹo "Dùng khi...".</li>
+            <li><b>Skill nằm sai chỗ:</b> nhờ Claude chuyển vào <code>.claude/skills/ten-skill/</code>, tên file đúng <code>SKILL.md</code>.</li>
+            <li><b>Sau mỗi lần sửa lớn:</b> chạy lại trên một bài báo bạn đã nắm rõ để so kết quả trước và sau.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Hãy <b>chụp lại màn hình</b> slide này để tra cứu nhanh khi làm bài tập tại nhà.</span></p>
+    <aside class="speaker-note">Chiếu bảng tra nhanh. Skill không đóng băng: chạy trên vài bài báo thật, thấy thiếu thì thêm, thừa thì bỏ (prompt nâng cấp 2.17 ở Thực hành thêm). Claude chưa nhận skill mới thì đóng mở lại Claude Code.</aside>
+  </section>
+
+  <!-- Trang 28: mở rộng, slidemotion -->
+  <section class="slide" data-chapter="V. Dùng và tổng kết" data-title="Mở rộng: slidemotion">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Mở rộng / Skill bên ngoài</p>
+        <h2>Làm slide đề cương bằng slidemotion</h2>
+        <p class="lead">Skill làm slide của tác giả andyluu98 trên GitHub. Làm khi dự án đã có đề tài, research-gap.md và dàn ý.</p>
+      </div>
+      <span class="tag-box">Prompt 2.28</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">3 bước</p>
+          <ol class="steps">
+            <li><b>Kiểm tra an toàn</b> bằng SkillSpector (nếu đã cài) hoặc prompt 2.3 kèm link <code>github.com/andyluu98/slidemotion</code>.</li>
+            <li><b>Xem trước các style</b> tại <code>andyluu98.github.io/slidemotion</code>. Muốn style cụ thể thì sửa cụm "style bạn tự chọn" thành tên style đó.</li>
+            <li><b>Gửi prompt</b>, mở file slide theo đường dẫn Claude báo. Muốn chỉnh thì nói bằng lời: đổi style, thêm bớt slide.</li>
+          </ol>
+        </div>
+        <div class="stack">
+          <div class="prompt" data-nguon="lop" data-label="2.28. Cài slidemotion, làm slide đề cương"><pre>https://github.com/andyluu98/slidemotion
+
+Cài skill này cho tôi, sau đó tạo giúp tôi slide thuyết trình về đề cương nghiên cứu của tôi, 20 slide, style bạn tự chọn, tông sáng xanh</pre></div>
+          <p class="note"><b>Lưu ý:</b> slide đẹp không có nghĩa là đúng. Soát lại mọi con số và trích dẫn trên slide theo kỷ luật chống bịa, như với mọi sản phẩm khác.</p>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Đây là skill bên ngoài: giữ <b>thói quen an toàn</b> ở Phần 3 trước khi cài.</span></p>
+    <aside class="speaker-note">Phần mở rộng: slidemotion có nhiều style để chọn, mở trang xem style cho lớp xem trước. Nên làm khi dự án đã có đề tài, research-gap.md và dàn ý để Claude có đủ chất liệu cho slide. Kiểm tra an toàn trước khi cài, rồi gửi prompt 2.28.</aside>
+  </section>
+
+  <!-- Trang 29: kiểm kê sản phẩm Buổi 02 -->
+  <section class="slide" data-chapter="V. Dùng và tổng kết" data-title="Sản phẩm cầm về">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Tổng kết Buổi 02</p>
+        <h2>Sản phẩm cầm về sau Buổi 02</h2>
+        <p class="lead">Đối chiếu dự án của bạn với danh sách dưới đây trước khi bước sang Buổi 03.</p>
+      </div>
+      <span class="tag-box">Hoàn thành Buổi 02</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Checklist / Skill và CLAUDE.md</p>
+          <ul>
+            <li><b>CLAUDE.md</b> có đề tài nghiên cứu và mục "Kỷ luật chống bịa".</li>
+            <li><b>Skill tìm khoảng trống nghiên cứu</b> trong <code>.claude/skills/</code>, đã soát đủ 4 điểm.</li>
+            <li><b>Skill phan-tich-bai-bao</b>, đã chạy thử trên bài báo 02 ra file PDF đủ 5 phần.</li>
+            <li><b>SkillSpector</b> đã cài ở cấp global và đã kiểm tra thử một skill.</li>
+          </ul>
+        </div>
+        <div class="card solid">
+          <p class="label">Checklist / Thư mục tong-quan-tai-lieu</p>
+          <ul>
+            <li><b>research-gap.md</b> (nguồn đã kiểm chứng).</li>
+            <li><b>ma-tran-tai-lieu.md</b> và <b>dan-y-tong-quan.md</b>.</li>
+            <li><b>bao-cao-tong-quan-tai-lieu.md</b>.</li>
+            <li><b>Bao-cao-tong-quan-luan-an.docx</b>.</li>
+            <li>Tùy chọn: skill <b>xuat-word-luan-van</b> và slide đề cương (phần Mở rộng).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Kiểm kê</span><span>Prompt <b>2.29</b> liệt kê mọi file mới trong <code>tong-quan-tai-lieu/</code> và <code>.claude/skills/</code>.</span></p>
+    <aside class="speaker-note">Tổng kết, điểm lại checklist sản phẩm cầm về. Phần thư mục tong-quan-tai-lieu/ là sản phẩm học viên làm tiếp sau buổi bằng các prompt ở chương Thực hành thêm (2.18 đến 2.27).</aside>
+  </section>
+
+  <!-- Trang 30: bài tập về nhà và chuẩn bị Buổi 03 -->
+  <section class="slide" data-chapter="V. Dùng và tổng kết" data-title="Bài tập và chuẩn bị Buổi 03">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Bài tập về nhà / Buổi sau</p>
+        <h2>Bài tập về nhà và chuẩn bị Buổi 03</h2>
+        <p class="lead">Luyện lại vòng làm tay rồi đóng gói trên bài báo thật của đề tài, rồi giữ nguyên dự án cho Buổi 03.</p>
+      </div>
+      <span class="tag-box">Buổi 03</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card">
+          <p class="label">Bài tập về nhà</p>
+          <ol class="steps">
+            <li><b>Bổ sung 2 bài báo mới</b> vào ma trận, không đổi các dòng cũ (prompt 2.30).</li>
+            <li><b>Tự tạo skill thứ hai</b> <code>tom-tat-nhanh-bai-bao</code>: 5 gạch đầu dòng quan trọng nhất, có kỷ luật chống bịa.</li>
+            <li><b>Chạy phan-tich-bai-bao</b> trên ít nhất 2 bài báo thật, chưa ưng thì nâng cấp skill (prompt 2.17).</li>
+            <li><b>Tùy chọn:</b> sàng lọc 10 abstract mẫu, tự chấm bằng đáp án.</li>
+          </ol>
+        </div>
+        <div class="card solid">
+          <p class="label">Xem trước / Buổi 03</p>
+          <h3>Quy tắc chung, MCP và phân tích dữ liệu</h3>
+          <p>CLAUDE.md hai tầng, MarkItDown chuyển PDF, Word, Excel sang Markdown, kết nối MCP với Notion, Google Drive, và phân tích dữ liệu khảo sát: làm sạch, thống kê mô tả, Cronbach's Alpha, hồi quy, kiểm định trung gian.</p>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Chuẩn bị</span><span>Giữ nguyên dự án hôm nay. Có dữ liệu khảo sát thì chuẩn bị file Excel hoặc CSV, <b>xóa thông tin định danh</b> người trả lời.</span></p>
+    <aside class="speaker-note">Giao bài tập về nhà: bổ sung bài mới vào ma trận, tự tạo skill tom-tat-nhanh-bai-bao theo đúng vòng Phần 6-7 (hỏi tay vài lượt, nhờ Claude đóng gói, soát 4 điểm, cho SkillSpector kiểm tra), chạy skill trên bài báo thật. Giới thiệu Buổi 03: từ một trợ lý làm việc đơn lẻ sang hệ thống kết nối với dữ liệu và công cụ của bạn. Muốn kết nối Notion hoặc Google Drive thì kiểm tra trước rằng đăng nhập được tài khoản đó. Hẹn gặp lại cả lớp vào Buổi 03!</aside>
+  </section>
+
+  <!-- Trang 31: mở đầu chương thực hành thêm -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Thực hành thêm: tổng quan">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Sau buổi học</p>
+        <h2>Prompt luyện thêm sau buổi học</h2>
+        <p class="lead">19 prompt để học viên tự luyện sau buổi, không chạy trên lớp. Đủ trên web học viên, mục Kho prompt.</p>
+      </div>
+      <span class="tag-box">19 prompt</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <table class="table">
+        <thead><tr><th>Trang</th><th>Luyện gì</th><th>Prompt</th></tr></thead>
+        <tbody>
+          <tr><td>Tr. 32</td><td>Chuẩn bị dự án, đọc hiểu skill, đặt đề tài</td><td>2.1, 2.2, 2.4, 2.5</td></tr>
+          <tr><td>Tr. 33</td><td>Kỷ luật chống bịa và nâng cấp skill</td><td>2.7, 2.8, 2.17</td></tr>
+          <tr><td>Tr. 34</td><td>Tìm khoảng trống nghiên cứu có căn cứ</td><td>2.18, 2.19, 2.20</td></tr>
+          <tr><td>Tr. 35-36</td><td>Tổng hợp theo chủ đề: ma trận tài liệu và dàn ý</td><td>2.21, 2.22</td></tr>
+          <tr><td>Tr. 37</td><td>Viết tổng quan tài liệu APA 7 và rà trích dẫn</td><td>2.23, 2.24</td></tr>
+          <tr><td>Tr. 38-39</td><td>Xuất Word đúng thể thức, đóng gói skill xuat-word-luan-van</td><td>2.25, 2.26, 2.27</td></tr>
+          <tr><td>Tr. 40</td><td>Kiểm kê sản phẩm và bài tập về nhà</td><td>2.29, 2.30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="take"><span class="mono">Cách làm</span><span>Làm lần lượt trên dự án của bạn. Ô prompt có nhãn <b>Thực hành thêm</b>, số prompt giống Kho prompt trên web.</span></p>
+    <aside class="speaker-note">Chương này không chạy trên lớp. Giới thiệu nhanh để học viên biết sau buổi luyện tiếp ở đâu: mỗi trang một nhóm prompt theo các phần trên web học viên, số prompt trùng với Kho prompt. Phần 8-9 (ma trận, dàn ý, tổng quan APA 7, xuất Word) là chuỗi nối tiếp: làm theo đúng thứ tự.</aside>
+  </section>
+
+  <!-- Trang 32: thực hành thêm, chuẩn bị dự án và đề tài -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Luyện: dự án, skill, đề tài">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 0, 2, 4</p>
+        <h2>Chuẩn bị dự án, đọc skill, đặt đề tài</h2>
+        <p class="lead">Kiểm tra bộ skill, đọc hiểu một skill có sẵn, rồi ghi đề tài làm trục vào CLAUDE.md.</p>
+      </div>
+      <span class="tag-box">4 prompt</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="prompt" data-nguon="them" data-label="2.1. Kiểm tra dự án và bộ skill"><pre>Hãy liệt kê các skill bạn đang có và xác nhận dự án này đã có CLAUDE.md, cây thư mục và bộ skill nghiên cứu.</pre></div>
+        <div class="prompt" data-nguon="them" data-label="2.2. Đọc hiểu một skill có sẵn"><pre>Mở skill literature-review đang cài trong dự án này và giải thích cho tôi bằng lời đơn giản: dòng description nói skill này dùng khi nào, phần thân gồm những bước nào, và skill có kèm file phụ nào không.</pre></div>
+        <div class="prompt" data-nguon="them" data-label="2.4. Ghi đề tài vào CLAUDE.md"><pre>Đề tài nghiên cứu của tôi: [nghiên cứu các yếu tố ảnh hưởng đến ý định ứng dụng trí tuệ nhân tạo (AI) trong doanh nghiệp nhỏ và vừa tại Việt Nam]. Hãy cập nhật đề tài này vào mục Đề tài trong CLAUDE.md.</pre></div>
+        <div class="prompt" data-nguon="them" data-label="2.5. Gợi ý 3 hướng đề tài"><pre>Tôi quan tâm đến lĩnh vực [chuyển đổi số và ứng dụng AI trong doanh nghiệp]. Gợi ý cho tôi 3 hướng đề tài nghiên cứu khả thi, mỗi hướng kèm 1 câu hỏi nghiên cứu cụ thể để tôi chọn 1 đề tài làm trục cho hôm nay.</pre></div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Mẹo</span><span>Chưa có đề tài cụ thể: chạy <b>2.5</b> để chọn một hướng, rồi ghi vào CLAUDE.md bằng <b>2.4</b>.</span></p>
+    <aside class="speaker-note">Prompt 2.1 kiểm tra dự án và bộ skill trước buổi. Prompt 2.2: đọc hiểu skill literature-review rồi tự mở SKILL.md đối chiếu. Prompt 2.4 và 2.5: thay phần trong ngoặc vuông bằng đề tài, lĩnh vực của bạn. Không cần đề tài hoàn hảo, chỉ cần một hướng đủ hẹp.</aside>
+  </section>
+
+  <!-- Trang 33: thực hành thêm, chống bịa và nâng cấp skill -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Luyện: chống bịa, nâng cấp skill">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 5, 7</p>
+        <h2>Kỷ luật chống bịa và nâng cấp skill</h2>
+        <p class="lead">Ghi kỷ luật vào CLAUDE.md để phiên nào cũng theo, rà nguồn chưa chắc, sửa skill khi kết quả chưa ưng.</p>
+      </div>
+      <span class="tag-box">3 prompt</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="prompt" data-nguon="them" data-no-fill data-label="2.7. Ghi kỷ luật chống bịa vào CLAUDE.md"><pre>Bổ sung vào CLAUDE.md một mục "Kỷ luật chống bịa" gồm 3 quy tắc:
+1. Chỉ dùng số liệu, kết luận, tên tác giả có trong tài liệu tôi cung cấp; không lấy thông tin bên ngoài khi chưa kiểm chứng.
+2. Chỗ nào tài liệu không nêu thì ghi rõ "Tài liệu không đề cập", không tự đoán. Trong bài viết học thuật, ý nào chưa có nguồn xác minh thì đánh dấu [CẦN NGUỒN].
+3. Phát hiện chính, định nghĩa, hạn chế và con số quan trọng phải dẫn nguyên văn trong ngoặc kép, kèm vị trí: tên tài liệu, mục hoặc trang.
+Giữ nguyên các nội dung khác của CLAUDE.md.</pre></div>
+        <div class="stack">
+          <div class="prompt" data-nguon="them" data-label="2.8. Rà soát nguồn chưa chắc chắn"><pre>Hãy rà soát lại toàn bộ các nguồn, tên tác giả, năm và DOI vừa dùng trong file [tong-quan-tai-lieu/research-gap.md].
+Chỉ ra nguồn nào bạn chưa chắc chắn 100% hoặc có dấu hiệu thiếu dữ liệu để tôi tự đối chiếu lại trên Google Scholar/DOI.</pre></div>
+          <div class="prompt" data-nguon="them" data-label="2.17. Nâng cấp một skill"><pre>Mở skill phan-tich-bai-bao, bổ sung vào cấu trúc kết quả mục [Ý kiến đóng góp cho thực tiễn]. Giữ nguyên các mục và quy tắc cũ, chỉ thêm phần mới, rồi cho tôi xem đoạn đã sửa.</pre></div>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Ghi nhớ</span><span>Nhãn <code>[CẦN NGUỒN]</code> trong 2.7 là nhãn thật để Claude dùng, <b>không phải chỗ tự điền</b>: giữ nguyên khi gửi.</span></p>
+    <aside class="speaker-note">Prompt 2.7 ghi 3 nguyên tắc chống bịa vào CLAUDE.md. Prompt 2.8: thay phần trong ngoặc vuông bằng file cần rà, rồi tự tra những nguồn Claude chỉ ra trên doi.org và Google Scholar. Prompt 2.17: thay phần trong ngoặc vuông bằng điều muốn sửa, sau mỗi lần sửa lớn thì chạy lại trên một bài báo đã nắm rõ.</aside>
+  </section>
+
+  <!-- Trang 34: thực hành thêm, tìm khoảng trống nghiên cứu -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Luyện: tìm khoảng trống">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 8</p>
+        <h2>Tìm khoảng trống nghiên cứu có căn cứ</h2>
+        <p class="lead">Gom bài vào du-lieu/, tách cái đã biết và cái còn bỏ ngỏ, rồi phát biểu khoảng trống bằng skill.</p>
+      </div>
+      <span class="tag-box">3 prompt</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="prompt" data-nguon="them" data-label="2.19. Bóc tách cái đã biết và cái còn bỏ ngỏ"><pre>Dựa trên tài liệu bài báo trong du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx (hoặc thư mục du-lieu/ của tôi), hãy phân tích và cho tôi biết:
+1. Những vấn đề nào ĐÃ CÓ BẰNG CHỨNG rõ ràng từ tài liệu?
+2. Những điểm nào CÒN BỎ NGỎ hoặc chưa có sự đồng thuận giữa các tác giả?
+
+Áp dụng kỷ luật chống bịa: Chỉ trích xuất từ tài liệu được cung cấp, chỗ nào tài liệu không nhắc tới thì ghi rõ "Tài liệu không đề cập". Mỗi nhận định phải chỉ rõ lấy từ tác giả/bài báo nào.</pre></div>
+        <div class="stack">
+          <div class="prompt" data-nguon="them" data-label="2.18. Liệt kê tài liệu trong du-lieu"><pre>Liệt kê các tài liệu nghiên cứu hiện có trong thư mục du-lieu/ để tôi kiểm tra danh sách nguồn đầu vào.</pre></div>
+          <div class="prompt" data-nguon="them" data-label="2.20. Phát biểu 3 khoảng trống nghiên cứu"><pre>Dùng skill [tên skill research gap đã tạo ở Phần 4]. Từ các điểm còn bỏ ngỏ ở trên, hãy tổng hợp thành 3-4 theme lớn và phát biểu 3 Research Gap (khoảng trống nghiên cứu) cụ thể, mỗi gap kèm theo 1 câu hỏi nghiên cứu tương ứng. Chỉ dùng bằng chứng từ tài liệu thật, lưu kết quả vào file tong-quan-tai-lieu/research-gap.md.</pre></div>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Kết quả</span><span>research-gap.md có 3-4 theme và 3 khoảng trống, mỗi khoảng trống có <b>bằng chứng từ bài nào</b> và một câu hỏi nghiên cứu.</span></p>
+    <aside class="speaker-note">Thứ tự làm: 2.18 kiểm tra danh sách nguồn đầu vào, 2.19 tách cái đã có bằng chứng và cái còn bỏ ngỏ, 2.20 phát biểu khoảng trống bằng skill research gap đã tạo ở Phần 4 (chưa tạo thì dùng literature-review). Sau đó bắt buộc chạy 2.8 cho file research-gap.md. Luyện với bộ mẫu thì nói rõ trong prompt chỉ dùng bài 02 đến 05.</aside>
+  </section>
+
+  <!-- Trang 35: thực hành thêm, tổng hợp theo chủ đề -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Tổng hợp theo chủ đề">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 8</p>
+        <h2>Tổng hợp theo chủ đề, không liệt kê</h2>
+        <p class="lead">Gom các nghiên cứu cùng bàn một khía cạnh để thấy đồng thuận, mâu thuẫn và điều còn bỏ ngỏ.</p>
+      </div>
+      <span class="tag-box">Thematic</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="card dashed">
+          <p class="label">Sai / Cách viết phổ biến</p>
+          <h3>Tóm tắt tuần tự từng bài</h3>
+          <p>"Nguyễn Văn A (2022) nghiên cứu về... Tiếp theo, Trần Thị B (2023) cũng nói về... Còn Lê Văn C (2024) thì cho rằng..."</p>
+          <p><b>-&gt; Đây chỉ là bản báo cáo tóm tắt, hội đồng đánh giá rất thấp.</b></p>
+        </div>
+        <div class="card solid">
+          <p class="label">Chuẩn / Cách viết thematic</p>
+          <h3>Tổng hợp theo chủ đề</h3>
+          <p>"Về rào cản chi phí công nghệ, phần lớn nghiên cứu thực nghiệm đồng thuận rằng vốn đầu tư là trở ngại lớn (Nguyễn, 2022; Trần, 2023). Tuy nhiên, Lê (2024) lại chỉ ra rằng văn hóa doanh nghiệp mới là rào cản mang tính quyết định..."</p>
+          <p><b>-&gt; Có sự so sánh, đối chiếu, làm nổi bật khoảng trống nghiên cứu.</b></p>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Công cụ</span><span><b>Ma trận tài liệu:</b> mỗi dòng một nghiên cứu, mỗi cột một khía cạnh. Nhìn dọc một cột là thấy giống, khác.</span></p>
+    <aside class="speaker-note">Nhấn mạnh tư duy thematic: tuyệt đối không liệt kê tuần tự từng bài. Liệt kê từng bài giống kể lại lần lượt từng người nói gì trong cuộc họp; tổng hợp theo chủ đề giống một biên bản tốt: về vấn đề A, ai đồng ý, ai phản đối, điều gì chưa ai bàn tới.</aside>
+  </section>
+
+  <!-- Trang 36: thực hành thêm, ma trận và dàn ý -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Luyện: ma trận và dàn ý">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 8</p>
+        <h2>Ma trận tài liệu và dàn ý theo chủ đề</h2>
+        <p class="lead">Lập ma trận 7 cột từ các bài đã có, rồi chuyển ma trận thành dàn ý 3-4 chủ đề có chỗ cho Research Gap.</p>
+      </div>
+      <span class="tag-box">2 prompt</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="prompt" data-nguon="them" data-label="2.21. Lập ma trận tổng quan tài liệu"><pre>Dùng skill literature-review. Hãy đọc các bài nghiên cứu đã có và lập một Ma trận trích xuất tài liệu dạng bảng Markdown.
+Các cột bắt buộc:
+1. Mã tài liệu &amp; Tác giả (Năm)
 2. Bối cảnh nghiên cứu / Quốc gia
 3. Cơ sở lý thuyết nền tảng
-4. Thiết kế nghiên cứu & Phương pháp phân tích
+4. Thiết kế nghiên cứu &amp; Phương pháp phân tích
 5. Quy mô mẫu (Cỡ mẫu N)
 6. Phát hiện chính
 7. Hạn chế nghiên cứu
-Chỉ điền dữ liệu có thật, không có thì ghi "Tài liệu không đề cập". Lưu vào file tong-quan-tai-lieu/ma-tran-tai-lieu.md.</div>
-        </div>
+
+Tuân thủ nghiêm ngặt: Chỉ điền thông tin có thật trong bài, chỗ nào tài liệu không nêu cỡ mẫu hay phương pháp thì ghi rõ "Tài liệu không đề cập", tuyệt đối không tự suy đoán. Lưu vào file tong-quan-tai-lieu/ma-tran-tai-lieu.md.</pre></div>
+        <div class="prompt" data-nguon="them" data-label="2.22. Dựng dàn ý tổng quan theo chủ đề"><pre>Từ bảng ma-tran-tai-lieu.md vừa lập, hãy chuyển đổi và xây dựng thành một Dàn ý tổng quan tài liệu theo chủ đề (Thematic Outline) cho đề tài của tôi:
+- Chia thành 3-4 chủ đề lớn (Themes)
+- Mỗi chủ đề ghi rõ luận điểm chính, các tác giả đồng thuận, các tác giả có quan điểm trái chiều
+- Phác thảo vị trí làm nổi bật Research Gap đã xác định trong file tong-quan-tai-lieu/research-gap.md
+Lưu kết quả vào file tong-quan-tai-lieu/dan-y-tong-quan.md.</pre></div>
       </div>
+    </div>
+    <aside class="speaker-note">Prompt 2.21 lập ma trận tổng quan tài liệu 7 cột, lưu vào tong-quan-tai-lieu/ma-tran-tai-lieu.md. Mẹo kiểm tra nhanh: chọn ngẫu nhiên 2-3 ô có con số (cỡ mẫu, phương pháp), mở bài gốc dò lại; sai một ô thì yêu cầu Claude rà lại cả cột đó. Prompt 2.22 chuyển ma trận thành dàn ý theo chủ đề. Đối chiếu với mẫu dàn ý đầy đủ của khóa (có chuỗi tìm kiếm, tiêu chí chọn lọc theo tinh thần PRISMA) trên web học viên mục 8.5.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"Ma trận trích xuất là xương sống của mọi chương tổng quan tài liệu trong luận án."</span>
+  <!-- Trang 37: thực hành thêm, viết tổng quan APA 7 -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Luyện: tổng quan APA 7">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 9</p>
+        <h2>Viết tổng quan APA 7 và rà trích dẫn</h2>
+        <p class="lead">Viết bản nháp khoảng 1.200 từ theo dàn ý, rồi đối soát hai chiều trích dẫn trong bài và tài liệu tham khảo.</p>
       </div>
-    </section>
-
-    <!-- SLIDE 16: PHẦN C — DÀN Ý THEO CHỦ ĐỀ -->
-    <section class="slide-page" data-slide="16" data-title="Thực Chiến C: Dàn Ý Tổng Quan Theo Chủ Đề">
-      <div class="slide-header">
-        <span class="slide-tagline">🏗️ Dựng Khung Học Thuật</span>
-        <h2 class="slide-title">Phần C: Xây Dựng Dàn Ý Theo Chủ Đề (Thematic Outline)</h2>
-        <p class="slide-subtitle">Tuyệt đối không liệt kê bài 1, bài 2 — Gom nhóm chủ đề để tạo cuộc đối thoại giữa các tác giả</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div class="card-academic">
-            <span class="card-badge badge-rose">❌ Cách Viết Sai Phổ Biến</span>
-            <h3 class="card-title">Tóm Tắt Tuần Tự Từng Bài</h3>
-            <p class="card-text"><em>"Nguyễn Văn A (2022) nghiên cứu về... Tiếp theo, Trần Thị B (2023) cũng nói về... Còn Lê Văn C (2024) thì cho rằng..."</em></p>
-            <p class="card-text" style="color: var(--brand-rose); margin-top: 8px;">➔ Đây chỉ là bản báo cáo tóm tắt, hội đồng đánh giá rất thấp!</p>
-          </div>
-
-          <div class="card-academic">
-            <span class="card-badge badge-emerald">✅ Cách Viết Chuẩn Thematic</span>
-            <h3 class="card-title">Tổng Hợp Theo Chủ Đề</h3>
-            <p class="card-text"><em>"Về rào cản chi phí công nghệ, phần lớn nghiên cứu thực nghiệm đồng thuận rằng vốn đầu tư là trở ngại lớn (Nguyễn, 2022; Trần, 2023). Tuy nhiên, Lê (2024) lại chỉ ra rằng văn hóa doanh nghiệp mới là rào cản mang tính quyết định..."</em></p>
-            <p class="card-text" style="color: var(--brand-emerald); margin-top: 8px;">➔ Có sự so sánh, đối chiếu, làm nổi bật khoảng trống nghiên cứu!</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Prompt tiếp theo: Từ ma trận, dựng dàn ý theo 3-4 chủ đề và lưu vào `tong-quan-tai-lieu/dan-y-tong-quan.md`.</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 17: PHẦN D — VIẾT BÁO CÁO CHUẨN APA 7 -->
-    <section class="slide-page" data-slide="17" data-title="Thực Chiến D: Viết Báo Cáo Chuẩn APA 7">
-      <div class="slide-header">
-        <span class="slide-tagline">✍️ Viết Văn Học Thuật</span>
-        <h2 class="slide-title">Phần D: Viết Báo Cáo Tổng Quan Chuẩn APA 7 (~1.200 Từ)</h2>
-        <p class="slide-subtitle">Văn phong khách quan, lập luận sắc bén và trích dẫn chuẩn chỉ trong bài</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="terminal-container">
-          <div class="terminal-header">
-            <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span class="terminal-tag">Prompt Viết Tổng Quan Bằng Skill academic-writing</span>
-            <button class="btn-copy" onclick="copyPrompt('pWrite', this)">📋 Sao chép</button>
-          </div>
-          <div class="terminal-body" id="pWrite"><span class="terminal-prompt-sym">&gt;</span> Dùng skill academic-writing. Viết phần "Tổng quan tài liệu" khoảng 1.200 từ theo dàn ý trong file tong-quan-tai-lieu/dan-y-tong-quan.md:
-- Văn phong học thuật tiếng Việt trang trọng, khách quan, lập luận chặt chẽ.
+      <span class="tag-box">2 prompt</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="prompt" data-nguon="them" data-no-fill data-label="2.23. Viết tổng quan tài liệu APA 7"><pre>Dùng skill academic-writing. Hãy viết phần "Tổng quan tài liệu" khoảng 1.200 từ dựa trên dàn ý trong file tong-quan-tai-lieu/dan-y-tong-quan.md:
+- Văn phong học thuật tiếng Việt chuẩn mực, khách quan, lập luận chặt chẽ.
 - Viết theo chủ đề (Thematic), đối thoại giữa các nghiên cứu, không liệt kê từng bài.
 - Trích dẫn trong bài theo chuẩn APA 7 dạng (Tác giả, năm) hoặc Tác giả (năm).
 - Nguồn nào chưa được xác minh 100% thì đánh dấu [CẦN NGUỒN], tuyệt đối cấm bịa trích dẫn.
 - Cuối bài có mục "Tài liệu tham khảo" theo chuẩn APA 7.
-Lưu vào file tong-quan-tai-lieu/bao-cao-tong-quan-tai-lieu.md.</div>
+Lưu bài viết vào file tong-quan-tai-lieu/bao-cao-tong-quan-tai-lieu.md.</pre></div>
+        <div class="stack">
+          <div class="prompt" data-nguon="them" data-no-fill data-label="2.24. Rà trích dẫn hai chiều"><pre>Dùng skill citation-manager. Hãy rà soát lại file tong-quan-tai-lieu/bao-cao-tong-quan-tai-lieu.md:
+1. Đối soát hai chiều: Mọi nguồn được trích trong bài có đầy đủ trong mục Tài liệu tham khảo không? Và ngược lại?
+2. Kiểm tra định dạng APA 7 của từng tài liệu tham khảo.
+3. Liệt kê danh sách các vị trí còn đánh dấu [CẦN NGUỒN] để tôi xử lý.</pre></div>
+          <p class="note"><b>Với từng vị trí [CẦN NGUỒN]:</b> tìm nguồn thật trên Google Scholar rồi bổ sung, hoặc bỏ hẳn ý đó. Không để Claude tự "lấp" bằng nguồn bạn chưa kiểm tra.</p>
         </div>
       </div>
+    </div>
+    <p class="take"><span class="mono">Lưu ý</span><span>Đây là bản nháp: bạn là tác giả, <b>kiểm tra từng trích dẫn</b> và khai báo việc dùng AI theo quy định của trường.</span></p>
+    <aside class="speaker-note">APA 7 gồm hai nửa phải khớp nhau: trích dẫn trong bài và danh mục tài liệu tham khảo cuối bài. Tên tác giả Việt Nam: nhiều trường giữ nguyên họ tên đầy đủ, theo quy định của trường; skill citation-manager có hướng dẫn cho nguồn tiếng Việt. Bảng cách trích APA 7 có trên web học viên mục 9.1.</aside>
+  </section>
 
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Dùng tiếp skill `citation-manager` để rà soát đối chiếu trích dẫn 2 chiều giữa thân bài và mục tài liệu tham khảo!</span>
+  <!-- Trang 38: thực hành thêm, xuất Word -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Luyện: xuất báo cáo ra Word">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 9</p>
+        <h2>Xuất báo cáo ra Word đúng thể thức</h2>
+        <p class="lead">Times New Roman, cỡ 13, giãn dòng 1.5, lề 2-2-3-2 cm: thể thức báo cáo học thuật chuẩn Việt Nam.</p>
       </div>
-    </section>
-
-    <!-- SLIDE 18: PHẦN D — XUẤT WORD CHUẨN THỂ THỨC -->
-    <section class="slide-page" data-slide="18" data-title="Thực Chiến D: Xuất Word Chuẩn Thể Thức">
-      <div class="slide-header">
-        <span class="slide-tagline">📄 Hoàn Thiện Bản In Luận Án</span>
-        <h2 class="slide-title">Phần D: Xuất Báo Cáo Ra File Word (.docx) Chuẩn Việt Nam</h2>
-        <p class="slide-subtitle">Tuân thủ nghiêm ngặt Nghị định 30/2020/NĐ-CP & Thể thức luận văn thạc sĩ / tiến sĩ</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="terminal-container">
-          <div class="terminal-header">
-            <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span class="terminal-tag">Prompt Xuất File Word Chuẩn Nghị Định</span>
-            <button class="btn-copy" onclick="copyPrompt('pDocx', this)">📋 Sao chép</button>
-          </div>
-          <div class="terminal-body" id="pDocx"><span class="terminal-prompt-sym">&gt;</span> Hãy xuất file tong-quan-tai-lieu/bao-cao-tong-quan-tai-lieu.md thành file Word (.docx) với tên tong-quan-tai-lieu/Bao-cao-tong-quan-luan-an.docx theo đúng thể thức báo cáo học thuật chuẩn Việt Nam:
+      <span class="tag-box">1 prompt</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="them" data-label="2.25. Xuất báo cáo ra Word"><pre>Hãy xuất file tong-quan-tai-lieu/bao-cao-tong-quan-tai-lieu.md thành file Word (.docx) với tên tong-quan-tai-lieu/Bao-cao-tong-quan-luan-an.docx theo đúng thể thức báo cáo học thuật chuẩn Việt Nam:
 - Phông chữ: 100% bắt buộc dùng Times New Roman.
 - Tiêu đề chính: Cỡ 16, in đậm, căn giữa.
 - Tiêu đề mục (Heading 1, 2): Cỡ 14, in đậm.
 - Thân bài (Body text): Cỡ 13, căn đều hai bên (Justified), thụt đầu dòng 1.27cm, giãn dòng 1.5 lines, giãn đoạn Before 3pt, After 3pt.
 - Căn lề trang A4 chuẩn: Lề trên 2cm, lề dưới 2cm, lề trái 3cm, lề phải 2cm.
-Tự cài đặt thư viện cần thiết (python-docx) nếu máy chưa có và báo đường dẫn file hoàn thành.</div>
-        </div>
+- Bảng biểu (nếu có): Đóng khung rõ ràng, tiêu đề bảng in đậm phía trên.
+Tự động cài đặt thư viện cần thiết (như python-docx) nếu máy chưa có và báo đường dẫn file hoàn thành.</pre></div>
+      <p class="note"><b>Kết quả mong đợi:</b> Claude tạo file <code>tong-quan-tai-lieu/Bao-cao-tong-quan-luan-an.docx</code> và báo đường dẫn. Mở bằng Microsoft Word, kiểm tra phông chữ, cỡ chữ, giãn dòng và lề trang.</p>
+    </div>
+    <aside class="speaker-note">Hướng dẫn xuất báo cáo ra file Word (.docx) chuẩn thể thức Việt Nam: Times New Roman 13, giãn dòng 1.5, lề 2-2-3-2 cm.</aside>
+  </section>
+
+  <!-- Trang 39: thực hành thêm, skill xuat-word-luan-van -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Luyện: skill xuất Word">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Phần 9</p>
+        <h2>Đóng gói skill xuat-word-luan-van</h2>
+        <p class="lead">Luận án còn nhiều chương: đóng gói quy trình xuất Word vừa làm tay thành skill, rồi chạy thử bằng một câu.</p>
       </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Mở file Word lên kiểm tra: Đúng lề 2-2-3-2 cm, đúng font Times New Roman cỡ 13, giãn dòng 1.5 lines!</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 19: THỰC HÀNH TẠI LỚP (TIMER) -->
-    <section class="slide-page" data-slide="19" data-title="Thực Hành: Tự Đóng Gói Custom Skill">
-      <div class="slide-header">
-        <span class="slide-tagline">⏱️ Thử Thách Thực Hành Tại Lớp (Hands-On Lab)</span>
-        <h2 class="slide-title">Phần E: Tự Tay Đóng Gói Custom Skill "xuat-word-luan-van"</h2>
-        <p class="slide-subtitle">Biến quy trình xuất Word vừa làm thành 1 Skill riêng trong thư mục <code>.claude/skills/</code></p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="timer-banner-box">
-          <div class="timer-clock-display">
-            <span class="timer-digits-text" id="timerDisplay">25:00</span>
-            <div>
-              <div class="timer-info-title">Đồng Hồ Thực Hành Đóng Gói & Chạy Thử Skill</div>
-              <div class="timer-info-sub">Giảng viên và trợ giảng hỗ trợ trực tiếp từng máy học viên</div>
-            </div>
-          </div>
-          <div class="nav-buttons-group">
-            <button class="btn-keynote btn-keynote-primary" id="btnTimerStart" onclick="toggleTimer()">Bắt đầu</button>
-            <button class="btn-keynote" onclick="resetTimer()">Đặt lại</button>
-          </div>
-        </div>
-
-        <div class="terminal-container" style="margin-top: 14px;">
-          <div class="terminal-header">
-            <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span class="terminal-tag">Prompt Đóng Gói Skill xuat-word-luan-van</span>
-            <button class="btn-copy" onclick="copyPrompt('pSkillWord', this)">📋 Sao chép</button>
-          </div>
-          <div class="terminal-body" id="pSkillWord"><span class="terminal-prompt-sym">&gt;</span> Hãy đóng gói quy trình xuất file Word chuẩn thể thức luận văn Việt Nam vừa rồi thành một Skill riêng đặt tên là "xuat-word-luan-van":
+      <span class="tag-box">2 prompt</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="prompt" data-nguon="them" data-label="2.26. Đóng gói skill xuat-word-luan-van"><pre>Tôi vừa thấy cách bạn xuất file Word chuẩn thể thức luận văn Việt Nam rất tốt. Bây giờ hãy đóng gói toàn bộ quy trình và quy chuẩn định dạng đó thành một Skill riêng đặt tên là "xuat-word-luan-van":
 1. Tạo thư mục mới tại .claude/skills/xuat-word-luan-van/
 2. Tạo file SKILL.md có đầy đủ frontmatter:
    - name: xuat-word-luan-van
-   - description: Dùng khi người dùng muốn xuất văn bản, báo cáo nghiên cứu hoặc chương luận án từ Markdown sang Microsoft Word (.docx) đúng chuẩn thể thức Việt Nam (Times New Roman 13, giãn dòng 1.5, lề 2-2-3-2).
-3. Hướng dẫn chi tiết cách đọc file md, thiết lập font, cỡ chữ, căn lề và lưu file docx.</div>
+   - description: Dùng khi người dùng muốn xuất văn bản, báo cáo nghiên cứu hoặc chương luận án từ Markdown (.md) sang Microsoft Word (.docx) đúng chuẩn thể thức Việt Nam (Times New Roman 13, giãn dòng 1.5, lề 2-2-3-2).
+3. Phần thân hướng dẫn chi tiết các bước cài đặt python-docx, đọc file md, áp dụng chuẩn định dạng (font, cỡ chữ, dãn dòng, lề, bảng biểu) và lưu file docx.
+Khi tạo xong, giải thích ngắn gọn cho tôi.</pre></div>
+        <div class="card">
+          <p class="label">2.27. Thử skill xuat-word-luan-van</p>
+          <div class="prompt cmd" data-nguon="them" data-label="2.27. Thử skill xuat-word-luan-van"><pre>Dùng skill xuat-word-luan-van để xuất lại file tong-quan-tai-lieu/research-gap.md ra file Word (.docx) cho tôi.</pre></div>
+          <p>Trước khi chạy: mở phiên mới (hoặc đóng mở lại Claude Code), hỏi Claude đã có skill <code>xuat-word-luan-van</code> chưa.</p>
+          <p><b>Kết quả:</b> file Word đúng thể thức mà bạn không phải dặn lại quy tắc nào.</p>
         </div>
       </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Tạo xong ➔ Khởi động lại Claude Code / VS Code để hệ thống nhận diện skill mới!</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 20: KIỂM CHỨNG SỨC MẠNH SKILL VỪA TẠO -->
-    <section class="slide-page" data-slide="20" data-title="Kiểm Chứng: 1 Câu Lệnh Tự Nạp Skill">
-      <div class="slide-header">
-        <span class="slide-tagline">✨ Khoảnh Khắc Kỳ Diệu (Aha Moment)</span>
-        <h2 class="slide-title">Kiểm Chứng Sức Mạnh: 1 Câu Lệnh Tự Nạp Skill</h2>
-        <p class="slide-subtitle">Không nhắc lại font chữ, không nhắc lại lề trang — AI tự động thi hành chuẩn 100%</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div>
-            <div class="card-badge badge-gold" style="margin-bottom: 6px;">Thử Nghiệm Kích Hoạt Tự Nạp Trên Bài Báo Số 2</div>
-            <div class="terminal-container">
-              <div class="terminal-header">
-                <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-                <span class="terminal-tag">1 Câu Lệnh Tự Nhiên (Không Nhắc Tên Skill)</span>
-                <button class="btn-copy" onclick="copyPrompt('pActPaper2', this)">📋 Sao chép</button>
-              </div>
-              <div class="terminal-body" id="pActPaper2"><span class="terminal-prompt-sym">&gt;</span> Phân tích và bóc tách bài báo trong du-lieu/bai-bao-02-genai-hoc-thuat-nghiencuu-2026.docx</div>
-            </div>
-            <p class="card-text" style="margin-top: 10px;">Bạn chỉ gõ <strong>1 câu tự nhiên</strong>, không hề dặn lại 5 bước hay quy tắc chống bịa!</p>
-          </div>
-
-          <div class="card-academic" style="background: rgba(16, 185, 129, 0.08); border-color: var(--brand-emerald);">
-            <span class="card-badge badge-emerald">Điều Kỳ Diệu Xảy Ra (Auto-Load)</span>
-            <div class="card-text" style="display: flex; flex-direction: column; gap: 8px;">
-              <p>✓ Claude đọc <code>description</code> và tự động báo: <code>Using skill: phan-tich-bai-bao...</code></p>
-              <p>✓ Trả về ngay lập tức đủ <strong>5 phần chuẩn</strong>: Tóm tắt nhanh, Ý chính, Số liệu (N=412, Alpha, Beta), Research Gap và Quy tắc chống bịa.</p>
-              <p>✓ <strong>So sánh:</strong> Bài báo 1 mất 5 lượt chat làm tay ➔ Bài báo 2 chỉ mất đúng <strong>1 câu lệnh</strong>!</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">"Chúc mừng bạn! Bạn đã chính thức trở thành người huấn luyện AI Agent cho công việc của mình."</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 21: BẢNG TRA NHANH PROMPT & SỰ CỐ -->
-    <section class="slide-page" data-slide="21" data-title="Bảng Tra Nhanh Prompt & Xử Lý Sự Cố">
-      <div class="slide-header">
-        <span class="slide-tagline">🛠️ Cẩm Nang Bỏ Túi</span>
-        <h2 class="slide-title">Bảng Tra Nhanh Prompt & Xử Lý Sự Cố (Troubleshooting)</h2>
-        <p class="slide-subtitle">Các tình huống thường gặp khi tạo và vận hành Skill trong Claude Code</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div class="card-academic">
-            <span class="card-badge badge-blue">Các Mẫu Lệnh Thần Chú</span>
-            <div class="card-text" style="display: flex; flex-direction: column; gap: 8px;">
-              <p>• <strong>Kiểm tra kho skill:</strong> <code>Hãy liệt kê các skill bạn đang có</code></p>
-              <p>• <strong>Tự nạp theo ngữ cảnh:</strong> <code>Xuất file [tên-file.md] ra Word chuẩn</code></p>
-              <p>• <strong>Gọi đích danh skill:</strong> <code>Dùng skill [tên-skill] để xử lý [file]</code></p>
-              <p>• <strong>Ép chống bịa:</strong> <code>Chỗ nào không có thì ghi "Tài liệu không đề cập", cấm đoán</code></p>
-            </div>
-          </div>
-
-          <div class="card-academic">
-            <span class="card-badge badge-rose">Cách Khắc Phục Sự Cố</span>
-            <div class="card-text" style="display: flex; flex-direction: column; gap: 8px;">
-              <p>• <strong>Claude không thấy skill mới:</strong> Đóng VS Code và mở lại (reload window) để Claude quét lại thư mục <code>.claude/skills/</code>.</p>
-              <p>• <strong>Claude không tự nạp skill:</strong> Kiểm tra dòng <code>description</code> xem có từ khóa rõ ràng chưa, hoặc gọi đích danh tên skill.</p>
-              <p>• <strong>Lỗi sai đường dẫn:</strong> Đảm bảo file tên đúng là <code>SKILL.md</code> (viết hoa) và nằm đúng thư mục mang tên skill.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">Hãy chụp lại màn hình slide này để tra cứu nhanh khi làm bài tập tại nhà!</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 22: TỔNG KẾT & TEASER BUỔI 03 -->
-    <section class="slide-page" data-slide="22" data-title="Tổng Kết Buổi 02 & Chuẩn Bị Buổi 03">
-      <div class="slide-header">
-        <span class="slide-tagline">🎓 Hoàn Thành Xuất Sắc Buổi 02</span>
-        <h2 class="slide-title">Checklist 5 Sản Phẩm Cầm Về & Chuẩn Bị Buổi 03</h2>
-        <p class="slide-subtitle">Rà soát thành quả hôm nay trước khi bước sang giai đoạn Phân tích dữ liệu định lượng</p>
-      </div>
-
-      <div class="slide-content-area">
-        <div class="grid-2">
-          <div class="card-academic" style="border-color: var(--brand-emerald);">
-            <span class="card-badge badge-emerald">Checklist 5 Sản Phẩm Cầm Về Hôm Nay:</span>
-            <div class="card-text" style="display: flex; flex-direction: column; gap: 6px;">
-              <p>☑️ <strong>CLAUDE.md</strong> đã cập nhật đề tài nghiên cứu chính thức.</p>
-              <p>☑️ <strong>research-gap.md</strong> với 3 khoảng trống nghiên cứu có căn cứ.</p>
-              <p>☑️ <strong>ma-tran-tai-lieu.md</strong> bảng trích xuất 7 cột chuẩn học thuật.</p>
-              <p>☑️ <strong>bao-cao-tong-quan-tai-lieu.md</strong> và bản <strong>Word (.docx)</strong> chuẩn lề 2-2-3-2.</p>
-              <p>☑️ <strong>Custom Skill</strong> <code>xuat-word-luan-van</code> chạy thành công.</p>
-            </div>
-          </div>
-
-          <div class="card-academic" style="border-color: var(--brand-gold);">
-            <span class="card-badge badge-gold">Teaser Buổi 03: Phân Tích Dữ Liệu & Báo Cáo</span>
-            <h4 class="card-title" style="color: var(--brand-gold);">Làm Chủ Agent Phân Tích Định Lượng</h4>
-            <p class="card-text">Buổi sau chúng ta sẽ đổ dữ liệu khảo sát thật (file CSV) vào dự án: Làm sạch dữ liệu, kiểm định độ tin cậy Cronbach's Alpha, phân tích hồi quy, vẽ biểu đồ xuất bản và viết báo cáo học thuật có khai báo sử dụng AI đúng chuẩn quốc tế!</p>
-            <p class="card-text" style="margin-top: 8px; font-weight: bold; color: var(--text-main);">📅 Hẹn gặp lại cả lớp vào Buổi 03!</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-footer-bar">
-        <span class="footer-quote">CES Global — Đơn vị tiên phong đào tạo & ứng dụng Agentic AI cho nghiên cứu khoa học tại Việt Nam.</span>
-        <div class="footer-actions">
-          <button class="btn-keynote btn-keynote-primary" onclick="goToSlide(1)">Về trang đầu ⤾</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- OVERVIEW THUMBNAILS MODAL -->
-  <div class="overview-overlay" id="overviewModal">
-    <div class="overview-header">
-      <h2 class="overview-title">⊞ Tổng Quan 22 Slide Bài Giảng Buổi 02</h2>
-      <button class="btn-keynote btn-keynote-primary" onclick="toggleOverview()">Đóng [Esc]</button>
     </div>
-    <div class="overview-grid" id="overviewGrid">
-      <!-- Generated dynamically by JS -->
+    <aside class="speaker-note">Lần nào xuất Word cũng gõ lại cả tràng yêu cầu phông chữ, lề, giãn dòng thì tốn công và dễ sót. Prompt 2.26 đóng gói quy trình vừa làm tay ở 2.25 thành skill. Prompt 2.27 chạy thử, không nhắc lại quy tắc phông chữ hay lề.</aside>
+  </section>
+
+  <!-- Trang 40: thực hành thêm, kiểm kê và bài tập -->
+  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Luyện: kiểm kê và bài tập">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Thực hành thêm / Bài tập</p>
+        <h2>Kiểm kê sản phẩm và bài tập về nhà</h2>
+        <p class="lead">Liệt kê mọi file mới của buổi để đối chiếu checklist, rồi bổ sung 2 bài báo mới vào ma trận.</p>
+      </div>
+      <span class="tag-box">2 prompt</span>
     </div>
-  </div>
-
-  <!-- SPEAKER NOTES DRAWER -->
-  <div class="speaker-drawer" id="speakerDrawer">
-    <div class="speaker-header">
-      <div class="speaker-title">📝 Ghi Chú Giảng Viên (Speaker Notes)</div>
-      <button class="btn-keynote" onclick="toggleNotes()">Thu gọn</button>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2">
+        <div class="prompt" data-nguon="them" data-label="2.29. Kiểm kê sản phẩm Buổi 2"><pre>Hãy liệt kê tất cả các file sản phẩm mới đã được tạo ra trong buổi hôm nay trong thư mục tong-quan-tai-lieu/ và thư mục .claude/skills/.</pre></div>
+        <div class="prompt" data-nguon="them" data-label="2.30. Bổ sung bài mới vào ma trận"><pre>Tôi vừa thêm 2 bài báo mới vào thư mục du-lieu/. Hãy cập nhật file tong-quan-tai-lieu/ma-tran-tai-lieu.md: thêm 2 dòng cho 2 bài mới theo đúng các cột hiện có, không thay đổi các dòng cũ. Chỉ điền thông tin có trong bài, chỗ nào bài không nêu thì ghi "Tài liệu không đề cập".</pre></div>
+      </div>
+      <p class="note"><b>Bài tập 2 và 3 không cần prompt mới:</b> tự tạo skill <code>tom-tat-nhanh-bai-bao</code> theo vòng làm tay rồi đóng gói ở Phần 6-7; nâng cấp skill phan-tich-bai-bao bằng prompt 2.17.</p>
     </div>
-    <div class="speaker-content" id="speakerNoteContent">
-      Chào mừng lớp đến với Buổi 2.
-    </div>
-  </div>
+    <p class="take"><span class="mono">Ghi nhớ</span><span>Đối chiếu kết quả của 2.29 với checklist ở trang 29 trước khi sang <b>Buổi 03</b>.</span></p>
+    <aside class="speaker-note">Prompt 2.29 kiểm kê file sản phẩm của buổi. Prompt 2.30 là bài tập 1: thêm 2 bài báo mới vào du-lieu/ trước, rồi nhờ Claude cập nhật ma trận mà không đổi các dòng cũ.</aside>
+  </section>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast-box" id="toastMsg">✓ Đã sao chép prompt vào Clipboard!</div>
-
-  <!-- SLIDE JAVASCRIPT CONTROLLER -->
-  <script>
-    const totalSlides = 22;
-    let currentSlide = 1;
-
-    const slideIndicator = document.getElementById('slideIndicator');
-    const topProgressFill = document.getElementById('topProgressFill');
-    const overviewModal = document.getElementById('overviewModal');
-    const overviewGrid = document.getElementById('overviewGrid');
-    const speakerDrawer = document.getElementById('speakerDrawer');
-    const speakerNoteContent = document.getElementById('speakerNoteContent');
-
-    /* SPEAKER NOTES DICTIONARY */
-    const speakerNotes = {
-      1: "Chào mừng học viên đến với Buổi 02. Nhắc lại Buổi 1 đã có CLAUDE.md để AI nhớ bối cảnh. Hôm nay mình lên một nấc cao hơn: Dạy cho AI một quy trình chuẩn để nó làm đúng từng bước mỗi lần, không phải nhắc lại. Cái đó gọi là Skill.",
-      2: "Điểm qua 6 chuẩn đầu ra cụ thể. Nhấn mạnh cuối buổi mỗi người sẽ có ít nhất 1 skill riêng chạy được trên máy và 1 file Word báo cáo luận văn chuẩn mực theo đúng Nghị định 30/2020/NĐ-CP.",
-      3: "Đánh thẳng vào nỗi đau của người làm nghiên cứu: Copy-paste prompt mệt mỏi, hỏi 5 câu mới ra đủ ý và nỗi sợ lớn nhất là AI bịa trích dẫn/số liệu. Skill sinh ra để giải quyết triệt để 4 vấn đề này.",
-      4: "Nhấn mạnh thông điệp cốt lõi: 'Lát nữa tôi không phát sẵn file mẫu cho cả lớp chép. Tôi sẽ làm việc bằng tay trước, rồi cả lớp xem tờ quy trình đó tự hình thành thế nào qua 5 lượt chat.'",
-      5: "Giải phẫu thư mục. Không cần cài phần mềm cao siêu. Skill chỉ đơn giản là 1 thư mục chứa 1 file SKILL.md đặt đúng chỗ trong .claude/skills/. Tên thư mục dùng chữ thường gạch ngang.",
-      6: "Giải thích dòng description. Đặt câu hỏi tương tác: 'Nếu viết description mờ nhạt như: Skill tóm tắt thì chuyện gì xảy ra?' -> Claude sẽ không biết khi nào nên lôi ra dùng.",
-      7: "Trình bày 2 cách kích hoạt: Gọi tự nhiên (khuyên dùng) và gọi đích danh. Cho học viên gõ thử câu lệnh kiểm tra danh mục skill.",
-      8: "DỪNG LẠI Ở ĐÂY để nhấn mạnh Kỷ luật chống bịa: Với khoa học, thà để AI nói 'Tài liệu không đề cập' còn hơn để nó bịa số liệu hay trích dẫn giả mạo!",
-      9: "Bắt đầu demo GV: Mở file Word bài báo mẫu du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx. Chiếu số trang (khoảng 8 trang) và cấu trúc 7 phần cho cả lớp nhìn thấy. Sau đó chạy Lượt 1 cho lớp thấy AI trả lời chung chung chưa dùng được, tiếp tục chạy Lượt 2 ép theo bố cục học thuật.",
-      10: "Demo Lượt 3 bóc số liệu và Lượt 4 phát hiện Research Gap: Chỉ cho học viên thấy con số cỡ mẫu N = 356 bị chôn sâu ở Bảng 1 và Bảng 2. Tiếp đó bắt mâu thuẫn: Tóm tắt ghi 350 nhưng bảng ghi 356 (lệch 6 doanh nghiệp). Soi tiếp Research Gap: Nghiên cứu thiếu mẫu miền Trung (Đà Nẵng chỉ 8.4%).",
-      11: "Chạy Lượt 5 để khóa suy đoán của AI: Thử bẫy hỏi 'Ngân sách chi cho AI hàng năm là bao nhiêu?'. AI phải trả lời 'Tài liệu không đề cập' vì bài báo không có con số tiền mặt. Đây là khoảnh khắc chứng minh Kỷ luật chống bịa!",
-      12: "Khoảnh khắc chốt hạ: Chỉ lên bảng 5 lượt chat vừa làm và gõ prompt đóng gói toàn bộ vào file .claude/skills/phan-tich-bai-bao/SKILL.md.",
-      13: "Học viên bắt đầu thực hành phần A: Ghi đề tài nghiên cứu thật của mình vào CLAUDE.md và kiểm tra tài liệu trong thư mục du-lieu/.",
-      14: "Học viên chạy prompt tìm Research Gap bằng skill literature-review. Nhắc học viên kiểm chứng nguồn bằng Google Scholar / DOI.",
-      15: "Học viên chạy lệnh lập Ma trận trích xuất tài liệu (Synthesis Matrix) 7 cột và lưu vào file tong-quan-tai-lieu/ma-tran-tai-lieu.md.",
-      16: "Nhấn mạnh tư duy Thematic: Tuyệt đối không liệt kê tuần tự từng bài. Gom nhóm theo chủ đề để tạo sự đối thoại học thuật.",
-      17: "Dùng skill academic-writing viết báo cáo ~1.200 từ chuẩn APA 7. Nhắc học viên chú ý các chỗ gắn nhãn [CẦN NGUỒN].",
-      18: "Hướng dẫn xuất báo cáo ra file Word (.docx) chuẩn thể thức Việt Nam: Times New Roman 13, giãn dòng 1.5, lề 2-2-3-2 cm.",
-      19: "Bật đồng hồ 25 phút thực hành tại lớp. Giảng viên và trợ giảng đi hỗ trợ học viên đóng gói skill xuat-word-luan-van.",
-      20: "Khoảnh khắc Aha Moment (Kích hoạt Skill trên Bài báo số 2): Giảng viên đưa file bài báo số 2 (du-lieu/bai-bao-02-genai-hoc-thuat-nghiencuu-2026.docx), chỉ gõ 1 câu tự nhiên: 'Phân tích và bóc tách bài báo...'. Cho lớp thấy Claude tự động 'Using skill: phan-tich-bai-bao' và trả về đủ 5 mục (N=412, R2=0.518, rủi ro liêm chính AIR beta=-0.215, hạn chế thiếu ngành y dược). Nhấn mạnh: Bài 1 mất 5 lượt, bài 2 chỉ mất 1 câu lệnh!",
-      21: "Chiếu bảng tra nhanh prompt và hướng dẫn xử lý sự cố (reload VS Code khi Claude chưa nhận skill mới).",
-      22: "Tổng kết, điểm lại checklist 5 sản phẩm cầm về và giới thiệu Buổi 03: Phân tích dữ liệu khảo sát CSV với Cronbach's Alpha và Hồi quy."
-    };
-
-    /* BUILD OVERVIEW THUMBNAILS */
-    function buildOverview() {
-      overviewGrid.innerHTML = '';
-      document.querySelectorAll('.slide-page').forEach((slide, idx) => {
-        const num = idx + 1;
-        const title = slide.getAttribute('data-title') || `Slide ${num}`;
-        const card = document.createElement('div');
-        card.className = `overview-thumb ${num === currentSlide ? 'active' : ''}`;
-        card.innerHTML = `
-          <span class="thumb-num">SLIDE ${num < 10 ? '0' + num : num}</span>
-          <div class="thumb-title">${title}</div>
-        `;
-        card.onclick = () => {
-          goToSlide(num);
-          toggleOverview();
-        };
-        overviewGrid.appendChild(card);
-      });
-    }
-
-    /* SLIDE NAVIGATION ENGINE */
-    function goToSlide(num) {
-      if (num < 1 || num > totalSlides) return;
-      document.querySelectorAll('.slide-page').forEach(page => page.classList.remove('active'));
-      const target = document.querySelector(`.slide-page[data-slide="${num}"]`);
-      if (target) {
-        target.classList.add('active');
-        target.scrollTop = 0;
-      }
-
-      currentSlide = num;
-      slideIndicator.textContent = `Slide ${currentSlide < 10 ? '0' + currentSlide : currentSlide} / ${totalSlides}`;
-      topProgressFill.style.width = `${(currentSlide / totalSlides) * 100}%`;
-
-      // Update speaker note
-      speakerNoteContent.textContent = speakerNotes[currentSlide] || "Không có ghi chú thêm cho slide này.";
-
-      // Update active card in modal if open
-      document.querySelectorAll('.overview-thumb').forEach((thumb, idx) => {
-        thumb.classList.toggle('active', idx + 1 === currentSlide);
-      });
-    }
-
-    function nextSlide() {
-      if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
-    }
-
-    function prevSlide() {
-      if (currentSlide > 1) goToSlide(currentSlide - 1);
-    }
-
-    function toggleOverview() {
-      overviewModal.classList.toggle('active');
-      if (overviewModal.classList.contains('active')) {
-        buildOverview();
-      }
-    }
-
-    function toggleNotes() {
-      speakerDrawer.classList.toggle('active');
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('light-theme');
-      const btn = document.getElementById('btnTheme');
-      if (document.body.classList.contains('light-theme')) {
-        btn.textContent = '🌙 Nền tối [T]';
-      } else {
-        btn.textContent = '☀️ Nền sáng [T]';
-      }
-    }
-
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
-
-    /* 1-CLICK COPY PROMPT */
-    function copyPrompt(elementId, btn) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      const text = el.innerText || el.textContent;
-      navigator.clipboard.writeText(text).then(() => {
-        if (btn) {
-          const original = btn.innerHTML;
-          btn.innerHTML = '✓ Đã chép!';
-          btn.style.background = 'var(--brand-emerald)';
-          btn.style.color = '#070b14';
-          setTimeout(() => {
-            btn.innerHTML = original;
-            btn.style.background = '';
-            btn.style.color = '';
-          }, 2000);
-        }
-        showToast("✓ Đã sao chép prompt vào Clipboard!");
-      }).catch(() => {
-        showToast("Vui lòng chọn văn bản và sao chép thủ công.");
-      });
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toastMsg');
-      toast.textContent = msg;
-      toast.style.display = 'flex';
-      setTimeout(() => {
-        toast.style.display = 'none';
-      }, 2500);
-    }
-
-    /* PRACTICE COUNTDOWN TIMER (Slide 19) */
-    let timerSec = 25 * 60;
-    let timerRef = null;
-    const timerDisplay = document.getElementById('timerDisplay');
-    const btnTimerStart = document.getElementById('btnTimerStart');
-
-    function updateTimerDisplay() {
-      const m = Math.floor(timerSec / 60);
-      const s = timerSec % 60;
-      timerDisplay.textContent = `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
-    }
-
-    function toggleTimer() {
-      if (timerRef) {
-        clearInterval(timerRef);
-        timerRef = null;
-        btnTimerStart.textContent = 'Tiếp tục';
-        btnTimerStart.classList.remove('btn-keynote-primary');
-      } else {
-        btnTimerStart.textContent = 'Tạm dừng';
-        btnTimerStart.classList.add('btn-keynote-primary');
-        timerRef = setInterval(() => {
-          if (timerSec > 0) {
-            timerSec--;
-            updateTimerDisplay();
-          } else {
-            clearInterval(timerRef);
-            timerRef = null;
-            btnTimerStart.textContent = 'Hoàn thành';
-            showToast("⏰ Đã hết 25 phút thực hành!");
-          }
-        }, 1000);
-      }
-    }
-
-    function resetTimer() {
-      if (timerRef) {
-        clearInterval(timerRef);
-        timerRef = null;
-      }
-      timerSec = 25 * 60;
-      updateTimerDisplay();
-      btnTimerStart.textContent = 'Bắt đầu';
-      btnTimerStart.classList.add('btn-keynote-primary');
-    }
-
-    /* KEYBOARD SHORTCUTS */
-    document.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-        e.preventDefault();
-        nextSlide();
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
-        e.preventDefault();
-        prevSlide();
-      } else if (e.key.toLowerCase() === 'o') {
-        e.preventDefault();
-        toggleOverview();
-      } else if (e.key.toLowerCase() === 'n') {
-        e.preventDefault();
-        toggleNotes();
-      } else if (e.key.toLowerCase() === 't') {
-        e.preventDefault();
-        toggleTheme();
-      } else if (e.key.toLowerCase() === 'f') {
-        e.preventDefault();
-        toggleFullscreen();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        goToSlide(1);
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        goToSlide(totalSlides);
-      } else if (e.key === 'Escape') {
-        if (overviewModal.classList.contains('active')) toggleOverview();
-        if (speakerDrawer.classList.contains('active')) toggleNotes();
-      }
-    });
-
-    /* BUTTON LISTENERS */
-    document.getElementById('btnNext').addEventListener('click', nextSlide);
-    document.getElementById('btnPrev').addEventListener('click', prevSlide);
-    document.getElementById('btnOverview').addEventListener('click', toggleOverview);
-    document.getElementById('btnNotes').addEventListener('click', toggleNotes);
-    document.getElementById('btnTheme').addEventListener('click', toggleTheme);
-    document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
-
-    // Initial load
-    goToSlide(1);
-  </script>
+</main>
+</div>
+<script src="../slide-chung/slide-deck-navigation.js"></script>
 </body>
 </html>
