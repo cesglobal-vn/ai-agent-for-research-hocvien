@@ -15,3 +15,6 @@ Thumbs.db
 
 # Claude Code local install (skills cai tu bo-skill/, khong commit ban sao)
 .claude/
+
+# Ghi chép riêng từng lớp (bản chép lời record, nội dung buổi, câu hỏi ôn tập): chỉ để trên máy, không đưa lên GitHub
+/k[0-9]*-record-*/
