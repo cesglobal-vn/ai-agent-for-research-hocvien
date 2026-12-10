@@ -14,20 +14,26 @@
   const escapeHtml = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   // ---- Ô prompt ----
-  const buildPromptBox = (label, text) => {
+  // Nhãn nguồn (data-nguon): prompt giảng viên chạy trên lớp, hay prompt để học viên luyện thêm
+  const NGUON = {
+    lop: { text: "Trên lớp", hint: "Prompt giảng viên chạy trong buổi học" },
+    them: { text: "Thực hành thêm", hint: "Prompt để bạn luyện thêm sau buổi, không chạy trên lớp" },
+  };
+  const buildPromptBox = (label, text, nguon) => {
     const box = document.createElement("div");
     box.className = "prompt-container";
+    const src = NGUON[nguon] ? `<span class="prompt-src ${nguon}" title="${NGUON[nguon].hint}">${NGUON[nguon].text}</span>` : "";
     box.innerHTML = `
       <div class="prompt-header">
         <span class="prompt-label">${escapeHtml(label)}</span>
-        <button type="button" class="btn-copy">${ICON_COPY}<span>Sao chép</span></button>
+        <span class="prompt-tools">${src}<button type="button" class="btn-copy">${ICON_COPY}<span>Sao chép</span></button></span>
       </div>
       <pre>${escapeHtml(text).replace(/\[[^\]\n]{2,80}\]/g, (m) => `<mark class="fill">${m}</mark>`)}</pre>`;
     box._promptText = text;
     return box;
   };
 
-  const prompts = []; // { label, text, tabId, sessionNumber, sessionTitle, sectionId, sectionTitle, anchorId }
+  const prompts = []; // { label, text, nguon, tabId, sessionNumber, sessionTitle, sectionId, sectionTitle, anchorId }
   let promptCounter = 0;
   wb.sessions.forEach((s) => {
     document.querySelectorAll(`#tab-${s.id} .content-section`).forEach((sec) => {
@@ -36,11 +42,12 @@
         const pre = el.querySelector("pre");
         const text = (pre ? pre.textContent : el.textContent).replace(/^\n+|\s+$/g, "");
         const label = el.dataset.label || "Prompt";
-        const box = buildPromptBox(label, text);
+        const nguon = el.dataset.nguon || "";
+        const box = buildPromptBox(label, text, nguon);
         promptCounter += 1;
         box.id = `prompt-${promptCounter}`;
         el.replaceWith(box);
-        prompts.push({ label, text, tabId: s.id, sessionNumber: s.number, sessionTitle: s.title, sectionId: sec.id, sectionTitle, anchorId: box.id });
+        prompts.push({ label, text, nguon, tabId: s.id, sessionNumber: s.number, sessionTitle: s.title, sectionId: sec.id, sectionTitle, anchorId: box.id });
       });
     });
   });
@@ -58,7 +65,8 @@
     list.forEach((p, i) => {
       const item = document.createElement("div");
       item.className = "prompt-bank-item";
-      item.appendChild(buildPromptBox(`${s.number}.${i + 1}. ${p.label}`, p.text));
+      item.dataset.nguon = p.nguon;
+      item.appendChild(buildPromptBox(`${s.number}.${i + 1}. ${p.label}`, p.text, p.nguon));
       const source = document.createElement("p");
       source.className = "prompt-bank-source";
       source.innerHTML = `<a href="#${p.anchorId}">Xem trong bài: ${escapeHtml(p.sectionTitle)}</a>`;

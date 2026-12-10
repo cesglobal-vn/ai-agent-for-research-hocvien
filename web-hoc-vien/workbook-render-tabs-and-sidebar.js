@@ -60,7 +60,7 @@
       <header class="hero">
         <div class="hero-meta"><span class="hero-tag">Tra cứu nhanh</span></div>
         <h1>Kho prompt</h1>
-        <p class="hero-lead">Tất cả prompt của 4 buổi, xếp theo thứ tự trong bài. Bấm Sao chép để dán vào Claude Code, bấm "Xem trong bài" để đọc phần lý thuyết đi kèm.</p>
+        <p class="hero-lead">Tất cả prompt của 4 buổi, xếp theo thứ tự trong bài. Nhãn <b>Trên lớp</b> là prompt giảng viên chạy trong buổi học, <b>Thực hành thêm</b> là prompt để bạn luyện thêm sau buổi. Bấm Sao chép để dán vào Claude Code, bấm "Xem trong bài" để đọc phần lý thuyết đi kèm.</p>
       </header>
       <div id="prompt-bank"></div>
     </div>`;

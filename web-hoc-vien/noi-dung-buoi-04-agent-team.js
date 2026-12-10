@@ -136,7 +136,7 @@
   <li><b>Chép 5 file PDF vào thư mục dự án trước khi chạy.</b> Đặt vào thư mục tài liệu của đề tài (thư mục bạn dựng ở Buổi 1). Giữ bản gốc, không sửa thẳng lên file gốc.</li>
   <li><b>Gắn 5 file vào tin nhắn.</b> Trong Claude Code, kéo thả 5 file vào ô chat (hoặc gõ <code>@</code> rồi chọn tên file). Đây là "bài báo tôi gửi" trong prompt.</li>
   <li><b>Dán prompt dưới đây và gửi.</b>
-<div class="prompt" data-label="5 subagent đọc song song 5 bài báo"><pre>Dùng 5 subagent chạy song song, mỗi subagent đọc 1 file PDF bài báo tôi gửi
+<div class="prompt" data-nguon="lop" data-label="5 subagent đọc song song 5 bài báo"><pre>Dùng 5 subagent chạy song song, mỗi subagent đọc 1 file PDF bài báo tôi gửi
 Mỗi subagent trả: tác giả và năm, câu hỏi nghiên cứu, phương pháp, cỡ mẫu, kết quả chính, hạn chế.
 
 Chỉ dùng thông tin trong bài; không có thì ghi "Tài liệu không đề cập".
@@ -172,7 +172,7 @@ Kết quả cho tôi file word báo cáo</pre></div></li>
 <p>Prompt ở Phần 2 cho bạn bản tóm tắt từng bài. Prompt dưới đây đi thêm một bước: rút lý thuyết nền, các biến và khoảng trống chung để đưa thẳng vào chương tổng quan, nối tiếp ma trận tổng quan ở Buổi 2.</p>
 <ol class="steps">
   <li><b>Dán prompt, thay đường dẫn trong ngoặc vuông.</b> Chưa chắc đường dẫn thì hỏi Claude: "5 file PDF bài báo đang nằm ở thư mục nào trong dự án?".
-<div class="prompt" data-label="Subagent lập ma trận lý thuyết từ 5 bài báo"><pre>Hãy dùng một subagent độc lập để bóc tách tài liệu tổng quan:
+<div class="prompt" data-nguon="them" data-label="Subagent lập ma trận lý thuyết từ 5 bài báo"><pre>Hãy dùng một subagent độc lập để bóc tách tài liệu tổng quan:
 
 1. NGUỒN TÀI LIỆU:
 Đọc toàn bộ 5 bài báo PDF trong thư mục: [đường dẫn thư mục chứa 5 bài báo]
@@ -203,7 +203,7 @@ RÀNG BUỘC: Chỉ dùng thông tin có trong bài, ghi số trang cho từng �
 <ol class="steps">
   <li><b>Chép 2 file vào thư mục dữ liệu của dự án.</b> Theo quy tắc Buổi 3, dữ liệu gốc giữ nguyên, mọi bản sửa lưu thành file mới có đánh số.</li>
   <li><b>Dán prompt, thay đường dẫn trong ngoặc vuông.</b>
-<div class="prompt" data-label="Subagent kiểm toán số liệu độc lập"><pre>Hãy khởi tạo một subagent đóng vai Kiểm toán viên dữ liệu độc lập:
+<div class="prompt" data-nguon="them" data-label="Subagent kiểm toán số liệu độc lập"><pre>Hãy khởi tạo một subagent đóng vai Kiểm toán viên dữ liệu độc lập:
 
 1. NGUỒN DỮ LIỆU:
 - Báo cáo phân tích: [đường dẫn file báo cáo, ví dụ bao-cao-phan-tich-du-lieu.pdf]
@@ -259,11 +259,11 @@ Một bảng biên bản kiểm toán gồm 4 cột: Hạng mục kiểm tra, Tr
 <ol class="steps">
   <li><b>Chọn một vai từ bảng trên.</b> Gợi ý: bắt đầu với agent phản biện, vì nó chỉ đọc nên an toàn nhất cho dữ liệu.</li>
   <li><b>Dán prompt, thay phần trong ngoặc vuông bằng mô tả của bạn.</b>
-<div class="prompt" data-label="Tạo một agent theo việc của bạn"><pre>Tôi muốn bạn tạo giúp tôi 1 agent [mô tả việc agent cần làm], bạn tạo giúp tôi agent đó</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Tạo một agent theo việc của bạn"><pre>Tôi muốn bạn tạo giúp tôi 1 agent [mô tả việc agent cần làm], bạn tạo giúp tôi agent đó</pre></div></li>
   <li><b>Trả lời câu hỏi của Claude nếu có.</b> Claude có thể hỏi lại agent cần công cụ gì, lưu ở dự án này hay dùng chung cho cả máy. Với đề tài, chọn lưu trong dự án.</li>
   <li><b>Đọc file agent Claude vừa tạo.</b> Đối chiếu 5 thành phần ở mục 4.2. Chỗ nào chưa đúng ý, nói Claude sửa.</li>
   <li><b>Gọi thử agent.</b>
-<div class="prompt" data-label="Gọi agent vừa tạo để làm một việc"><pre>Dùng agent [tên agent vừa tạo] để [việc cần làm], đầu vào là file [tên file]. Nộp lại kết quả theo đúng định dạng đã ghi trong agent.</pre></div></li>
+<div class="prompt" data-nguon="them" data-label="Gọi agent vừa tạo để làm một việc"><pre>Dùng agent [tên agent vừa tạo] để [việc cần làm], đầu vào là file [tên file]. Nộp lại kết quả theo đúng định dạng đã ghi trong agent.</pre></div></li>
 </ol>
 <div class="callout warn"><p class="callout-title">Lưu ý</p><p>Giao quyền tối thiểu. Agent chỉ đọc và nhận xét thì chỉ cho đọc. Agent được sửa file vẫn phải theo quy tắc an toàn dữ liệu của Buổi 1 và Buổi 3: lưu bản cũ, đánh số file mới, không xóa hàng loạt.</p></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Một file .md mới trong <code>.claude/agents/</code> của dự án. Khi bạn gọi tên agent, Claude giao việc cho nó và nhận lại kết quả đúng định dạng đã hẹn.</p></div>
@@ -306,7 +306,7 @@ Một bảng biên bản kiểm toán gồm 4 cột: Hạng mục kiểm tra, Tr
 <ol class="steps">
   <li><b>Kiểm tra CLAUDE.md.</b> File cần có đề tài, mục tiêu, phương pháp, công việc hằng ngày của bạn. Claude dựa vào file này để đề xuất đội hợp với đề tài.</li>
   <li><b>Dán prompt dưới đây.</b>
-<div class="prompt" data-label="Đề xuất agent team và vẽ sơ đồ HTML"><pre>Bây giờ bạn đọc lại file claude.md trong thư mục này giúp tôi
+<div class="prompt" data-nguon="lop" data-label="Đề xuất agent team và vẽ sơ đồ HTML"><pre>Bây giờ bạn đọc lại file claude.md trong thư mục này giúp tôi
 Bạn đề xuất và tạo giúp tôi agent team để hỗ trợ cho công việc nghiên cứu học thuật của tôi
 Bạn tạo giúp tôi sơ đồ html các agent phối hợp hoạt động, ghi rõ vai trò nhiệm vụ của từng agent và cách các agent phối hợp với nhau
 Animation đẹp</pre></div></li>
@@ -319,12 +319,12 @@ Animation đẹp</pre></div></li>
 <p>Sơ đồ mới là bản thiết kế. Prompt dưới đây bổ sung model và effort vào sơ đồ, rồi tạo các agent thật trong thư mục dự án.</p>
 <ol class="steps">
   <li><b>Dán prompt ngay trong cuộc trò chuyện vừa tạo sơ đồ.</b>
-<div class="prompt" data-label="Ghi model, effort và tạo agent trong dự án"><pre>Tôi chưa thấy bạn bổ sung model và effort của từng agent vào trong sơ đồ, bạn bổ sung vào sơ đồ html vừa tạo giúp tôi
+<div class="prompt" data-nguon="lop" data-label="Ghi model, effort và tạo agent trong dự án"><pre>Tôi chưa thấy bạn bổ sung model và effort của từng agent vào trong sơ đồ, bạn bổ sung vào sơ đồ html vừa tạo giúp tôi
 Sau đó bạn tạo agent tương ứng trong thư mục dự án hiện tại giúp tôi</pre></div></li>
   <li><b>Xem lại sơ đồ.</b> Mỗi agent phải ghi model và effort. Đối chiếu với bảng gợi ý ở mục 5.2, chỗ nào chưa hợp lý thì hỏi Claude vì sao chọn như vậy.</li>
   <li><b>Kiểm tra thư mục <code>.claude/agents/</code>.</b> Mỗi agent trong sơ đồ có một file tương ứng.</li>
   <li><b>Giao thử một việc lớn cho cả đội.</b>
-<div class="prompt" data-label="Giao một việc lớn cho cả agent team"><pre>Dùng agent team trong dự án này để [việc lớn, ví dụ: rà soát toàn bộ Chương 2]. Bạn điều phối: chia việc cho đúng agent, cho chạy song song các phần độc lập, gom kết quả thành một báo cáo và cho tôi biết agent nào đã làm phần nào.</pre></div></li>
+<div class="prompt" data-nguon="them" data-label="Giao một việc lớn cho cả agent team"><pre>Dùng agent team trong dự án này để [việc lớn, ví dụ: rà soát toàn bộ Chương 2]. Bạn điều phối: chia việc cho đúng agent, cho chạy song song các phần độc lập, gom kết quả thành một báo cáo và cho tôi biết agent nào đã làm phần nào.</pre></div></li>
 </ol>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Không thấy thư mục <code>.claude</code>? Trên máy Mac, thư mục bắt đầu bằng dấu chấm bị ẩn. Cách nhanh nhất là hỏi Claude: "Liệt kê các agent đang có trong dự án này".</p></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Sơ đồ đội dạng HTML có vai trò, cách phối hợp, model và effort của từng agent; các file agent tương ứng trong <code>.claude/agents/</code>. Đây là sản phẩm "Đội agent chuyên trách cho đề tài".</p></div>
@@ -350,7 +350,7 @@ Sau đó bạn tạo agent tương ứng trong thư mục dự án hiện tại 
 <ol class="steps">
   <li><b>Chuẩn bị hình tham khảo.</b> Kèm một ảnh văn phòng 3D bạn thích để Claude tham khảo. Gắn ảnh vào tin nhắn: đây là "hình đính kèm" trong prompt.</li>
   <li><b>Dán prompt trong cùng cuộc trò chuyện vừa tạo sơ đồ.</b> Claude cần biết "file html vừa rồi" là file nào. Nếu đã sang cuộc trò chuyện mới, thêm tên file sơ đồ vào cuối prompt.
-<div class="prompt" data-label="Dựng Agent Office 3D từ sơ đồ đội"><pre>Tôi muốn bạn dựa vào file html vừa rồi
+<div class="prompt" data-nguon="lop" data-label="Dựng Agent Office 3D từ sơ đồ đội"><pre>Tôi muốn bạn dựa vào file html vừa rồi
 dựng giúp tôi agent office 3d, có các agent mỗi agent là 1 nhân vật 3d hoạt động tương tác với các agent khác trong đội, có animation đẹp dễ thương
 văn phòng như của con người
 mô phỏng cách các agent hoạt động giao việc,...
@@ -365,7 +365,7 @@ Mỗi agent có tên ngắn gọn ví dụ agent phân tích số liệu, agent 
   <li><b>Mở cạnh cửa sổ Claude Code</b> khi giao việc lớn cho đội. Claude báo đang gọi agent nào thì nhìn vị trí agent đó trong văn phòng để biết việc đang ở khâu nào.</li>
   <li><b>Giữ bản đồ khớp với đội thật:</b> thêm, bớt hoặc đổi vai agent thì cập nhật cả sơ đồ và Agent Office.</li>
 </ul>
-<div class="prompt" data-label="Cập nhật sơ đồ và Agent Office khi đội thay đổi"><pre>Đội agent vừa thay đổi: [thêm / bớt / đổi vai agent nào]. Cập nhật sơ đồ html và Agent Office theo đúng các agent hiện có trong thư mục .claude/agents/ của dự án, giữ nguyên phong cách cũ.</pre></div>
+<div class="prompt" data-nguon="them" data-label="Cập nhật sơ đồ và Agent Office khi đội thay đổi"><pre>Đội agent vừa thay đổi: [thêm / bớt / đổi vai agent nào]. Cập nhật sơ đồ html và Agent Office theo đúng các agent hiện có trong thư mục .claude/agents/ của dự án, giữ nguyên phong cách cũ.</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Một file Agent Office mở được trên trình duyệt, mỗi agent trong đội là một nhân vật có tên, có hoạt cảnh giao việc theo sơ đồ. Đây là sản phẩm "Agent Office của nhà nghiên cứu".</p></div>
 `
     },
@@ -410,7 +410,7 @@ Mỗi agent có tên ngắn gọn ví dụ agent phân tích số liệu, agent 
 <ol class="steps">
   <li><b>Kiểm tra an toàn trước khi cài.</b> Như Buổi 2: đọc qua kho trên GitHub và nhờ Claude soát nội dung skill trước khi đưa vào máy.</li>
   <li><b>Dán prompt cài đặt.</b>
-<div class="prompt" data-label="Cài skill vn-humanize ở mức global"><pre>Cài skill từ https://github.com/andyluu98/vn-humanize ở global skill cho tôi</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Cài skill vn-humanize ở mức global"><pre>Cài skill từ https://github.com/andyluu98/vn-humanize ở global skill cho tôi</pre></div></li>
   <li><b>Kiểm tra đã cài.</b> Hỏi "Hãy liệt kê các skill bạn đang có". Nếu chưa thấy vn-humanize, mở cuộc trò chuyện mới rồi hỏi lại.</li>
 </ol>
 
@@ -418,7 +418,7 @@ Mỗi agent có tên ngắn gọn ví dụ agent phân tích số liệu, agent 
 <ol class="steps">
   <li><b>Chọn một đoạn bản thảo và lưu bản gốc.</b> Ví dụ đoạn Thảo luận trong báo cáo phân tích Buổi 3. Bản gốc giữ nguyên để đối soát.</li>
   <li><b>Rà theo chuẩn học thuật với humanizer.</b>
-<div class="prompt" data-label="Rà đoạn Thảo luận bằng skill humanizer"><pre>Dùng skill humanizer. Viết lại đoạn thảo luận kết quả dưới đây.
+<div class="prompt" data-nguon="them" data-label="Rà đoạn Thảo luận bằng skill humanizer"><pre>Dùng skill humanizer. Viết lại đoạn thảo luận kết quả dưới đây.
 Yêu cầu:
 1. Bỏ các từ ngữ sáo rỗng (như "bức tranh toàn cảnh", "then chốt", "minh chứng sống động").
 2. Bỏ cấu trúc ba vế gượng ép và các câu cảm thán.
@@ -428,9 +428,9 @@ Yêu cầu:
 
 [Dán đoạn thảo luận của bạn vào đây]</pre></div></li>
   <li><b>Làm câu tiếng Việt tự nhiên hơn với vn-humanize.</b>
-<div class="prompt" data-label="Làm tự nhiên câu tiếng Việt bằng vn-humanize"><pre>Dùng skill vn-humanize cho đoạn văn vừa sửa: viết lại cho câu tiếng Việt tự nhiên, bớt giọng AI, giữ nguyên nội dung, thuật ngữ, con số và trích dẫn.</pre></div></li>
+<div class="prompt" data-nguon="them" data-label="Làm tự nhiên câu tiếng Việt bằng vn-humanize"><pre>Dùng skill vn-humanize cho đoạn văn vừa sửa: viết lại cho câu tiếng Việt tự nhiên, bớt giọng AI, giữ nguyên nội dung, thuật ngữ, con số và trích dẫn.</pre></div></li>
   <li><b>Đối soát với bản gốc.</b>
-<div class="prompt" data-label="Đối soát số liệu và trích dẫn sau khi rà"><pre>So sánh đoạn gốc và đoạn cuối cùng. Lập bảng mọi con số, ký hiệu thống kê, tên tác giả và năm trong đoạn gốc, đánh dấu chỗ nào bị đổi, bị mất hoặc được thêm vào.</pre></div></li>
+<div class="prompt" data-nguon="them" data-label="Đối soát số liệu và trích dẫn sau khi rà"><pre>So sánh đoạn gốc và đoạn cuối cùng. Lập bảng mọi con số, ký hiệu thống kê, tên tác giả và năm trong đoạn gốc, đánh dấu chỗ nào bị đổi, bị mất hoặc được thêm vào.</pre></div></li>
   <li><b>Đọc lại thành tiếng.</b> Câu nào bạn không bao giờ nói như vậy thì sửa tay. Giọng cuối cùng phải là giọng của bạn.</li>
 </ol>
 
@@ -447,7 +447,7 @@ Yêu cầu:
 <ol class="steps">
   <li><b>Chép 2 file vào một thư mục công cụ trong dự án.</b></li>
   <li><b>Chạy thử trên file mẫu.</b> Thay tên thư mục và tên file trong prompt.
-<div class="prompt" data-label="Chạy script làm sạch ký tự ẩn"><pre>Chạy script clean_unicode_watermarks.py trong thư mục [thư mục chứa script] để quét file [tên file cần làm sạch].
+<div class="prompt" data-nguon="them" data-label="Chạy script làm sạch ký tự ẩn"><pre>Chạy script clean_unicode_watermarks.py trong thư mục [thư mục chứa script] để quét file [tên file cần làm sạch].
 Báo lại cho tôi: loại ký tự ẩn và số lượng tìm thấy, tên file sao lưu, rồi chạy lại lần hai để xác nhận file đã sạch.</pre></div></li>
   <li><b>Đọc kết quả.</b> Script liệt kê từng loại ký tự ẩn và số lần xuất hiện, tạo bản sao lưu có đuôi <code>_backup</code>, rồi ghi bản sạch đè lên file đang quét. Lần chạy thứ hai phải báo file đã sạch.</li>
   <li><b>Làm với bản thảo thật</b> sau khi đã rà văn phong ở mục 7.4.</li>
@@ -490,7 +490,7 @@ Báo lại cho tôi: loại ký tự ẩn và số lượng tìm thấy, tên fi
 </table></div>
 
 <h3 id="b4-8-2">8.2. Thực hành: khung slide bảo vệ</h3>
-<div class="prompt" data-label="Khung slide bảo vệ với defense-prep"><pre>Dùng skill defense-prep.
+<div class="prompt" data-nguon="them" data-label="Khung slide bảo vệ với defense-prep"><pre>Dùng skill defense-prep.
 Dựa trên toàn bộ kết quả nghiên cứu trong dự án này (CLAUDE.md, tổng quan tài liệu, báo cáo phân tích dữ liệu, bản thảo) của đề tài:
 "[tên đề tài của bạn]"
 
@@ -503,7 +503,7 @@ Mỗi slide ghi rõ:
 
 <h3 id="b4-8-3">8.3. Thực hành: dự đoán câu hỏi phản biện của hội đồng</h3>
 <p>Đây là việc hợp để giao cho agent phản biện đã tạo ở Phần 4, hoặc một subagent: nó đọc bản thảo với cái đầu trống, không bị ảnh hưởng bởi những gì bạn đã giải thích cho Claude trước đó, nên hỏi giống người ngoài hơn.</p>
-<div class="prompt" data-label="Dự đoán 15 câu hỏi phản biện của hội đồng"><pre>Dùng skill defense-prep. Giao cho agent phản biện (hoặc một subagent độc lập) đóng vai Chủ tịch hội đồng khó tính, đọc bản thảo [tên file bản thảo]:
+<div class="prompt" data-nguon="them" data-label="Dự đoán 15 câu hỏi phản biện của hội đồng"><pre>Dùng skill defense-prep. Giao cho agent phản biện (hoặc một subagent độc lập) đóng vai Chủ tịch hội đồng khó tính, đọc bản thảo [tên file bản thảo]:
 1. Đặt 15 câu hỏi chất vấn khó nhất, tập trung vào:
    - Tính đại diện của mẫu và cách chọn mẫu.
    - Thiên lệch phương pháp chung (CMV) khi mọi biến đo bằng cùng một bảng hỏi.
@@ -515,7 +515,7 @@ Mỗi slide ghi rõ:
 
 <h3 id="b4-8-4">8.4. Luyện trả lời từng câu</h3>
 <p>Đọc câu trả lời mẫu chưa đủ. Hãy tập trả lời bằng lời của chính bạn, từng câu một:</p>
-<div class="prompt" data-label="Bảo vệ thử: hỏi từng câu, chờ tôi trả lời"><pre>Dùng skill defense-prep, tổ chức buổi bảo vệ thử. Hỏi tôi từng câu một trong bộ câu hỏi phản biện vừa soạn, chờ tôi trả lời rồi mới nhận xét: câu trả lời đã đủ ý chính, lý do, bằng chứng và phần chốt chưa, dài hay ngắn, có chỗ nào nói quá điều dữ liệu cho phép không.</pre></div>
+<div class="prompt" data-nguon="them" data-label="Bảo vệ thử: hỏi từng câu, chờ tôi trả lời"><pre>Dùng skill defense-prep, tổ chức buổi bảo vệ thử. Hỏi tôi từng câu một trong bộ câu hỏi phản biện vừa soạn, chờ tôi trả lời rồi mới nhận xét: câu trả lời đã đủ ý chính, lý do, bằng chứng và phần chốt chưa, dài hay ngắn, có chỗ nào nói quá điều dữ liệu cho phép không.</pre></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Hội đồng có thể hỏi bạn đã dùng AI thế nào. Skill defense-prep có sẵn phần soạn tuyên bố sử dụng AI; nhờ Claude dùng nó để soạn cả tuyên bố lẫn câu trả lời ngắn, dựa trên quy định của trường hoặc tạp chí.</p></div>
 `
     },
@@ -551,7 +551,7 @@ Mỗi slide ghi rõ:
 
 <h3 id="b4-9-3">9.3. Thực hành: ghi quy trình thành file của riêng bạn</h3>
 <p>Quy trình trên là bản chung. Nhờ Claude viết lại theo đề tài và thói quen của bạn, lưu ngay trong dự án để lần sau mở ra là biết mình đang ở bước nào.</p>
-<div class="prompt" data-label="Viết file quy trình nghiên cứu cá nhân"><pre>Đọc CLAUDE.md, index.md, danh sách skill và agent trong dự án này. Viết cho tôi file "quy-trinh-nghien-cuu-ca-nhan.md" theo 12 bước: Đề tài, CLAUDE.md, Tài liệu, Skill phân tích, Ma trận tổng quan, Khoảng trống nghiên cứu, Phương pháp, Dữ liệu, Agent Team, Bản thảo, Phản biện, Bảo vệ.
+<div class="prompt" data-nguon="them" data-label="Viết file quy trình nghiên cứu cá nhân"><pre>Đọc CLAUDE.md, index.md, danh sách skill và agent trong dự án này. Viết cho tôi file "quy-trinh-nghien-cuu-ca-nhan.md" theo 12 bước: Đề tài, CLAUDE.md, Tài liệu, Skill phân tích, Ma trận tổng quan, Khoảng trống nghiên cứu, Phương pháp, Dữ liệu, Agent Team, Bản thảo, Phản biện, Bảo vệ.
 Mỗi bước ghi: việc cần làm, skill hoặc agent dùng, file đầu vào, file đầu ra nằm ở thư mục nào trong dự án, và tôi đang ở mức nào (xong / đang làm / chưa làm).
 Cập nhật index.md sau khi tạo file.</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>File <code>quy-trinh-nghien-cuu-ca-nhan.md</code> trong dự án, có 12 bước gắn với skill, agent và file thật của bạn. Đây là sản phẩm "Quy trình nghiên cứu cá nhân với AI Agent".</p></div>
@@ -585,7 +585,7 @@ Cập nhật index.md sau khi tạo file.</pre></div>
 <ol class="steps">
   <li><b>Mở Claude Code trên Claude Desktop.</b></li>
   <li><b>Gõ lệnh dưới đây</b> để mở phần đổi giao diện, rồi làm theo hướng dẫn hiện ra.
-<div class="prompt" data-label="Mở phần đổi giao diện Claude Code"><pre>/mod</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Mở phần đổi giao diện Claude Code"><pre>/mod</pre></div></li>
   <li><b>Tham khảo bộ giao diện có sẵn</b> nếu chưa biết chọn gì: <a href="https://github.com/andyluu93/claude-code-desktop-mods" target="_blank" rel="noopener">Bộ 30 giao diện có hình nền chuyển động</a>.</li>
 </ol>
 <div class="callout warn"><p class="callout-title">Lưu ý</p><p>Giao diện tải từ kho của người khác cũng là mã chạy trên máy bạn. Giữ thói quen của Buổi 2: đọc qua và nhờ Claude kiểm tra trước khi cài.</p></div>

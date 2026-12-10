@@ -125,7 +125,7 @@
 
 <h3 id="b1-1-6">1.6. Kiểm tra Git và Python (nếu cần)</h3>
 <p>Git giúp Claude tải bộ skill của khóa từ GitHub về máy. Python được dùng ở các buổi sau để đổi tệp sang Markdown và phân tích dữ liệu. Chưa có cũng không sao: nhờ chính Claude kiểm tra và hướng dẫn cài. Nhớ sửa loại máy của bạn trước khi gửi.</p>
-<div class="prompt" data-label="Kiểm tra và cài Git, Python"><pre>Hãy giúp tôi kiểm tra trên máy này đã có git và python chưa. Nếu thiếu, hãy hướng dẫn tôi cài từng cái một, từng bước, bằng tiếng Việt, cho người không rành kỹ thuật. Máy tôi dùng [macOS hoặc Windows, ghi đúng loại máy của bạn].</pre></div>
+<div class="prompt" data-nguon="them" data-label="Kiểm tra và cài Git, Python"><pre>Hãy giúp tôi kiểm tra trên máy này đã có git và python chưa. Nếu thiếu, hãy hướng dẫn tôi cài từng cái một, từng bước, bằng tiếng Việt, cho người không rành kỹ thuật. Máy tôi dùng [macOS hoặc Windows, ghi đúng loại máy của bạn].</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude báo phiên bản git và python đang có trên máy, hoặc hướng dẫn cài từng bước bằng tiếng Việt. Khi Claude đề nghị chạy lệnh kiểm tra hay cài đặt, đọc mô tả rồi bấm cho phép.</p></div>
 `
     },
@@ -167,7 +167,7 @@
 
 <h3 id="b1-2-3">2.3. Nhờ Claude giải thích CLAUDE.md</h3>
 <p>Bắt đầu bằng việc hỏi chính Claude để hiểu tệp này. Gõ vào ô chat của Claude Code:</p>
-<div class="prompt" data-label="Hiểu CLAUDE.md là gì"><pre>Tôi chưa biết claude.md là gì, bạn giải thích đơn giản và dễ hiểu cho tôi</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Hiểu CLAUDE.md là gì"><pre>Tôi chưa biết claude.md là gì, bạn giải thích đơn giản và dễ hiểu cho tôi</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude giải thích CLAUDE.md là tệp hướng dẫn được đọc ở đầu mỗi phiên, thường kèm ví dụ những gì nên ghi. Bước này chưa tạo tệp nào.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Tên chuẩn của tệp là <code>CLAUDE.md</code> (chữ in hoa). Bạn gõ chữ thường trong prompt, Claude vẫn hiểu đúng.</p></div>
 
@@ -179,7 +179,7 @@
   <li><b>Gửi và trả lời câu hỏi trắc nghiệm.</b> Claude hỏi lại vài câu, ví dụ ngôn ngữ viết, chuẩn trích dẫn, đề tài đã có chưa. Chọn đáp án hoặc gõ thêm ý của bạn.</li>
   <li><b>Đọc bản nháp rồi cho phép tạo tệp.</b> Claude trình bày nội dung dự kiến và xin phép tạo CLAUDE.md. Đọc lướt, thấy sai thì bảo sửa trước khi đồng ý.</li>
 </ol>
-<div class="prompt" data-label="Tạo CLAUDE.md bằng câu hỏi trắc nghiệm"><pre>Tôi tên là: [tên của bạn]
+<div class="prompt" data-nguon="lop" data-label="Tạo CLAUDE.md bằng câu hỏi trắc nghiệm"><pre>Tôi tên là: [tên của bạn]
 Tôi đang công tác ở: [đơn vị công tác]
 Công việc hằng ngày của tôi là: [mô tả công việc hằng ngày]
 Bạn hãy hỏi tôi 1 số câu hỏi cần thiết, dạng trắc nghiệm có gợi ý, để thiết lập file claude.md trong thư mục dự án hiện tại để phục vụ cho công việc của tôi</pre></div>
@@ -246,7 +246,7 @@ Bạn hãy hỏi tôi 1 số câu hỏi cần thiết, dạng trắc nghiệm c�
   <li><b>Xem đề xuất trước khi đồng ý.</b> Thiếu ngăn nào bạn cần, ví dụ thư mục cho bài báo đang viết song song, thì bảo Claude thêm.</li>
   <li><b>Cho phép tạo thư mục và tệp.</b> Claude sẽ xin phép vài lần: tạo thư mục, tạo <code>index.md</code>, sửa CLAUDE.md để ghi quy tắc cập nhật mục lục. Đọc mô tả rồi bấm cho phép.</li>
 </ol>
-<div class="prompt" data-label="Dựng cây thư mục và file index.md"><pre>Đọc lại file claude.md cho tôi, sau đó bạn đề xuất cây thư mục phù hợp với vị trí vai trò công việc cho tôi, tạo giúp tôi file index.md để AI tiện tìm kiếm thư mục, file sau này, nhớ quy định nguyên tắc khi có file mới, thư mục mới thì tự động cập nhật vào index cho tôi</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Dựng cây thư mục và file index.md"><pre>Đọc lại file claude.md cho tôi, sau đó bạn đề xuất cây thư mục phù hợp với vị trí vai trò công việc cho tôi, tạo giúp tôi file index.md để AI tiện tìm kiếm thư mục, file sau này, nhớ quy định nguyên tắc khi có file mới, thư mục mới thì tự động cập nhật vào index cho tôi</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Thư mục dự án có các thư mục con theo giai đoạn nghiên cứu, tệp <code>index.md</code> ở gốc liệt kê từng thư mục và công dụng, và CLAUDE.md có thêm quy tắc: khi có tệp, thư mục mới thì cập nhật <code>index.md</code>.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Muốn cây thư mục theo đúng loại sản phẩm, thêm một câu vào cuối prompt, ví dụ "Tôi đang viết luận văn thạc sĩ" hoặc "Tôi cần cây thư mục cho 2 bài báo đang viết song song". Bạn cũng có thể nhờ Claude đặt một tệp <code>README.md</code> ngắn trong mỗi thư mục để giải thích thư mục đó chứa gì.</p></div>
 `
@@ -260,7 +260,7 @@ Bạn hãy hỏi tôi 1 số câu hỏi cần thiết, dạng trắc nghiệm c�
 
 <h3 id="b1-4-1">4.1. Bổ sung nội dung vào CLAUDE.md</h3>
 <p>Nhớ ra một yêu cầu mới thì không cần tạo lại tệp từ đầu. Bảo Claude sửa đúng chỗ:</p>
-<div class="prompt" data-label="Bổ sung nội dung vào CLAUDE.md"><pre>Tôi muốn bạn sửa file claude.md, bổ sung [nội dung cần bổ sung]</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Bổ sung nội dung vào CLAUDE.md"><pre>Tôi muốn bạn sửa file claude.md, bổ sung [nội dung cần bổ sung]</pre></div>
 <p>Một số nội dung người làm nghiên cứu hay bổ sung:</p>
 <ul>
   <li>Tài liệu xuất bản (Word, PDF) dùng phông Times New Roman.</li>
@@ -274,13 +274,13 @@ Bạn hãy hỏi tôi 1 số câu hỏi cần thiết, dạng trắc nghiệm c�
 
 <h3 id="b1-4-2">4.2. Đổi tên thư mục cho dễ nhìn</h3>
 <p>Tên thư mục viết thường, nối bằng gạch ngang thì dễ cho máy nhưng nhìn hơi khó. Nếu muốn dễ đọc hơn, nhờ Claude đổi:</p>
-<div class="prompt" data-label="Đổi tên thư mục cho dễ nhìn"><pre>Tôi thấy cây thư mục chưa hợp lý, bạn đổi tên có viết hoa chữ cái đầu cho tôi</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Đổi tên thư mục cho dễ nhìn"><pre>Tôi thấy cây thư mục chưa hợp lý, bạn đổi tên có viết hoa chữ cái đầu cho tôi</pre></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Có thể thêm số thứ tự ở đầu tên để thư mục xếp theo đúng trình tự nghiên cứu, ví dụ <code>01-De-cuong</code>, <code>02-Tong-quan-tai-lieu</code>. Nên giữ tên không dấu, không dấu cách để tránh lỗi đường dẫn khi chuyển máy hay đưa lên mạng.</p></div>
 <div class="callout warn"><p class="callout-title">Lưu ý</p><p>Sau khi đổi tên, nhắc Claude cập nhật <code>index.md</code> và mọi chỗ trong CLAUDE.md có nhắc tên thư mục cũ. Nên đổi tên càng sớm càng tốt, lúc các thư mục còn trống.</p></div>
 
 <h3 id="b1-4-3">4.3. Mở thư mục để xem tận mắt</h3>
 <p>Nhờ Claude mở cửa sổ thư mục trên máy để bạn nhìn cây thư mục vừa tạo:</p>
-<div class="prompt" data-label="Mở thư mục vừa tạo"><pre>Bạn mở thư mục có cây thư mục bạn vừa tạo cho tôi</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Mở thư mục vừa tạo"><pre>Bạn mở thư mục có cây thư mục bạn vừa tạo cho tôi</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Một cửa sổ File Explorer (Windows) hoặc Finder (macOS) hiện ra, đúng thư mục dự án, với các thư mục con vừa tạo và hai tệp CLAUDE.md, <code>index.md</code>.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Thư mục có tên bắt đầu bằng dấu chấm như <code>.claude</code> thường bị ẩn. Muốn thấy: trên Windows chọn View -&gt; Show -&gt; Hidden items trong File Explorer; trên macOS bấm Cmd + Shift + . (dấu chấm) trong Finder.</p></div>
 `
@@ -357,13 +357,13 @@ Bạn hãy hỏi tôi 1 số câu hỏi cần thiết, dạng trắc nghiệm c�
   <li><b>Cho phép Claude tải và chép tệp.</b> Claude có thể xin phép chạy lệnh tải repo và tạo thư mục. Thường mất từ nửa phút đến vài phút.</li>
   <li><b>Đọc báo cáo của Claude.</b> Claude liệt kê các skill đã cài và nơi cài: <code>.claude/skills/</code> trong thư mục dự án.</li>
 </ol>
-<div class="prompt" data-label="Cài bộ skill của khóa"><pre>https://github.com/cesglobal-vn/ai-agent-for-research-hocvien
+<div class="prompt" data-nguon="lop" data-label="Cài bộ skill của khóa"><pre>https://github.com/cesglobal-vn/ai-agent-for-research-hocvien
 
 Đọc repo này cho tôi, trong repo có bộ skill, bạn cài đặt bộ skill vào thư mục này cho tôi, đúng chuẩn thư mục skill claude</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Trong thư mục dự án có <code>.claude/skills/</code> chứa 10 thư mục con. Mỗi thư mục mang tên một skill và có tệp <code>SKILL.md</code> bên trong.</p></div>
 <details class="acc"><summary>Nếu Claude cài thiếu hoặc sai chỗ</summary><div class="acc-body">
 <p>Gửi prompt chỉ rõ thư mục <code>bo-skill</code> và nơi cài:</p>
-<div class="prompt" data-label="Cài lại skill từ thư mục bo-skill"><pre>https://github.com/cesglobal-vn/ai-agent-for-research-hocvien/tree/main/bo-skill
+<div class="prompt" data-nguon="them" data-label="Cài lại skill từ thư mục bo-skill"><pre>https://github.com/cesglobal-vn/ai-agent-for-research-hocvien/tree/main/bo-skill
 
 đọc repo này, lấy toàn bộ skill trong thư mục bo-skill sau đó cài đặt vào thư mục .claude/skills/ của dự án hiện tại cho tôi.</pre></div>
 <p>Vẫn chưa được? Kiểm tra đường dẫn phải có dạng <code>.claude/skills/literature-review/SKILL.md</code>, không bị lồng thêm một tầng như <code>.claude/skills/bo-skill/literature-review/</code>. Cần thì báo trợ giảng.</p>
@@ -371,7 +371,7 @@ Bạn hãy hỏi tôi 1 số câu hỏi cần thiết, dạng trắc nghiệm c�
 
 <h3 id="b1-6-4">6.4. Kiểm tra Claude đã thấy bộ skill</h3>
 <p>Hỏi Claude để chắc chắn các skill đã được nhận:</p>
-<div class="prompt" data-label="Liệt kê skill đang có"><pre>Hãy liệt kê các skill bạn đang có và mô tả ngắn mỗi skill làm gì.</pre></div>
+<div class="prompt" data-nguon="them" data-label="Liệt kê skill đang có"><pre>Hãy liệt kê các skill bạn đang có và mô tả ngắn mỗi skill làm gì.</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude liệt kê đủ 10 skill của khóa: <code>literature-review</code>, <code>research-framework</code>, <code>methodology-design</code>, <code>data-analysis</code>, <code>academic-writing</code>, <code>citation-manager</code>, <code>critical-review</code>, <code>defense-prep</code>, <code>humanizer</code>, <code>watermarks-remover</code>, kèm mô tả ngắn. Claude có thể kể thêm vài skill có sẵn của ứng dụng, điều đó bình thường.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Chưa thấy đủ skill? Skill vừa cài có thể chưa được nạp vào phiên đang mở. Mở một phiên mới trong cùng thư mục dự án (hoặc đóng và mở lại Claude Desktop) rồi hỏi lại. Vẫn thiếu thì xem mục "Nếu Claude cài thiếu hoặc sai chỗ" ở trên.</p></div>
 `
@@ -389,13 +389,13 @@ Bạn hãy hỏi tôi 1 số câu hỏi cần thiết, dạng trắc nghiệm c�
   <li><b>Gửi prompt bên dưới</b> mà không giới thiệu gì thêm.</li>
   <li><b>So câu trả lời với CLAUDE.md.</b> Chỗ nào Claude trả lời sai hay thiếu chính là chỗ CLAUDE.md cần bổ sung.</li>
 </ol>
-<div class="prompt" data-label="Kiểm tra Claude nhớ bối cảnh ở phiên mới"><pre>Không cần tôi nhắc lại, bạn cho tôi biết: tôi là ai, đang làm đề tài gì, trích dẫn theo chuẩn nào, và sau này bảng dữ liệu khảo sát gốc của tôi sẽ được lưu vào thư mục nào?</pre></div>
+<div class="prompt" data-nguon="them" data-label="Kiểm tra Claude nhớ bối cảnh ở phiên mới"><pre>Không cần tôi nhắc lại, bạn cho tôi biết: tôi là ai, đang làm đề tài gì, trích dẫn theo chuẩn nào, và sau này bảng dữ liệu khảo sát gốc của tôi sẽ được lưu vào thư mục nào?</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude tự nói đúng vai trò của bạn, đề tài (hoặc <code>[CHỜ ĐIỀN]</code>), chuẩn APA 7, và chỉ đúng thư mục dữ liệu gốc (ví dụ <code>du-lieu/tho/</code>), dù trong phiên này bạn chưa giới thiệu gì.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Claude trả lời sai điều gì thì dùng prompt ở mục 4.1 để bổ sung vào CLAUDE.md, rồi mở phiên mới thử lại.</p></div>
 
 <h3 id="b1-7-2">7.2. Rà soát toàn bộ dự án</h3>
 <p>Nhờ Claude rà lại một lượt xem dự án đã đủ ba phần chính chưa:</p>
-<div class="prompt" data-label="Rà soát dự án đủ CLAUDE.md, thư mục, skill"><pre>Hãy kiểm tra dự án này đã có đủ CLAUDE.md, cây thư mục theo giai đoạn và bộ 10 skill chưa. Nếu thiếu gì, liệt kê ra cho tôi.</pre></div>
+<div class="prompt" data-nguon="them" data-label="Rà soát dự án đủ CLAUDE.md, thư mục, skill"><pre>Hãy kiểm tra dự án này đã có đủ CLAUDE.md, cây thư mục theo giai đoạn và bộ 10 skill chưa. Nếu thiếu gì, liệt kê ra cho tôi.</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude xác nhận dự án đủ CLAUDE.md, cây thư mục có <code>index.md</code> và 10 skill. Thiếu phần nào thì quay lại đúng Phần tương ứng để làm bù.</p></div>
 
 <h3 id="b1-7-3">7.3. Giao việc rõ ràng theo công thức 5 dòng</h3>
@@ -410,7 +410,7 @@ Bạn hãy hỏi tôi 1 số câu hỏi cần thiết, dạng trắc nghiệm c�
     <tr><td>5. Ràng buộc</td><td>Yêu cầu học thuật</td><td>Tiếng Việt học thuật, APA 7, không bịa nguồn</td></tr>
   </tbody>
 </table></div>
-<div class="prompt" data-label="Giao việc theo công thức 5 dòng"><pre>Giai đoạn: [khâu nghiên cứu, ví dụ tổng quan tài liệu]
+<div class="prompt" data-nguon="them" data-label="Giao việc theo công thức 5 dòng"><pre>Giai đoạn: [khâu nghiên cứu, ví dụ tổng quan tài liệu]
 Chủ đề: [đề tài hoặc các biến trọng tâm]
 Dữ liệu hiện có: [tệp nào, nằm ở thư mục nào]
 Kết quả mong muốn: [dạng đầu ra và thư mục lưu kết quả]
@@ -427,13 +427,13 @@ Ràng buộc: tiếng Việt học thuật, trích dẫn APA 7, không bịa ngu
 
 <h3 id="b1-8-1">8.1. Bài 1: Điền đề tài vào CLAUDE.md (khoảng 15 phút)</h3>
 <p>Nếu đã có đề tài, nhờ Claude điền vào:</p>
-<div class="prompt" data-label="Điền đề tài vào CLAUDE.md"><pre>Đề tài nghiên cứu của tôi là: [ghi 1-2 câu về đề tài]. Hãy cập nhật mục Đề tài trong CLAUDE.md cho tôi.</pre></div>
+<div class="prompt" data-nguon="them" data-label="Điền đề tài vào CLAUDE.md"><pre>Đề tài nghiên cứu của tôi là: [ghi 1-2 câu về đề tài]. Hãy cập nhật mục Đề tài trong CLAUDE.md cho tôi.</pre></div>
 <p>Nếu chưa có đề tài, cứ để <code>[CHỜ ĐIỀN]</code> và ghi tạm 2-3 hướng bạn đang quan tâm vào một tệp trong thư mục bản nháp, ví dụ <code>ban-nhap/y-tuong-de-tai.md</code>.</p>
 <p><b>Sản phẩm:</b> mục Đề tài trong CLAUDE.md đã điền, hoặc tệp ghi 2-3 hướng nghiên cứu bạn quan tâm.</p>
 
 <h3 id="b1-8-2">8.2. Bài 2: Làm quen bộ skill (khoảng 15 phút)</h3>
 <p>Mở 2-3 tệp <code>SKILL.md</code> bất kỳ trong <code>.claude/skills/</code> để xem một skill gồm những gì: phần khai báo <code>name</code>, <code>description</code> ở đầu và phần hướng dẫn phía dưới. Sau đó hỏi Claude:</p>
-<div class="prompt" data-label="Hỏi về skill literature-review"><pre>Skill literature-review dùng để làm gì, và khi nào tôi nên gọi nó?</pre></div>
+<div class="prompt" data-nguon="them" data-label="Hỏi về skill literature-review"><pre>Skill literature-review dùng để làm gì, và khi nào tôi nên gọi nó?</pre></div>
 <p><b>Sản phẩm:</b> 2-3 câu bạn tự viết, mô tả skill bạn thấy sẽ dùng nhiều nhất cho đề tài của mình.</p>
 
 <h3 id="b1-8-3">8.3. Bài 3: Chọn sẵn tài liệu cho Buổi 2 (khoảng 15 phút)</h3>

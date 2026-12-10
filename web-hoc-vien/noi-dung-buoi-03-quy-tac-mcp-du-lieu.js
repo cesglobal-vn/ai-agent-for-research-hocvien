@@ -82,11 +82,11 @@
 <ol class="steps">
   <li><b>Mở Claude Code trong thư mục dự án nghiên cứu.</b> Dùng đúng dự án đã có CLAUDE.md từ Buổi 1, vì bước 3 lấy thông tin từ file này.</li>
   <li><b>Hỏi Claude máy đã có file global chưa.</b> Máy mới cài thường chưa có.
-<div class="prompt" data-label="Kiểm tra máy đã có CLAUDE.md global chưa"><pre>Kiểm tra trên máy tôi có file claude.md global chưa</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Kiểm tra máy đã có CLAUDE.md global chưa"><pre>Kiểm tra trên máy tôi có file claude.md global chưa</pre></div></li>
   <li><b>Tạo file global từ CLAUDE.md của dự án.</b> Claude đọc file của dự án, lọc ra phần dùng chung, đề xuất nội dung và có thể hỏi lại bạn vài câu. Đọc kỹ đề xuất: phần riêng của đề tài (tên đề tài, giả thuyết) nên để lại ở file dự án.
-<div class="prompt" data-label="Tạo CLAUDE.md global"><pre>Nếu trong máy của tôi chưa có file claude.md global, bạn hãy lấy thông tin của file trong project này, sau đó đề xuất nội dung với tôi để tạo file global, có thể hỏi lại tôi một số câu hỏi để xác định yêu cầu trong file global</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Tạo CLAUDE.md global"><pre>Nếu trong máy của tôi chưa có file claude.md global, bạn hãy lấy thông tin của file trong project này, sau đó đề xuất nội dung với tôi để tạo file global, có thể hỏi lại tôi một số câu hỏi để xác định yêu cầu trong file global</pre></div></li>
   <li><b>Hỏi đường dẫn file global.</b> Ghi lại đường dẫn này. Muốn xem hay sửa tay, mở file bằng Notepad hoặc bất kỳ trình soạn thảo nào.
-<div class="prompt" data-label="Xem đường dẫn CLAUDE.md global"><pre>Bạn hãy cho tôi đường dẫn chứa file claude.md global</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Xem đường dẫn CLAUDE.md global"><pre>Bạn hãy cho tôi đường dẫn chứa file claude.md global</pre></div></li>
   <li><b>Mở phiên mới.</b> Đóng phiên hiện tại, mở phiên Claude Code mới để Claude nạp file global.</li>
 </ol>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Máy có file <code>C:\\Users\\[tên người dùng]\\.claude\\CLAUDE.md</code> chứa danh tính và nguyên tắc làm việc chung của bạn. CLAUDE.md của dự án vẫn giữ phần riêng của đề tài.</p></div>
@@ -110,7 +110,7 @@
 <p>Ba quy tắc dưới đây giảng viên dán nguyên văn trên lớp. Mỗi quy tắc khá dài nên được gập lại. Mở từng khối, bấm Sao chép, dán vào Claude Code, chờ Claude cập nhật xong rồi mới dán khối tiếp theo. Câu cuối mỗi prompt cho phép Claude viết gọn lại cho hợp với file bạn đang có.</p>
 <details class="acc"><summary>Quy tắc 1: Cấm xóa hàng loạt, cấm xóa thư mục</summary><div class="acc-body">
 <p>Chặn rủi ro lớn nhất: Claude tự "dọn" thư mục bằng một lệnh xóa hàng loạt và cuốn theo dữ liệu thật. Từ đây Claude chỉ xóa đúng file bạn gọi tên, việc gì đụng tới nhiều file phải dừng lại hỏi bạn trước.</p>
-<div class="prompt" data-label="Quy tắc cấm xóa hàng loạt"><pre>## NGUYÊN TẮC BẢO VỆ AN TOÀN FILE &amp; THƯ MỤC — CẤM XÓA HÀNG LOẠT VÀ CẤM XÓA FOLDER (ANTI-DELETION &amp; ZERO DATA DESTRUCTION MANDATE)
+<div class="prompt" data-nguon="lop" data-label="Quy tắc cấm xóa hàng loạt"><pre>## NGUYÊN TẮC BẢO VỆ AN TOÀN FILE &amp; THƯ MỤC — CẤM XÓA HÀNG LOẠT VÀ CẤM XÓA FOLDER (ANTI-DELETION &amp; ZERO DATA DESTRUCTION MANDATE)
 
 Đây là **NGUYÊN TẮC BẢO MẬT &amp; AN TOÀN DỮ LIỆU TUYỆT ĐỐI**:
 
@@ -131,7 +131,7 @@ Bổ sung quy định trên vào file claude.md global cho tôi, bạn có thể
 </div></details>
 <details class="acc"><summary>Quy tắc 2: Giữ một file, cất bản cũ vào _backup</summary><div class="acc-body">
 <p>Chặn hai rủi ro cùng lúc: thư mục đầy bản v1, v2, "bản cuối", "bản cuối thật" khiến bạn gửi nhầm bản cho thầy hướng dẫn; và bản cũ bị xóa mất khi cần đối chiếu. Bản cũ luôn còn trong <code>_backup/</code>, khôi phục được bất cứ lúc nào.</p>
-<div class="prompt" data-label="Quy tắc giữ 1 file, cất bản cũ vào _backup"><pre>## QUY TẮC DUY TRÌ FILE DUY NHẤT &amp; TỰ ĐỘNG LƯU TRỮ VÀO THƯ MỤC _BACKUP (SINGLE ACTIVE FILE &amp; AUTO-ARCHIVE MANDATE)
+<div class="prompt" data-nguon="lop" data-label="Quy tắc giữ 1 file, cất bản cũ vào _backup"><pre>## QUY TẮC DUY TRÌ FILE DUY NHẤT &amp; TỰ ĐỘNG LƯU TRỮ VÀO THƯ MỤC _BACKUP (SINGLE ACTIVE FILE &amp; AUTO-ARCHIVE MANDATE)
 
 Để đảm bảo cây thư mục làm việc luôn ngăn nắp, trực quan, không gây rối mắt và tránh nhầm lẫn phiên bản:
 
@@ -157,7 +157,7 @@ Bổ sung quy định trên vào file claude.md global, bạn check file hiện 
 </div></details>
 <details class="acc"><summary>Quy tắc 3: Đánh số thứ tự cho file mới</summary><div class="acc-body">
 <p>Chặn tình trạng tên file đặt tùy hứng, trùng tên rồi ghi đè lên nhau, hoặc không biết file nào làm trước file nào. Số thứ tự đầu tên file cho bạn thấy ngay trình tự công việc khi mở thư mục.</p>
-<div class="prompt" data-label="Quy tắc đánh số thứ tự file mới"><pre>QUY TẮC TỰ ĐỘNG KIỂM TRA THƯ MỤC &amp; ĐÁNH SỐ THỨ TỰ CHO FILE MỚI (SEQUENTIAL FILE AUTO-NUMBERING)
+<div class="prompt" data-nguon="lop" data-label="Quy tắc đánh số thứ tự file mới"><pre>QUY TẮC TỰ ĐỘNG KIỂM TRA THƯ MỤC &amp; ĐÁNH SỐ THỨ TỰ CHO FILE MỚI (SEQUENTIAL FILE AUTO-NUMBERING)
 
 - Trước khi sinh bất kỳ file tài liệu/báo cáo/script mới nào trong thư mục:
   - BẮT BUỘC phải kiểm tra danh sách file hiện có trong thư mục để xác định số thứ tự tiếp theo (01_..., 02_..., 03_... hoặc theo định dạng đang áp dụng).
@@ -171,13 +171,13 @@ Bổ sung quy định trên vào file claude.md global, bạn check file hiện 
 <ol class="steps">
   <li><b>Mở phiên Claude Code mới.</b> Quy tắc vừa thêm chỉ có tác dụng từ phiên mới.</li>
   <li><b>Nhờ Claude tạo một file mà không nhắc gì tới số thứ tự.</b> Đây là cách thử xem quy tắc đánh số đã "ngấm" chưa.
-<div class="prompt" data-label="Thử quy tắc đánh số file"><pre>Hãy tạo giúp tôi 1 file ghi chú tóm tắt 3 mục tiêu nghiên cứu của luận án vào thư mục hiện tại.</pre></div></li>
+<div class="prompt" data-nguon="them" data-label="Thử quy tắc đánh số file"><pre>Hãy tạo giúp tôi 1 file ghi chú tóm tắt 3 mục tiêu nghiên cứu của luận án vào thư mục hiện tại.</pre></div></li>
 </ol>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude tự xem thư mục rồi đặt tên kiểu <code>01_muc-tieu-nghien-cuu.md</code> (hoặc số kế tiếp nếu thư mục đã có file đánh số), dù bạn không hề nhắc tới số thứ tự. Nếu file không có số, kiểm tra lại file global và nhớ mở phiên mới.</p></div>
 
 <h3 id="b3-2-4">2.4. Tùy chọn: thêm quy tắc nghiên cứu khác</h3>
 <p>Bài giảng gợi ý thêm vài quy tắc nên có ở máy của nhà nghiên cứu: kỷ luật chống bịa số liệu, phông chữ chuẩn cho tài liệu xuất ra và cách trình bày bảng biểu. Nếu file global của bạn chưa có, thêm bằng prompt dưới, rồi mở phiên mới.</p>
-<div class="prompt" data-label="Thêm quy tắc chống bịa số và thể thức văn bản"><pre>Bổ sung vào file CLAUDE.md global 3 quy tắc nghiên cứu sau. Kiểm tra file hiện tại trước, không ghi trùng những gì đã có:
+<div class="prompt" data-nguon="them" data-label="Thêm quy tắc chống bịa số và thể thức văn bản"><pre>Bổ sung vào file CLAUDE.md global 3 quy tắc nghiên cứu sau. Kiểm tra file hiện tại trước, không ghi trùng những gì đã có:
 1. Chống bịa số liệu: mọi số liệu thống kê (Mean, SD, Cronbach's Alpha, hệ số Beta, p-value, R²) phải lấy chính xác từ file dữ liệu hoặc kết quả đã chạy. Nếu chưa có số liệu, ghi rõ [Chờ bổ sung], không tự suy diễn con số.
 2. Thể thức văn bản: mọi tài liệu Word, PDF, Excel xuất ra dùng phông chữ Times New Roman, trình bày theo chuẩn APA 7.
 3. Bảng biểu: cột STT tách riêng và căn giữa, cột số căn phải, cột chữ đủ rộng và tự xuống dòng, không để chữ bị dồn hay đè dòng.</pre></div>
@@ -195,7 +195,7 @@ Bổ sung quy định trên vào file claude.md global, bạn check file hiện 
 
 <h3 id="b3-3-2">3.2. Thao tác: đặt mức autocompact 750k</h3>
 <p>Trên lớp, giảng viên đặt một mức cố định là 750 nghìn token: hội thoại chạm mức này thì Claude Code tự tóm tắt, áp dụng chung cho mọi phiên và mọi model. Claude sẽ tự tìm và sửa file cài đặt của Claude Code trên máy.</p>
-<div class="prompt" data-label="Đặt mức autocompact 750k"><pre>Bạn điều chỉnh giúp tôi, set autocompact mức 750k cho tất cả các session và tất cả các model</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Đặt mức autocompact 750k"><pre>Bạn điều chỉnh giúp tôi, set autocompact mức 750k cho tất cả các session và tất cả các model</pre></div>
 <div class="callout warn"><p class="callout-title">Lưu ý</p><p>Mức 750k chỉ có ý nghĩa khi model bạn dùng có cửa sổ ngữ cảnh lớn hơn con số đó. Đọc kỹ câu Claude báo lại: đã sửa file cài đặt nào, áp dụng cho những model nào. Cài đặt mới có tác dụng từ phiên sau.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Bạn cũng có thể chủ động gõ <code>/compact</code> để Claude tóm tắt hội thoại khi chuyển sang việc khác. Còn khi chuyển sang một đề tài khác hẳn, mở phiên mới là gọn nhất.</p></div>
 
@@ -215,17 +215,17 @@ Bổ sung quy định trên vào file claude.md global, bạn check file hiện 
 <h3 id="b3-3-4">3.4. Thao tác: cài MarkItDown và dặn Claude luôn dùng</h3>
 <ol class="steps">
   <li><b>Nhờ Claude đọc repo và cài MarkItDown.</b> Claude đọc hướng dẫn trong repo rồi chạy lệnh cài (cần Python trên máy). Khi Claude xin phép chạy lệnh, đọc qua rồi cho phép.
-<div class="prompt" data-label="Cài MarkItDown"><pre>https://github.com/microsoft/markitdown
+<div class="prompt" data-nguon="lop" data-label="Cài MarkItDown"><pre>https://github.com/microsoft/markitdown
 
 Đọc repo này và cài đặt giúp tôi</pre></div></li>
   <li><b>Cài bản dòng lệnh và dặn Claude luôn đổi file sang Markdown.</b> "Ghi nhớ" ở đây là Claude ghi quy tắc này lại để các phiên sau tự làm. Muốn chắc, hỏi Claude đã ghi vào file nào (thường là CLAUDE.md global).
-<div class="prompt" data-label="Luôn đổi file sang markdown trước khi đọc"><pre>Đọc lại repo trên và cài cli theo hướng dẫn, và ghi nhớ giúp tôi
+<div class="prompt" data-nguon="lop" data-label="Luôn đổi file sang markdown trước khi đọc"><pre>Đọc lại repo trên và cài cli theo hướng dẫn, và ghi nhớ giúp tôi
 
 Sau này tôi gửi bất cứ file gì cho bạn như pdf, word, ppt, excel, html,... thì bạn dùng markitdown để convert file thành md trước khi bạn đọc và xử lý dữ liệu cho tôi</pre></div></li>
   <li><b>Thêm ngoại lệ cho file có công thức, bảng biểu.</b>
-<div class="prompt" data-label="File có công thức, bảng biểu thì đổi sang HTML"><pre>Đối với file pdf, word, ... có hàm công thức tính, bảng biểu thì bạn convert sang html trước rồi mới đọc và xử lý</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="File có công thức, bảng biểu thì đổi sang HTML"><pre>Đối với file pdf, word, ... có hàm công thức tính, bảng biểu thì bạn convert sang html trước rồi mới đọc và xử lý</pre></div></li>
   <li><b>Thử trên một bài báo.</b> Tải một bài báo mẫu bên dưới (hoặc dùng bài báo của bạn), chép vào <code>du-lieu/</code>, thay <code>[tên file]</code> rồi gửi.
-<div class="prompt" data-label="Thử MarkItDown trên một bài báo"><pre>Hãy kiểm tra xem công cụ markitdown đã sẵn sàng chưa. Sau đó dùng markitdown chuyển file [tên file .docx hoặc .pdf] trong thư mục du-lieu/ thành file markdown, lưu cùng thư mục, đặt tên theo quy tắc đánh số thứ tự.
+<div class="prompt" data-nguon="them" data-label="Thử MarkItDown trên một bài báo"><pre>Hãy kiểm tra xem công cụ markitdown đã sẵn sàng chưa. Sau đó dùng markitdown chuyển file [tên file .docx hoặc .pdf] trong thư mục du-lieu/ thành file markdown, lưu cùng thư mục, đặt tên theo quy tắc đánh số thứ tự.
 Chuyển xong, hãy đọc file markdown đó và tóm tắt:
 1. Mục tiêu chính của tài liệu.
 2. Phương pháp nghiên cứu được đề cập.
@@ -269,15 +269,15 @@ Chuyển xong, hãy đọc file markdown đó và tóm tắt:
 <ol class="steps">
   <li><b>Cài Notion và đăng nhập.</b> Dùng tài khoản Notion bạn định lưu việc nghiên cứu. <a href="https://www.notion.com/desktop" target="_blank" rel="noopener">Tải Notion cho máy tính</a>.</li>
   <li><b>Hỏi Claude đã nối được Notion chưa.</b> Nếu chưa, Claude sẽ hướng dẫn bạn thêm kết nối Notion. Khi Notion mở trang đăng nhập hay hỏi quyền, bạn tự thao tác trên trang đó.
-<div class="prompt" data-label="Kiểm tra kết nối Notion"><pre>Bạn có kết nối connector hoặc MCP với Notion của tôi không</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Kiểm tra kết nối Notion"><pre>Bạn có kết nối connector hoặc MCP với Notion của tôi không</pre></div></li>
   <li><b>Dựng workspace theo hướng dẫn của Notion.</b> Đường link trong prompt là trang hướng dẫn Notion viết sẵn cho AI agent. Claude đọc trang đó, hỏi bạn chọn cách dựng, rồi tạo trang hướng dẫn và cơ sở dữ liệu trong Notion theo CLAUDE.md của bạn.
-<div class="prompt" data-label="Dựng workspace Notion theo hướng dẫn"><pre>https://developers.notion.com/prompts/setup.md
+<div class="prompt" data-nguon="lop" data-label="Dựng workspace Notion theo hướng dẫn"><pre>https://developers.notion.com/prompts/setup.md
 
 Đọc nội dung trong link sau đó set up workspace để hỗ trợ tôi trong công việc nghiên cứu và công việc hằng ngày theo claude.md của tôi</pre></div></li>
   <li><b>Sắp xếp workspace cho khoa học.</b> Yêu cầu Claude dựng các bảng, lịch, dự án theo thứ tự rõ ràng để sau này AI tìm lại dễ.
-<div class="prompt" data-label="Sắp xếp workspace Notion khoa học"><pre>Bạn set up workspace giúp tôi gồm table, lịch công việc, dự án nghiên cứu, công việc hằng ngày,.... trong workspace cho tôi, sao cho công việc và dữ liệu được sắp xếp 1 cách khoa học, thứ tự và có hệ thống để AI dễ dàng tìm kiếm sau này</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Sắp xếp workspace Notion khoa học"><pre>Bạn set up workspace giúp tôi gồm table, lịch công việc, dự án nghiên cứu, công việc hằng ngày,.... trong workspace cho tôi, sao cho công việc và dữ liệu được sắp xếp 1 cách khoa học, thứ tự và có hệ thống để AI dễ dàng tìm kiếm sau này</pre></div></li>
   <li><b>Dặn Claude tự lưu công việc vào Notion.</b> Quy tắc này ghi vào CLAUDE.md global nên áp dụng cho mọi dự án. Ghi xong, mở phiên mới.
-<div class="prompt" data-label="Tự lưu công việc vào Notion"><pre>Ghi vào claude.md global giúp tôi, khi tôi và bạn cùng làm việc và trao đổi, thì công việc, dữ kiện, việc hoàn thành,... sẽ được tự động lưu vào Notion</pre></div></li>
+<div class="prompt" data-nguon="lop" data-label="Tự lưu công việc vào Notion"><pre>Ghi vào claude.md global giúp tôi, khi tôi và bạn cùng làm việc và trao đổi, thì công việc, dữ kiện, việc hoàn thành,... sẽ được tự động lưu vào Notion</pre></div></li>
 </ol>
 <div class="callout warn"><p class="callout-title">Lưu ý</p><p>Tùy phiên bản trang hướng dẫn của Notion, Claude có thể đề nghị thêm các việc có tác dụng lâu dài, ví dụ tạo lịch chạy định kỳ hoặc nhờ bạn dán một đoạn chỉ dẫn vào phần cài đặt của Claude. Đọc kỹ từng đề nghị, chỉ đồng ý khi bạn hiểu nó làm gì.</p></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Notion có khu vực làm việc riêng cho nghiên cứu: bảng dự án, công việc hằng ngày, lịch... CLAUDE.md global có thêm quy tắc tự lưu công việc vào Notion. Thử ở phiên mới: cuối buổi làm việc, nhờ Claude tóm tắt việc vừa làm và mở Notion xem đã có trang mới chưa.</p></div>
@@ -315,7 +315,7 @@ Chuyển xong, hãy đọc file markdown đó và tóm tắt:
   <li><b>Chép file dữ liệu vào dự án.</b> Tải <code>khao-sat-doi-moi-dnnvv.csv</code> ở trên, chép vào thư mục <code>du-lieu/</code> của dự án.</li>
   <li><b>Mở phiên Claude Code mới trong thư mục dự án.</b> Phiên mới nạp đủ quy tắc global vừa lập. Từ bước này đến hết Phần 9, làm liền trong phiên này.</li>
   <li><b>Cho Claude đọc file và phân loại biến.</b>
-<div class="prompt" data-label="Đọc file CSV và phân loại biến"><pre>Hãy đọc file khao-sat-doi-moi-dnnvv.csv:
+<div class="prompt" data-nguon="lop" data-label="Đọc file CSV và phân loại biến"><pre>Hãy đọc file khao-sat-doi-moi-dnnvv.csv:
 1. In ra 5 dòng đầu tiên của dữ liệu.
 2. Cho biết tổng số dòng (quan sát) và tổng số cột.
 3. Liệt kê tên tất cả các cột và phân loại rạch ròi: Đâu là biến định danh/nhân khẩu học, đâu là các item thang đo Likert (thuộc khái niệm nào).
@@ -335,7 +335,7 @@ Trình bày câu trả lời bằng bảng rõ ràng, tiếng Việt chuẩn m�
 <div class="callout analogy"><p class="callout-title">Ví von dễ hiểu</p><p>Làm sạch dữ liệu giống nhặt sạn trước khi nấu cơm. Bỏ qua bước này thì món ăn trông vẫn đẹp, nhưng ai ăn phải hạt sạn sẽ mất niềm tin vào cả nồi. Và người nấu cẩn thận luôn ghi lại đã nhặt ra bao nhiêu hạt, vì lý do gì.</p></div>
 
 <h3 id="b3-5-4">5.4. Thao tác: tìm lỗi và làm sạch theo listwise</h3>
-<div class="prompt" data-label="Tìm lỗi và làm sạch listwise"><pre>Trên file dữ liệu khao-sat-doi-moi-dnnvv.csv, hãy thực hiện quy trình kiểm tra chất lượng dữ liệu:
+<div class="prompt" data-nguon="lop" data-label="Tìm lỗi và làm sạch listwise"><pre>Trên file dữ liệu khao-sat-doi-moi-dnnvv.csv, hãy thực hiện quy trình kiểm tra chất lượng dữ liệu:
 1. Đếm số ô trống (missing) trên từng cột và cho biết mã phiếu vi phạm.
 2. Quét các giá trị ngoài khoảng thang đo Likert [1, 5] ở tất cả 12 item, chỉ rõ mã phiếu (ID), tên cột và giá trị sai lệch.
 3. Kiểm tra các nhãn không nhất quán ở biến định danh hoặc dòng trùng lặp hoàn toàn.
@@ -345,7 +345,7 @@ Trình bày bằng các bảng đối soát chi tiết.</pre></div>
 
 <h3 id="b3-5-5">5.5. Thao tác: lưu bộ dữ liệu sạch kèm từ điển biến</h3>
 <p>Kết quả làm sạch mới nằm trong hội thoại. Bước này lưu nó thành file để dùng lại và để người khác kiểm tra được. <b>Từ điển biến</b> (codebook) là bảng giải thích từng cột: tên, ý nghĩa, giá trị hợp lệ, thuộc khái niệm nào. Hội đồng hay người phản biện đọc từ điển biến là hiểu dữ liệu của bạn mà không cần hỏi lại.</p>
-<div class="prompt" data-label="Lưu dữ liệu sạch và từ điển biến"><pre>Từ kết quả làm sạch ở trên, hãy lưu bộ dữ liệu sạch (302 quan sát) thành một file CSV mới trong thư mục du-lieu/, đặt tên theo quy tắc đánh số thứ tự. Giữ nguyên file gốc khao-sat-doi-moi-dnnvv.csv, không sửa, không xóa.
+<div class="prompt" data-nguon="them" data-label="Lưu dữ liệu sạch và từ điển biến"><pre>Từ kết quả làm sạch ở trên, hãy lưu bộ dữ liệu sạch (302 quan sát) thành một file CSV mới trong thư mục du-lieu/, đặt tên theo quy tắc đánh số thứ tự. Giữ nguyên file gốc khao-sat-doi-moi-dnnvv.csv, không sửa, không xóa.
 Sau đó tạo file từ điển biến (codebook) dạng markdown trong cùng thư mục, gồm:
 1. Bảng mô tả từng cột: tên cột, ý nghĩa, loại biến (định danh, nhân khẩu học, item Likert), các giá trị hợp lệ, thuộc khái niệm nào.
 2. Ghi chú quy trình làm sạch: số phiếu bị loại theo từng lý do, mã các phiếu bị loại, số quan sát còn lại.</pre></div>
@@ -366,7 +366,7 @@ Sau đó tạo file từ điển biến (codebook) dạng markdown trong cùng t
 </ul>
 
 <h3 id="b3-6-2">6.2. Thao tác: bảng nhân khẩu học và Mean/SD</h3>
-<div class="prompt" data-label="Bảng nhân khẩu học và Mean/SD"><pre>Dựa trên bộ dữ liệu đã làm sạch (302 quan sát sạch):
+<div class="prompt" data-nguon="lop" data-label="Bảng nhân khẩu học và Mean/SD"><pre>Dựa trên bộ dữ liệu đã làm sạch (302 quan sát sạch):
 1. Lập bảng thống kê mô tả đặc điểm mẫu nghiên cứu (nhân khẩu học): Giới tính, Nhóm tuổi, Kinh nghiệm công tác, Quy mô doanh nghiệp, Ngành nghề. Mỗi biến nêu rõ Số lượng (Tần số N) và Tỷ lệ phần trăm (%).
 2. Tính giá trị Trung bình (Mean) và Độ lệch chuẩn (Standard Deviation - SD) cho từng item từ DL1 đến IP4, đồng thời tính điểm trung bình đại diện cho 3 thang đo tổng hợp (DL, KS, IP).
 Trình bày chuẩn bảng APA 7, phông Times New Roman, các số thập phân lấy 2 chữ số sau dấu phẩy.</pre></div>
@@ -387,7 +387,7 @@ Trình bày chuẩn bảng APA 7, phông Times New Roman, các số thập phân
 <h3 id="b3-6-4">6.4. Thao tác: tính Alpha và viết đoạn diễn giải</h3>
 <ol class="steps">
   <li><b>Tính Cronbach's Alpha cho 3 thang đo.</b>
-<div class="prompt" data-label="Tính Cronbach's Alpha 3 thang đo"><pre>Trên bộ dữ liệu 302 quan sát đã làm sạch, hãy tính toán kiểm định độ tin cậy thang đo Cronbach's Alpha cho 3 khái niệm:
+<div class="prompt" data-nguon="lop" data-label="Tính Cronbach's Alpha 3 thang đo"><pre>Trên bộ dữ liệu 302 quan sát đã làm sạch, hãy tính toán kiểm định độ tin cậy thang đo Cronbach's Alpha cho 3 khái niệm:
 1. Thang đo Lãnh đạo số (DL): Gồm DL1, DL2, DL3, DL4.
 2. Thang đo Chia sẻ tri thức (KS): Gồm KS1, KS2, KS3, KS4.
 3. Thang đo Hiệu quả đổi mới (IP): Gồm IP1, IP2, IP3, IP4.
@@ -397,7 +397,7 @@ Với mỗi thang đo, hãy báo cáo:
 - Bảng chi tiết từng item: Trung bình thang nếu loại item, Phương sai thang nếu loại item, Tương quan biến - tổng hiệu chỉnh (Corrected Item-Total Correlation), và Cronbach's Alpha nếu loại item (Alpha if item deleted).
 - Đưa ra nhận xét đánh giá độ tin cậy theo ngưỡng chuẩn học thuật (ngưỡng 0.70 và tương quan biến tổng 0.30).</pre></div></li>
   <li><b>Nhờ Claude viết đoạn diễn giải để đưa vào luận án.</b>
-<div class="prompt" data-label="Diễn giải kết quả Alpha cho hội đồng"><pre>Dựa trên kết quả Cronbach's Alpha ở trên, hãy viết một đoạn văn giải thích học thuật ngắn gọn (khoảng 150-200 từ) để đưa vào Luận án hoặc thuyết trình trước Hội đồng:
+<div class="prompt" data-nguon="lop" data-label="Diễn giải kết quả Alpha cho hội đồng"><pre>Dựa trên kết quả Cronbach's Alpha ở trên, hãy viết một đoạn văn giải thích học thuật ngắn gọn (khoảng 150-200 từ) để đưa vào Luận án hoặc thuyết trình trước Hội đồng:
 - Khẳng định tính nhất quán nội tại của cả 3 thang đo.
 - Giải thích vì sao không cần loại bỏ bất kỳ item nào.
 - Kết luận về tính sẵn sàng của dữ liệu để tiến hành phân tích hồi quy và kiểm định giả thuyết tiếp theo.
@@ -438,7 +438,7 @@ Văn phong khách quan, chuẩn mực học thuật.</pre></div></li>
 </table></div>
 
 <h3 id="b3-7-3">7.3. Thao tác: hồi quy đơn DL -&gt; IP</h3>
-<div class="prompt" data-label="Hồi quy tuyến tính đơn DL -&gt; IP"><pre>1. Tính biến đại diện (Composite variable) cho mỗi khái niệm bằng giá trị trung bình cộng của 4 item tương ứng:
+<div class="prompt" data-nguon="lop" data-label="Hồi quy tuyến tính đơn DL -&gt; IP"><pre>1. Tính biến đại diện (Composite variable) cho mỗi khái niệm bằng giá trị trung bình cộng của 4 item tương ứng:
    - DL = Mean(DL1, DL2, DL3, DL4)
    - KS = Mean(KS1, KS2, KS3, KS4)
    - IP = Mean(IP1, IP2, IP3, IP4)
@@ -447,7 +447,7 @@ Văn phong khách quan, chuẩn mực học thuật.</pre></div></li>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>B ≈ 0.52 (SE ≈ 0.05), Beta chuẩn hóa ≈ 0.50, t ≈ 9.9, p &lt; 0.001, R² ≈ 0.25. Nghĩa là trong mẫu này, Lãnh đạo số giải thích được khoảng 25% sự khác biệt về Hiệu quả đổi mới giữa các người trả lời.</p></div>
 
 <h3 id="b3-7-4">7.4. Thao tác: kiểm định trung gian Bootstrap 95%</h3>
-<div class="prompt" data-label="Kiểm định trung gian Bootstrap 95%"><pre>Thực hiện quy trình kiểm định vai trò trung gian của Chia sẻ tri thức (KS) trong mối quan hệ giữa Lãnh đạo số (DL) và Hiệu quả đổi mới (IP) theo phương pháp Bootstrap 95% (Preacher &amp; Hayes):
+<div class="prompt" data-nguon="lop" data-label="Kiểm định trung gian Bootstrap 95%"><pre>Thực hiện quy trình kiểm định vai trò trung gian của Chia sẻ tri thức (KS) trong mối quan hệ giữa Lãnh đạo số (DL) và Hiệu quả đổi mới (IP) theo phương pháp Bootstrap 95% (Preacher &amp; Hayes):
 1. Phương trình đường a: Hồi quy KS theo DL.
 2. Phương trình đường b và c': Hồi quy IP đồng thời theo cả DL và KS.
 3. So sánh Tổng tác động c với Tác động trực tiếp c'.
@@ -468,7 +468,7 @@ Lập bảng tổng hợp mô hình trung gian chuẩn APA.</pre></div>
     <tr><td>Lãnh đạo số làm tăng hiệu quả đổi mới</td><td>Nhóm có điểm lãnh đạo số cao hơn có xu hướng báo cáo hiệu quả đổi mới cao hơn</td></tr>
   </tbody>
 </table></div>
-<div class="prompt" data-label="Viết thảo luận kết quả có hedging"><pre>Dựa trên kết quả hồi quy và kiểm định trung gian ở trên, hãy viết một đoạn thảo luận kết quả nghiên cứu (khoảng 300 từ) áp dụng kỹ thuật Hedging chuẩn học thuật:
+<div class="prompt" data-nguon="lop" data-label="Viết thảo luận kết quả có hedging"><pre>Dựa trên kết quả hồi quy và kiểm định trung gian ở trên, hãy viết một đoạn thảo luận kết quả nghiên cứu (khoảng 300 từ) áp dụng kỹ thuật Hedging chuẩn học thuật:
 - Nêu rõ mối liên hệ thuận giữa DL, KS và IP.
 - Giải thích ý nghĩa của vai trò trung gian một phần của KS trong bối cảnh DNNVV.
 - Nhắc lại rõ ràng tính chất của dữ liệu cắt ngang, từ chối khẳng định quan hệ nhân quả tuyệt đối, và diễn đạt bằng các thuật ngữ cẩn trọng: "cho thấy", "có mối liên hệ thuận", "ủng hộ giả thuyết".</pre></div>
@@ -501,20 +501,20 @@ Lập bảng tổng hợp mô hình trung gian chuẩn APA.</pre></div>
 <p>Các prompt dưới dùng tên file <code>03_bao-cao-phan-tich-du-lieu.md</code>. Theo quy tắc đánh số, số đầu tên file của bạn có thể khác tùy thư mục đang có bao nhiêu file. Nếu Claude đặt tên khác, sửa tên file trong các prompt sau cho khớp.</p>
 <ol class="steps">
   <li><b>Đổ toàn bộ kết quả vào báo cáo 8 phần.</b>
-<div class="prompt" data-label="Lập báo cáo phân tích 8 phần"><pre>Dựa trên toàn bộ kết quả đã phân tích ở các bước trước (Làm sạch 302 mẫu, Nhân khẩu học, Mean/SD, Cronbach's Alpha, Hồi quy, Bootstrap trung gian):
+<div class="prompt" data-nguon="lop" data-label="Lập báo cáo phân tích 8 phần"><pre>Dựa trên toàn bộ kết quả đã phân tích ở các bước trước (Làm sạch 302 mẫu, Nhân khẩu học, Mean/SD, Cronbach's Alpha, Hồi quy, Bootstrap trung gian):
 Hãy tổng hợp và lập một Báo cáo Kết quả Phân tích Dữ liệu hoàn chỉnh theo đúng cấu trúc 8 phần học thuật chuẩn mực.
 Yêu cầu:
 - Tên file lưu tại thư mục hiện tại theo đúng Super Rule đánh số thứ tự tuần tự: 03_bao-cao-phan-tich-du-lieu.md.
 - Toàn bộ các bảng số liệu phải được điền số thật, chính xác 100% từ kết quả đã chạy.
 - Văn phong học thuật, khách quan, áp dụng triệt để kỹ thuật Hedging.</pre></div></li>
   <li><b>Viết lại phần Hạn chế cho trung thực và thuyết phục.</b> Báo cáo không có phần hạn chế là báo cáo thiếu trung thực. Hội đồng đánh giá cao tác giả tự chỉ ra điểm yếu trong thiết kế của mình.
-<div class="prompt" data-label="Viết phần hạn chế nghiên cứu"><pre>Hãy viết lại Phần 7 (Hạn chế của nghiên cứu) trong báo cáo 03_bao-cao-phan-tich-du-lieu.md một cách sâu sắc và trung thực, tập trung vào 3 hạn chế kinh điển:
+<div class="prompt" data-nguon="lop" data-label="Viết phần hạn chế nghiên cứu"><pre>Hãy viết lại Phần 7 (Hạn chế của nghiên cứu) trong báo cáo 03_bao-cao-phan-tich-du-lieu.md một cách sâu sắc và trung thực, tập trung vào 3 hạn chế kinh điển:
 1. Thiết kế dữ liệu cắt ngang (Cross-sectional design): Chỉ phản ánh tại một thời điểm, chưa theo dõi được sự thay đổi theo thời gian (Longitudinal).
 2. Phương pháp chọn mẫu thuận tiện (Convenience sampling): Hạn chế khả năng khái quát hóa toàn bộ nền kinh tế.
 3. Sai lệch do tự báo cáo (Self-report bias &amp; Common Method Bias): Người trả lời tự chấm điểm có thể có xu hướng đánh giá tích cực hơn thực tế.
 Với mỗi hạn chế, nêu rõ tác động của nó tới phạm vi áp dụng kết quả và đề xuất giải pháp cho các nghiên cứu tiếp theo.</pre></div></li>
   <li><b>Rà các câu nói quá.</b> Quy trình <code>kiem-tra-hedging</code> trong skill <code>academic-writing</code> làm đúng việc này.
-<div class="prompt" data-label="Rà câu chữ nói quá trong báo cáo"><pre>Hãy rà soát toàn bộ văn bản trong file 03_bao-cao-phan-tich-du-lieu.md và chỉ ra tất cả những câu có dấu hiệu phóng đại (Overclaiming / Hyping), ví dụ dùng các từ: "chứng minh", "khẳng định chắc chắn", "gây ra", "tạo nên".
+<div class="prompt" data-nguon="lop" data-label="Rà câu chữ nói quá trong báo cáo"><pre>Hãy rà soát toàn bộ văn bản trong file 03_bao-cao-phan-tich-du-lieu.md và chỉ ra tất cả những câu có dấu hiệu phóng đại (Overclaiming / Hyping), ví dụ dùng các từ: "chứng minh", "khẳng định chắc chắn", "gây ra", "tạo nên".
 Sau đó, hãy đề xuất câu viết lại thay thế áp dụng phong cách Hedging thận trọng của giới nghiên cứu quốc tế.</pre></div></li>
 </ol>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>File báo cáo <code>.md</code> đủ 8 phần, các bảng điền số thật trùng với kết quả đã chạy ở Phần 5-7. Phần 7 nêu 3 hạn chế kèm hướng khắc phục. Không còn câu khẳng định nhân quả.</p></div>
@@ -535,7 +535,7 @@ Sau đó, hãy đề xuất câu viết lại thay thế áp dụng phong cách 
 <h3 id="b3-8-4">8.4. Thao tác: làm mượt văn và khai báo dùng AI</h3>
 <ol class="steps">
   <li><b>Tự viết đoạn thảo luận trước, rồi nhờ Claude làm mượt.</b> Dán đoạn bạn viết vào chỗ trong ngoặc. Quy trình <code>chinh-van-phong</code> trong skill <code>academic-writing</code> hỗ trợ việc này. Làm xong, so lại từng con số với bản gốc.
-<div class="prompt" data-label="Làm mượt văn giữ nguyên số liệu"><pre>Dưới đây là đoạn thảo luận kết quả nghiên cứu do chính tôi soạn thảo. Hãy giúp tôi chỉnh sửa văn phong học thuật để câu văn mạch lạc, chặt chẽ, trang trọng hơn theo chuẩn bài báo Scopus/Luận án:
+<div class="prompt" data-nguon="lop" data-label="Làm mượt văn giữ nguyên số liệu"><pre>Dưới đây là đoạn thảo luận kết quả nghiên cứu do chính tôi soạn thảo. Hãy giúp tôi chỉnh sửa văn phong học thuật để câu văn mạch lạc, chặt chẽ, trang trọng hơn theo chuẩn bài báo Scopus/Luận án:
 NGUYÊN TẮC BẮT BUỘC:
 - Giữ nguyên 100% toàn bộ các số liệu thống kê (Beta = 0.50, p &lt; 0.001, Bootstrap indirect = 0.15).
 - Không được tự ý đưa thêm các luận điểm hoặc giả định mới nằm ngoài văn bản gốc của tôi.
@@ -544,7 +544,7 @@ NGUYÊN TẮC BẮT BUỘC:
 Đoạn văn gốc của tôi:
 [Dán đoạn văn bạn tự viết hoặc đoạn thảo luận kết quả vào đây]</pre></div></li>
   <li><b>Thêm tuyên bố khai báo sử dụng AI.</b> Nhiều nhà xuất bản lớn đã có quy định về việc khai báo AI. Một khai báo tốt nêu rõ công cụ nào, dùng làm việc gì, và tác giả chịu trách nhiệm toàn bộ nội dung.
-<div class="prompt" data-label="Thêm tuyên bố khai báo dùng AI"><pre>Hãy viết một Tuyên bố Khai báo Sử dụng Trí tuệ Nhân tạo (AI Disclosure Statement) chuẩn mực song ngữ (Việt - Anh) và bổ sung vào Mục 8 của file 03_bao-cao-phan-tich-du-lieu.md với nội dung:
+<div class="prompt" data-nguon="lop" data-label="Thêm tuyên bố khai báo dùng AI"><pre>Hãy viết một Tuyên bố Khai báo Sử dụng Trí tuệ Nhân tạo (AI Disclosure Statement) chuẩn mực song ngữ (Việt - Anh) và bổ sung vào Mục 8 của file 03_bao-cao-phan-tich-du-lieu.md với nội dung:
 - Tác giả đã sử dụng mô hình Claude để hỗ trợ: (1) Làm sạch và cấu trúc dữ liệu khảo sát, (2) Chạy các lệnh kiểm định thống kê và lập bảng biểu, (3) Rà soát ngữ pháp và tối ưu hóa văn phong học thuật.
 - Tác giả khẳng định toàn bộ số liệu khảo sát là trung thực, đã tự mình rà soát, đối soát toàn bộ kết quả phân tích và chịu trách nhiệm cao nhất về tính chính xác và nội dung của nghiên cứu này.</pre></div></li>
 </ol>
@@ -561,7 +561,7 @@ NGUYÊN TẮC BẮT BUỘC:
       html: `
 <h3 id="b3-9-1">9.1. Thao tác: xuất báo cáo sang Word</h3>
 <p>Báo cáo Markdown tiện để Claude đọc và sửa. Khi nộp cho thầy hướng dẫn hay hội đồng, bạn cần bản Word đúng thể thức.</p>
-<div class="prompt" data-label="Xuất báo cáo sang Word"><pre>Hãy chuyển đổi file báo cáo 03_bao-cao-phan-tich-du-lieu.md thành một file Word (.docx) lưu tại thư mục hiện tại với tên đúng chuẩn Super Rule (ví dụ: 04_bao-cao-ket-qua-phan-tich.docx):
+<div class="prompt" data-nguon="lop" data-label="Xuất báo cáo sang Word"><pre>Hãy chuyển đổi file báo cáo 03_bao-cao-phan-tich-du-lieu.md thành một file Word (.docx) lưu tại thư mục hiện tại với tên đúng chuẩn Super Rule (ví dụ: 04_bao-cao-ket-qua-phan-tich.docx):
 - BẮT BUỘC 100% sử dụng phông chữ Times New Roman.
 - Cỡ chữ 13, giãn dòng 1.3 - 1.5 lines, lề trang chuẩn A4 (Trên 2cm, Dưới 2cm, Trái 3cm, Phải 2cm).
 - Các bảng biểu có viền rõ ràng, tiêu đề bảng in đậm phía trên, ghi chú nguồn phía dưới.</pre></div>
@@ -569,7 +569,7 @@ NGUYÊN TẮC BẮT BUỘC:
 
 <h3 id="b3-9-2">9.2. Thao tác: bản HTML có biểu đồ</h3>
 <p>Bản HTML mở bằng trình duyệt, có biểu đồ, hợp để trình chiếu khi báo cáo tiến độ hoặc gửi nhanh cho người hướng dẫn xem. Xem trước sản phẩm mẫu bên dưới để biết kết quả trông thế nào.</p>
-<div class="prompt" data-label="Xuất báo cáo HTML có biểu đồ"><pre>Từ file báo cáo 03_bao-cao-phan-tich-du-lieu.md, hãy tạo thêm một bản báo cáo HTML mở được bằng trình duyệt, lưu tại thư mục hiện tại, đặt tên theo quy tắc đánh số thứ tự:
+<div class="prompt" data-nguon="them" data-label="Xuất báo cáo HTML có biểu đồ"><pre>Từ file báo cáo 03_bao-cao-phan-tich-du-lieu.md, hãy tạo thêm một bản báo cáo HTML mở được bằng trình duyệt, lưu tại thư mục hiện tại, đặt tên theo quy tắc đánh số thứ tự:
 - Giữ nguyên 100% số liệu và bảng trong báo cáo gốc, không thêm con số nào mới.
 - Vẽ biểu đồ minh họa: cơ cấu mẫu theo giới tính, quy mô doanh nghiệp và ngành; điểm trung bình 3 thang đo DL, KS, IP; sơ đồ mô hình trung gian có ghi hệ số a, b, c, c' và tác động gián tiếp.
 - Phông Times New Roman, bảng có viền rõ ràng, in ra khổ A4 không bị vỡ bảng.</pre></div>
@@ -602,7 +602,7 @@ NGUYÊN TẮC BẮT BUỘC:
 
 <h3 id="b3-9-4">9.4. Tự phản biện trước khi gặp hội đồng</h3>
 <p>Trước khi nộp, cho Claude đóng vai người phản biện khó tính để bạn chuẩn bị câu trả lời. Skill <code>critical-review</code> trong bộ skill hỗ trợ việc này.</p>
-<div class="prompt" data-label="Đóng vai phản biện chất vấn nghiên cứu"><pre>Hãy đóng vai một Vị Phản biện khó tính và sắc sảo trong Hội đồng Đánh giá Luận án Tiến sĩ:
+<div class="prompt" data-nguon="them" data-label="Đóng vai phản biện chất vấn nghiên cứu"><pre>Hãy đóng vai một Vị Phản biện khó tính và sắc sảo trong Hội đồng Đánh giá Luận án Tiến sĩ:
 1. Đặt ra 3 câu hỏi chất vấn hóc búa nhất nhắm vào các điểm yếu phương pháp luận trong báo cáo vừa rồi (về việc dùng dữ liệu cắt ngang để kiểm định trung gian, về cỡ mẫu 302 doanh nghiệp, về nguy cơ sai lệch phương pháp chung Common Method Bias).
 2. Đề xuất cho tôi câu trả lời thông minh, khiêm tốn nhưng chặt chẽ về mặt học thuật để thuyết phục Hội đồng.</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>3 câu hỏi chất vấn nhắm đúng điểm yếu của thiết kế, kèm gợi ý trả lời thừa nhận hạn chế và nêu cách khắc phục. Lưu lại để dùng khi chuẩn bị bảo vệ ở Buổi 4.</p></div>
@@ -616,13 +616,13 @@ NGUYÊN TẮC BẮT BUỘC:
 <p>Phần này không bắt buộc. Trên lớp, giảng viên dùng thêm một skill bên ngoài để Claude làm video thuyết minh, ví dụ video ngắn giới thiệu đề tài hoặc giải thích một khái niệm cho sinh viên. Skill do bên thứ ba viết: như đã học ở Buổi 2, xem qua nội dung và mức độ an toàn của skill trước khi cài.</p>
 
 <h3 id="b3-mo-rong-1">1. Cài skill làm video VideoMotion</h3>
-<div class="prompt" data-label="Cài skill làm video VideoMotion"><pre>https://github.com/andyluu98/VideoMotion
+<div class="prompt" data-nguon="lop" data-label="Cài skill làm video VideoMotion"><pre>https://github.com/andyluu98/VideoMotion
 Cài skill làm video này cho tôi</pre></div>
 <p>Xem các kiểu video skill làm được ở trang giới thiệu: <a href="https://andyluu98.github.io/VideoMotion/" target="_blank" rel="noopener">Giới thiệu VideoMotion</a>.</p>
 
 <h3 id="b3-mo-rong-2">2. Làm video 2 phút về AI agent</h3>
 <p>Prompt trên lớp chọn style "blueprint", có giọng nam thuyết minh, nhạc nền và hiệu ứng âm thanh. Bạn có thể đổi chủ đề sang đề tài của mình.</p>
-<div class="prompt" data-label="Làm video 2 phút về AI agent"><pre>Style blueprint tạo video nói về AI agent cho tôi, có giọng nam thuyết minh, kèm nhạc, video khoảng 2 phút, có hiệu ứng âm thanh cho hành động và chuyển cảnh</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Làm video 2 phút về AI agent"><pre>Style blueprint tạo video nói về AI agent cho tôi, có giọng nam thuyết minh, kèm nhạc, video khoảng 2 phút, có hiệu ứng âm thanh cho hành động và chuyển cảnh</pre></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Làm video tốn thời gian máy chạy hơn hẳn các việc khác trong buổi. Cứ để Claude làm đến khi xong. Nếu Claude xin cài thêm công cụ để dựng video, đọc kỹ đó là công cụ gì rồi mới đồng ý.</p></div>
 `
     },

@@ -29,7 +29,7 @@
 /* Ô prompt (được dựng lại từ <div class="prompt"> có nút Sao chép) */
 .prompt-container { margin: 14px 0 16px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--code); }
 .prompt-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px;
   padding: 8px 10px 8px 14px; background: var(--brand-soft); border-bottom: 1px solid var(--line);
 }
 .prompt-label { font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--brand-2); }
@@ -126,7 +126,21 @@ a.file::before {
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 4h2v8.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3V4ZM5 18h14v2H5v-2Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* Nhãn nguồn prompt: Trên lớp / Thực hành thêm */
+.prompt-tools { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.prompt-src { font-size: 12px; font-weight: 700; white-space: nowrap; padding: 3px 9px; border-radius: 999px; border: 1px solid; }
+.prompt-src.lop { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-text); }
+.prompt-src.them { background: transparent; border-color: currentColor; color: var(--muted); }
+
 /* Tab Kho prompt */
+.prompt-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.prompt-filter button {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface, transparent); color: var(--text); font: inherit; font-size: 14px; font-weight: 600;
+}
+.prompt-filter button span { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-2); }
+.prompt-filter button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.prompt-filter button[aria-pressed="true"] span { background: rgba(255, 255, 255, .2); color: var(--on-brand); }
 .prompt-bank-group { margin-bottom: 40px; }
 .prompt-bank-item { margin-bottom: 22px; }
 .prompt-bank-item .prompt-container { margin: 0 0 6px; }
