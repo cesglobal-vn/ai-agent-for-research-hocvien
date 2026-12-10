@@ -13,6 +13,7 @@
  *     <aside class="speaker-note">Lời dẫn của giảng viên</aside>          (tùy chọn, hiện khi bấm N)
  *   Ô prompt: data-nguon="lop" (chạy trên lớp) hoặc "them" (thực hành thêm) để hiện nhãn nguồn; class "prompt cmd" cho ô lệnh ngắn.
  *   Ô prompt có ngoặc vuông không phải chỗ cần điền (vd [CẦN NGUỒN]): thêm data-no-fill để không tô vàng.
+ *   Ô prompt cần gửi kèm file: data-file="tên file 1|tên file 2" hiện dòng "Gửi kèm" ở đáy ô (ô lệnh ngắn: ngay dưới ô).
  *   Khối có data-step="1", "2"... ẩn lúc vào trang, mỗi lần bấm sang phải hiện thêm một lượt, hết lượt mới sang trang.
  *   </section>
  */
@@ -87,6 +88,15 @@
       btn.classList.toggle("done", ok);
       setTimeout(() => { btn.textContent = "Sao chép"; btn.classList.remove("done"); }, 1500);
     });
+    // File học viên kéo vào khung chat cùng prompt
+    const files = (p.dataset.file || "").split("|").map((f) => f.trim()).filter(Boolean);
+    if (files.length) {
+      const attach = document.createElement("p");
+      attach.className = "prompt-attach";
+      attach.innerHTML = `<span class="mono">Gửi kèm</span>${files.map((f) => `<code>${escapeHtml(f)}</code>`).join("")}`;
+      if (p.classList.contains("cmd")) p.after(attach); // ô lệnh ngắn là một hàng ngang: đặt dòng gửi kèm bên dưới
+      else p.appendChild(attach); // ô thường: nằm ở đáy ô, không làm vỡ lưới bên ngoài
+    }
   });
 
   // ---- Co khung theo màn hình ----

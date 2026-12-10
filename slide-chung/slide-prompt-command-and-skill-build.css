@@ -76,3 +76,9 @@
 /* ---- Ô prompt rất dài (khoảng 15-25 dòng): chữ chia 2 cột để vừa một trang, vẫn có nút Sao chép ----
    <div class="prompt long" data-label="..." data-nguon="...">  Dùng trên trang riêng, đầu trang ngắn. */
 .prompt.long pre { column-count: 2; column-gap: 40px; column-rule: 1px dashed var(--ink-faint); font-size: 16px; line-height: 1.45; padding: 12px 20px; }
+
+/* ---- Dòng "Gửi kèm" dưới ô prompt cần file (data-file) ---- */
+.prompt-attach { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 6px 0 0; font-size: 15px; color: var(--text-2); }
+.prompt > .prompt-attach { margin: 0; padding: 7px 14px; border-top: 1px dashed var(--ink-faint); }
+.prompt-attach .mono { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+.prompt-attach code { font-size: 15px; }

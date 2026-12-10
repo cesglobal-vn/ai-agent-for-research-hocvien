@@ -19,7 +19,13 @@
     lop: { text: "Trên lớp", hint: "Prompt giảng viên chạy trong buổi học" },
     them: { text: "Thực hành thêm", hint: "Prompt để bạn luyện thêm sau buổi, không chạy trên lớp" },
   };
-  const buildPromptBox = (label, text, nguon) => {
+  // File cần gửi kèm (data-file="đường/dẫn/1|đường/dẫn/2", tính từ gốc web): học viên kéo file vào khung chat cùng prompt
+  const buildAttach = (files) => !files.length ? "" : `
+      <div class="prompt-attach"><span class="prompt-attach-label">Gửi kèm file</span>${files.map((f) => {
+        const name = f.split("/").pop();
+        return `<a class="file" href="${encodeURI(f)}" download="${escapeHtml(name)}">${escapeHtml(name)}</a>`;
+      }).join("")}<span class="prompt-attach-hint">Kéo file vào khung chat cùng prompt.</span></div>`;
+  const buildPromptBox = (label, text, nguon, files = []) => {
     const box = document.createElement("div");
     box.className = "prompt-container";
     const src = NGUON[nguon] ? `<span class="prompt-src ${nguon}" title="${NGUON[nguon].hint}">${NGUON[nguon].text}</span>` : "";
@@ -28,12 +34,12 @@
         <span class="prompt-label">${escapeHtml(label)}</span>
         <span class="prompt-tools">${src}<button type="button" class="btn-copy">${ICON_COPY}<span>Sao chép</span></button></span>
       </div>
-      <pre>${escapeHtml(text).replace(/\[[^\]\n]{2,80}\]/g, (m) => `<mark class="fill">${m}</mark>`)}</pre>`;
+      <pre>${escapeHtml(text).replace(/\[[^\]\n]{2,80}\]/g, (m) => `<mark class="fill">${m}</mark>`)}</pre>${buildAttach(files)}`;
     box._promptText = text;
     return box;
   };
 
-  const prompts = []; // { label, text, nguon, tabId, sessionNumber, sessionTitle, sectionId, sectionTitle, anchorId }
+  const prompts = []; // { label, text, nguon, files, tabId, sessionNumber, sessionTitle, sectionId, sectionTitle, anchorId }
   let promptCounter = 0;
   wb.sessions.forEach((s) => {
     document.querySelectorAll(`#tab-${s.id} .content-section`).forEach((sec) => {
@@ -43,11 +49,12 @@
         const text = (pre ? pre.textContent : el.textContent).replace(/^\n+|\s+$/g, "");
         const label = el.dataset.label || "Prompt";
         const nguon = el.dataset.nguon || "";
-        const box = buildPromptBox(label, text, nguon);
+        const files = (el.dataset.file || "").split("|").map((f) => f.trim()).filter(Boolean);
+        const box = buildPromptBox(label, text, nguon, files);
         promptCounter += 1;
         box.id = `prompt-${promptCounter}`;
         el.replaceWith(box);
-        prompts.push({ label, text, nguon, tabId: s.id, sessionNumber: s.number, sessionTitle: s.title, sectionId: sec.id, sectionTitle, anchorId: box.id });
+        prompts.push({ label, text, nguon, files, tabId: s.id, sessionNumber: s.number, sessionTitle: s.title, sectionId: sec.id, sectionTitle, anchorId: box.id });
       });
     });
   });
@@ -66,7 +73,7 @@
       const item = document.createElement("div");
       item.className = "prompt-bank-item";
       item.dataset.nguon = p.nguon;
-      item.appendChild(buildPromptBox(`${s.number}.${i + 1}. ${p.label}`, p.text, p.nguon));
+      item.appendChild(buildPromptBox(`${s.number}.${i + 1}. ${p.label}`, p.text, p.nguon, p.files));
       const source = document.createElement("p");
       source.className = "prompt-bank-source";
       source.innerHTML = `<a href="#${p.anchorId}">Xem trong bài: ${escapeHtml(p.sectionTitle)}</a>`;

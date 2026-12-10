@@ -42,8 +42,8 @@
 </ol>
 <div class="prompt" data-nguon="them" data-label="Kiểm tra dự án và bộ skill"><pre>Hãy liệt kê các skill bạn đang có và xác nhận dự án này đã có CLAUDE.md, cây thư mục và bộ skill nghiên cứu.</pre></div>
 <div class="files">
-  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx" download>Bài báo 01 - Chuyển đổi số, AI và DNNVV (.docx)</a>
-  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/bai-bao-02-genai-hoc-thuat-nghiencuu-2026.docx" download>Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật (.docx)</a>
+  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/B%C3%A0i%20b%C3%A1o%2001%20-%20Chuy%E1%BB%83n%20%C4%91%E1%BB%95i%20s%E1%BB%91%20v%C3%A0%20AI%20%E1%BB%9F%20doanh%20nghi%E1%BB%87p%20nh%E1%BB%8F%20v%C3%A0%20v%E1%BB%ABa.docx" download="Bài báo 01 - Chuyển đổi số và AI ở doanh nghiệp nhỏ và vừa.docx">Bài báo 01 - Chuyển đổi số và AI ở doanh nghiệp nhỏ và vừa (.docx)</a>
+  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/B%C3%A0i%20b%C3%A1o%2002%20-%20AI%20t%E1%BA%A1o%20sinh%20trong%20nghi%C3%AAn%20c%E1%BB%A9u%20h%E1%BB%8Dc%20thu%E1%BA%ADt.docx" download="Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật.docx">Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật (.docx)</a>
 </div>
 <div class="callout warn"><p class="callout-title">Lưu ý</p><p>Bộ bài báo mẫu chỉ để luyện thao tác. Một số bài ghi rõ là dữ liệu mô phỏng, tác giả và tạp chí hư cấu. Đừng trích dẫn bài mẫu trong công trình thật. Khi làm đề tài của bạn, chỉ dùng bài báo thật đã tự kiểm tra trên Google Scholar hoặc DOI.</p></div>
 `
@@ -152,7 +152,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Cách</th><th>Gõ thế nào</th><th>Khi nào dùng</th></tr></thead>
 <tbody>
-<tr><td><b>Tự động theo ngữ cảnh</b></td><td><code>Hãy phân tích giúp tôi bài báo trong du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx</code></td><td>Hằng ngày. Claude tự chọn skill có description khớp.</td></tr>
+<tr><td><b>Tự động theo ngữ cảnh</b></td><td><code>Hãy phân tích giúp tôi bài báo trong du-lieu/Bài báo 01 - Chuyển đổi số và AI ở doanh nghiệp nhỏ và vừa.docx</code></td><td>Hằng ngày. Claude tự chọn skill có description khớp.</td></tr>
 <tr><td><b>Gọi đích danh</b></td><td><code>Dùng skill phan-tich-bai-bao để xử lý file đó</code></td><td>Khi muốn chắc chắn chạy đúng skill, hoặc khi Claude chọn nhầm.</td></tr>
 <tr><td><b>Gõ lệnh gạch chéo</b></td><td><code>/phan-tich-bai-bao</code> rồi tên file</td><td>Khi gõ dấu <code>/</code> mà danh sách lệnh có hiện skill đó.</td></tr>
 </tbody></table></div>
@@ -329,14 +329,14 @@ Chỉ ra nguồn nào bạn chưa chắc chắn 100% hoặc có dấu hiệu thi
 
 <h3 id="b2-6-2">6.2. Chuẩn bị bài báo 01</h3>
 <ol class="steps">
-<li><b>Kiểm tra bài báo 01 đã nằm trong du-lieu/</b> (tải ở mục 0.2), đúng tên <code>du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx</code>.</li>
+<li><b>Kiểm tra bài báo 01 đã nằm trong du-lieu/</b> (tải ở mục 0.2), đúng tên <code>du-lieu/Bài báo 01 - Chuyển đổi số và AI ở doanh nghiệp nhỏ và vừa.docx</code>.</li>
 <li><b>Làm cả 5 lượt trong cùng một phiên chat.</b> Claude cần nhớ toàn bộ cuộc trao đổi để đến Phần 7 đóng gói được cả 5 lượt.</li>
 </ol>
-<div class="callout tip"><p class="callout-title">Mẹo</p><p>Claude có thể xin phép chạy một lệnh nhỏ để lấy chữ ra từ file Word. Việc đó bình thường: đọc lệnh rồi cho phép. Nếu vẫn không đọc được, dùng bản .md cùng tên trong <a href="https://github.com/cesglobal-vn/ai-agent-for-research-hocvien/tree/main/02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van" target="_blank" rel="noopener">thư mục bài báo mẫu trên GitHub</a>.</p></div>
+<div class="callout tip"><p class="callout-title">Mẹo</p><p>Claude có thể xin phép chạy một lệnh nhỏ để lấy chữ ra từ file Word. Việc đó bình thường: đọc lệnh rồi cho phép.</p></div>
 
 <h3 id="b2-6-3">6.3. Lượt 1: tóm tắt chung</h3>
 <p>Kéo file bài báo 01 từ thư mục <code>du-lieu/</code> vào khung chat (hoặc gõ <code>@</code> rồi chọn file), gửi cùng lúc với prompt.</p>
-<div class="prompt" data-nguon="lop" data-label="Tóm tắt bài báo"><pre>Tóm tắt giúp tôi bài báo nghiên cứu này</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Tóm tắt bài báo" data-file="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/Bài báo 01 - Chuyển đổi số và AI ở doanh nghiệp nhỏ và vừa.docx"><pre>Tóm tắt giúp tôi bài báo nghiên cứu này</pre></div>
 <p><b>Bạn sẽ thấy:</b> một đoạn tóm tắt gọn, đúng ý chung nhưng thiếu nhiều thứ một nhà nghiên cứu cần: phương pháp, cỡ mẫu, con số, hạn chế. Đó là chuyện bình thường của lượt 1.</p>
 
 <h3 id="b2-6-4">6.4. Lượt 2 đến 4: đòi đúng thứ nhà nghiên cứu cần</h3>
@@ -398,9 +398,9 @@ Kết quả trả về cho tôi sau khi dùng skill là 1 file pdf chuẩn văn 
 <li><b>Claude không dùng skill?</b> Gọi đích danh "Dùng skill phan-tich-bai-bao để phân tích bài báo này". Skill mới có thể chưa được nhận ngay: đóng mở lại Claude Code rồi thử lại.</li>
 </ol>
 <div class="files">
-  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/bai-bao-02-genai-hoc-thuat-nghiencuu-2026.docx" download>Bài báo 02 để thử skill (.docx)</a>
+  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/B%C3%A0i%20b%C3%A1o%2002%20-%20AI%20t%E1%BA%A1o%20sinh%20trong%20nghi%C3%AAn%20c%E1%BB%A9u%20h%E1%BB%8Dc%20thu%E1%BA%ADt.docx" download="Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật.docx">Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật (.docx)</a>
 </div>
-<div class="prompt" data-nguon="lop" data-label="Thử skill trên bài báo 02"><pre>Phân tích bài báo này</pre></div>
+<div class="prompt" data-nguon="lop" data-label="Thử skill trên bài báo 02" data-file="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật.docx"><pre>Phân tích bài báo này</pre></div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude gọi skill phan-tich-bai-bao và tạo file PDF đủ 5 phần cho bài báo 02; mục nào bài không nêu thì ghi "Tài liệu không đề cập". Bạn chỉ gõ một câu, không phải dặn lại bố cục hay quy tắc nào.</p></div>
 
 <h3 id="b2-7-3">7.3. Cài SkillSpector để tự kiểm tra skill mới</h3>
@@ -437,19 +437,19 @@ Cài skill này cho tôi, ở cấp global, mỗi khi tôi cài skill mới thì
 <h3 id="b2-8-2">8.2. Gom tài liệu vào du-lieu/</h3>
 <ol class="steps">
 <li><b>Chép 3-5 bài báo thật của đề tài</b> (PDF hoặc Word) vào <code>du-lieu/</code>.</li>
-<li><b>Chưa có bài thật thì dùng bộ mẫu.</b> Bài báo 02 đến 05 cùng xoay quanh AI tạo sinh trong giáo dục đại học và học thuật. Bài báo 01 (doanh nghiệp nhỏ và vừa) khác chủ đề: khi luyện với bộ mẫu, nói rõ trong prompt chỉ dùng bài 02 đến 05.</li>
+<li><b>Chưa có bài thật thì dùng bộ mẫu.</b> Bài báo 01 và 02 là bài đầy đủ khoảng 6 trang; bài 03 đến 05 là bản tóm tắt 1 trang (tiêu đề, tác giả, tóm tắt), đủ để luyện lập ma trận. Bài báo 02 đến 05 cùng xoay quanh AI tạo sinh trong giáo dục đại học và học thuật. Bài báo 01 (doanh nghiệp nhỏ và vừa) khác chủ đề: khi luyện với bộ mẫu, nói rõ trong prompt chỉ dùng bài 02 đến 05.</li>
 <li><b>Kiểm tra danh sách nguồn đầu vào</b> bằng prompt bên dưới.</li>
 </ol>
 <div class="files">
-  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/bai-bao-03-dong-luc-ket-qua-hoc-tap-chatgpt.docx" download>Bài báo 03 - Động lực và kết quả học tập (.docx)</a>
-  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/bai-bao-04-tu-hoc-co-dieu-chinh-chatgpt.docx" download>Bài báo 04 - Tự học có điều chỉnh (.docx)</a>
-  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/bai-bao-05-liem-chinh-hoc-thuat-chatgpt.docx" download>Bài báo 05 - Liêm chính học thuật (.docx)</a>
+  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/B%C3%A0i%20b%C3%A1o%2003%20-%20ChatGPT%20v%E1%BB%9Bi%20%C4%91%E1%BB%99ng%20l%E1%BB%B1c%20v%C3%A0%20k%E1%BA%BFt%20qu%E1%BA%A3%20h%E1%BB%8Dc%20t%E1%BA%ADp.docx" download="Bài báo 03 - ChatGPT với động lực và kết quả học tập.docx">Bài báo 03 - ChatGPT với động lực và kết quả học tập (.docx)</a>
+  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/B%C3%A0i%20b%C3%A1o%2004%20-%20ChatGPT%20v%C3%A0%20t%E1%BB%B1%20h%E1%BB%8Dc%20c%C3%B3%20%C4%91i%E1%BB%81u%20ch%E1%BB%89nh.docx" download="Bài báo 04 - ChatGPT và tự học có điều chỉnh.docx">Bài báo 04 - ChatGPT và tự học có điều chỉnh (.docx)</a>
+  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/B%C3%A0i%20b%C3%A1o%2005%20-%20Li%C3%AAm%20ch%C3%ADnh%20h%E1%BB%8Dc%20thu%E1%BA%ADt%20th%E1%BB%9Di%20ChatGPT.docx" download="Bài báo 05 - Liêm chính học thuật thời ChatGPT.docx">Bài báo 05 - Liêm chính học thuật thời ChatGPT (.docx)</a>
 </div>
 <div class="prompt" data-nguon="them" data-label="Liệt kê tài liệu trong du-lieu"><pre>Liệt kê các tài liệu nghiên cứu hiện có trong thư mục du-lieu/ để tôi kiểm tra danh sách nguồn đầu vào.</pre></div>
 
 <h3 id="b2-8-3">8.3. Tìm khoảng trống nghiên cứu có căn cứ</h3>
 <h4>Bước 1: tách cái đã biết và cái còn bỏ ngỏ</h4>
-<div class="prompt" data-nguon="them" data-label="Bóc tách cái đã biết và cái còn bỏ ngỏ"><pre>Dựa trên tài liệu bài báo trong du-lieu/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx (hoặc thư mục du-lieu/ của tôi), hãy phân tích và cho tôi biết:
+<div class="prompt" data-nguon="them" data-label="Bóc tách cái đã biết và cái còn bỏ ngỏ"><pre>Dựa trên tài liệu bài báo trong du-lieu/Bài báo 01 - Chuyển đổi số và AI ở doanh nghiệp nhỏ và vừa.docx (hoặc thư mục du-lieu/ của tôi), hãy phân tích và cho tôi biết:
 1. Những vấn đề nào ĐÃ CÓ BẰNG CHỨNG rõ ràng từ tài liệu?
 2. Những điểm nào CÒN BỎ NGỎ hoặc chưa có sự đồng thuận giữa các tác giả?
 

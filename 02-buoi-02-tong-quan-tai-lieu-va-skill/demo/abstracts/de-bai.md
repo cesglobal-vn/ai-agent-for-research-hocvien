@@ -1,4 +1,4 @@
-# Bài thực hành: SÀNG LỌC TÀI LIỆU (Buổi 1)
+# Bài thực hành: SÀNG LỌC TÀI LIỆU (Buổi 2)
 
 > Khóa học **AI cho nghiên cứu** — Bài tập luyện kỹ năng đọc nhanh abstract và quyết định Nhận/Loại.
 
@@ -18,7 +18,7 @@ Mọi quyết định Nhận/Loại của bạn đều phải xoay quanh chủ �
 
 ## Nhiệm vụ của bạn
 
-1. Mở lần lượt **10 file abstract** trong thư mục `du-lieu-mau/abstracts/` (mã từ `ab01.md` đến `ab10.md`).
+1. Mở lần lượt **10 file abstract** trong thư mục `abstracts/` này (mã từ `ab01.md` đến `ab10.md`).
 2. Với mỗi abstract, áp **tiêu chí INCLUDE/EXCLUDE** bên dưới để quyết định **Nhận** (giữ lại) hay **Loại** (bỏ ra).
 3. Lập một **bảng kết quả** gồm 3 cột: `Mã bài | Nhận/Loại | Lý do`.
 4. Sau khi làm xong, mở `dap-an-tu-cham.md` để **tự chấm** và xem giải thích.

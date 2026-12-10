@@ -232,7 +232,7 @@ Chuyển xong, hãy đọc file markdown đó và tóm tắt:
 3. Ba phát hiện hoặc kết luận quan trọng nhất.</pre></div></li>
 </ol>
 <div class="files">
-  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.docx" download>Bài báo mẫu 01 (.docx)</a>
+  <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/B%C3%A0i%20b%C3%A1o%2001%20-%20Chuy%E1%BB%83n%20%C4%91%E1%BB%95i%20s%E1%BB%91%20v%C3%A0%20AI%20%E1%BB%9F%20doanh%20nghi%E1%BB%87p%20nh%E1%BB%8F%20v%C3%A0%20v%E1%BB%ABa.docx" download="Bài báo 01 - Chuyển đổi số và AI ở doanh nghiệp nhỏ và vừa.docx">Bài báo mẫu 01 (.docx)</a>
   <a class="file" href="04-buoi-04-he-thong-hoa-va-portfolio/demo/01-bai-bao-pdf/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.pdf" download>Bài báo mẫu 01 (.pdf)</a>
 </div>
 <div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Trong <code>du-lieu/</code> có thêm file <code>.md</code> mang số thứ tự, mở ra thấy chữ và bảng của bài báo, không còn định dạng rườm rà. Claude trả về bản tóm tắt 3 ý. Từ nay, gửi file PDF hay Word nào, Claude cũng đổi sang Markdown trước khi đọc.</p></div>
@@ -315,7 +315,7 @@ Chuyển xong, hãy đọc file markdown đó và tóm tắt:
   <li><b>Chép file dữ liệu vào dự án.</b> Tải <code>khao-sat-doi-moi-dnnvv.csv</code> ở trên, chép vào thư mục <code>du-lieu/</code> của dự án.</li>
   <li><b>Mở phiên Claude Code mới trong thư mục dự án.</b> Phiên mới nạp đủ quy tắc global vừa lập. Từ bước này đến hết Phần 9, làm liền trong phiên này.</li>
   <li><b>Cho Claude đọc file và phân loại biến.</b>
-<div class="prompt" data-nguon="lop" data-label="Đọc file CSV và phân loại biến"><pre>Hãy đọc file khao-sat-doi-moi-dnnvv.csv:
+<div class="prompt" data-nguon="lop" data-label="Đọc file CSV và phân loại biến" data-file="03-buoi-03-phan-tich-du-lieu-va-bao-cao/demo/khao-sat/khao-sat-doi-moi-dnnvv.csv"><pre>Hãy đọc file khao-sat-doi-moi-dnnvv.csv:
 1. In ra 5 dòng đầu tiên của dữ liệu.
 2. Cho biết tổng số dòng (quan sát) và tổng số cột.
 3. Liệt kê tên tất cả các cột và phân loại rạch ròi: Đâu là biến định danh/nhân khẩu học, đâu là các item thang đo Likert (thuộc khái niệm nào).
@@ -335,7 +335,7 @@ Trình bày câu trả lời bằng bảng rõ ràng, tiếng Việt chuẩn m�
 <div class="callout analogy"><p class="callout-title">Ví von dễ hiểu</p><p>Làm sạch dữ liệu giống nhặt sạn trước khi nấu cơm. Bỏ qua bước này thì món ăn trông vẫn đẹp, nhưng ai ăn phải hạt sạn sẽ mất niềm tin vào cả nồi. Và người nấu cẩn thận luôn ghi lại đã nhặt ra bao nhiêu hạt, vì lý do gì.</p></div>
 
 <h3 id="b3-5-4">5.4. Thao tác: tìm lỗi và làm sạch theo listwise</h3>
-<div class="prompt" data-nguon="lop" data-label="Tìm lỗi và làm sạch listwise"><pre>Trên file dữ liệu khao-sat-doi-moi-dnnvv.csv, hãy thực hiện quy trình kiểm tra chất lượng dữ liệu:
+<div class="prompt" data-nguon="lop" data-label="Tìm lỗi và làm sạch listwise" data-file="03-buoi-03-phan-tich-du-lieu-va-bao-cao/demo/khao-sat/khao-sat-doi-moi-dnnvv.csv"><pre>Trên file dữ liệu khao-sat-doi-moi-dnnvv.csv, hãy thực hiện quy trình kiểm tra chất lượng dữ liệu:
 1. Đếm số ô trống (missing) trên từng cột và cho biết mã phiếu vi phạm.
 2. Quét các giá trị ngoài khoảng thang đo Likert [1, 5] ở tất cả 12 item, chỉ rõ mã phiếu (ID), tên cột và giá trị sai lệch.
 3. Kiểm tra các nhãn không nhất quán ở biến định danh hoặc dòng trùng lặp hoàn toàn.

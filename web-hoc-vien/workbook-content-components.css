@@ -46,6 +46,10 @@
   margin: 0; padding: 14px 16px; max-height: 340px; overflow: auto;
   white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-body); font-size: 14.5px; line-height: 1.65; color: var(--text);
 }
+/* Dòng "Gửi kèm file" dưới ô prompt (data-file) */
+.prompt-attach { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; border-top: 1px dashed var(--line-strong); }
+.prompt-attach-label { font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--gold-text); }
+.prompt-attach-hint { font-size: 13px; color: var(--muted); }
 mark.fill { background: var(--gold-soft); color: var(--text); border-bottom: 2px solid var(--gold); border-radius: 3px; padding: 0 3px; }
 
 /* Ô ghi chú */

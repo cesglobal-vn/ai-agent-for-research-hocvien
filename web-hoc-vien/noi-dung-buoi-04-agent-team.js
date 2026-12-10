@@ -136,7 +136,7 @@
   <li><b>Chép 5 file PDF vào thư mục dự án trước khi chạy.</b> Đặt vào thư mục tài liệu của đề tài (thư mục bạn dựng ở Buổi 1). Giữ bản gốc, không sửa thẳng lên file gốc.</li>
   <li><b>Gắn 5 file vào tin nhắn.</b> Trong Claude Code, kéo thả 5 file vào ô chat (hoặc gõ <code>@</code> rồi chọn tên file). Đây là "bài báo tôi gửi" trong prompt.</li>
   <li><b>Dán prompt dưới đây và gửi.</b>
-<div class="prompt" data-nguon="lop" data-label="5 subagent đọc song song 5 bài báo"><pre>Dùng 5 subagent chạy song song, mỗi subagent đọc 1 file PDF bài báo tôi gửi
+<div class="prompt" data-nguon="lop" data-label="5 subagent đọc song song 5 bài báo" data-file="04-buoi-04-he-thong-hoa-va-portfolio/demo/01-bai-bao-pdf/bai-bao-01-chuyen-doi-so-ai-dnnvv-2026.pdf|04-buoi-04-he-thong-hoa-va-portfolio/demo/01-bai-bao-pdf/bai-bao-02-genai-hoc-thuat-nghiencuu-2026.pdf|04-buoi-04-he-thong-hoa-va-portfolio/demo/01-bai-bao-pdf/bai-bao-03-dong-luc-ket-qua-hoc-tap-chatgpt.pdf|04-buoi-04-he-thong-hoa-va-portfolio/demo/01-bai-bao-pdf/bai-bao-04-tu-hoc-co-dieu-chinh-chatgpt.pdf|04-buoi-04-he-thong-hoa-va-portfolio/demo/01-bai-bao-pdf/bai-bao-05-liem-chinh-hoc-thuat-chatgpt.pdf"><pre>Dùng 5 subagent chạy song song, mỗi subagent đọc 1 file PDF bài báo tôi gửi
 Mỗi subagent trả: tác giả và năm, câu hỏi nghiên cứu, phương pháp, cỡ mẫu, kết quả chính, hạn chế.
 
 Chỉ dùng thông tin trong bài; không có thì ghi "Tài liệu không đề cập".

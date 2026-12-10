@@ -43,7 +43,7 @@ ai-agent-for-research-hocvien/
 │   ├── buoi-02-slide-tong-quan-tai-lieu-va-skill.html
 │   └── demo/
 │       ├── abstracts/                         (10 tóm tắt nghiên cứu ab01–ab10, đề bài, đáp án)
-│       ├── bai-bao-toan-van/                  (5 bài báo khoa học toàn văn .docx và .md)
+│       ├── bai-bao-toan-van/                  (5 bài báo mẫu .docx: bài 01-02 đầy đủ, bài 03-05 bản tóm tắt 1 trang)
 │       ├── mau-outline/                       (Mẫu dàn ý tổng quan tài liệu chuẩn)
 │       └── workbook/                          (Workbook thực hành Buổi 2)
 │
