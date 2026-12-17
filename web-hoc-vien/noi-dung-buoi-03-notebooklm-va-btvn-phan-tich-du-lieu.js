@@ -158,14 +158,12 @@ Sau đó bổ sung vào CLAUDE.md quy tắc: khi cần thông tin từ nhiều b
 <h3 id="b3-a-4">A.4. Tìm nguồn thật cho đề tài</h3>
 <p>Chính Claude cũng có thể bịa link khi đi tìm. Vì vậy prompt bắt mở thử từng link.</p>
 <div class="prompt" data-nguon="lop" data-label="3.5. Tìm và kiểm link nguồn"><pre>Tìm 10 nghiên cứu thực nghiệm (2021-2026) về [đề tài], ưu tiên bài bình duyệt và theo tiêu chí chọn nguồn trong CLAUDE.md. Mỗi bài ghi tác giả, năm, tên bài, DOI hoặc link. Mở thử từng link, bỏ link chết hoặc không khớp tên bài. Lưu danh sách vào đúng thư mục theo CLAUDE.md và cập nhật index.md.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Danh sách khoảng 10 bài kèm link và năm, đã bỏ link chết, lưu trong thư mục phù hợp.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Có sẵn PDF của mình thì chép vào thư mục bài báo gốc theo quy tắc đặt tên trong CLAUDE.md, bước sau nạp luôn. Tự mở ngẫu nhiên 2 link xem có đúng bài, đúng tác giả không: thói quen này cứu cả chương tổng quan.</p></div>
 
 <h3 id="b3-a-5">A.5. Tạo notebook và nạp cả loạt nguồn</h3>
 <p>Một câu lệnh, Claude tạo notebook và bê cả chồng tài liệu vào (3.6). Link bị chặn thì Claude lấy nội dung qua trình duyệt, lưu thành .md rồi nạp lại (3.7).</p>
 <div class="prompt" data-nguon="lop" data-label="3.6. Tạo notebook và nạp nguồn"><pre>Tạo notebook tên [tên đề tài ngắn] và nạp các nguồn trong danh sách vừa lưu. Nếu thư mục bài báo gốc có PDF của tôi thì nạp thêm. Xong báo nguồn nào nạp được, nguồn nào lỗi.</pre></div>
 <div class="prompt" data-nguon="lop" data-label="3.7. Xử lý link bị chặn và rà kho"><pre>Link nào bị chặn không nạp được thì mở bằng trình duyệt tích hợp, lấy nội dung bài, lưu vào thư mục bài báo gốc đúng quy tắc đặt tên trong CLAUDE.md, rồi nạp file đó vào notebook. Xong liệt kê toàn bộ nguồn trong notebook để tôi đối chiếu.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Mở NotebookLM web thấy notebook đề tài vừa tạo, các nguồn hiện ra ở cột bên trái. Đối chiếu danh sách Claude báo với cột nguồn trên web. Nguồn lỗi do trang chặn tải là chuyện thường.</p></div>
 `
     },
     {
@@ -177,7 +175,6 @@ Sau đó bổ sung vào CLAUDE.md quy tắc: khi cần thông tin từ nhiều b
 <p>Research gap không phải "cái tôi thấy còn thiếu", mà là "cái tài liệu cho thấy còn thiếu".</p>
 <div class="callout analogy"><p class="callout-title">Ví von dễ hiểu</p><p>Đọc lướt cả kệ sách mới thấy chỗ trống: có mảng chưa ai viết, hoặc viết rồi nhưng bỏ ngỏ một góc. Thủ thư chỉ ra chỗ trống dựa trên sách thật trong kệ, kèm số trang.</p></div>
 <div class="prompt" data-nguon="lop" data-label="3.8. Đã có bằng chứng và còn bỏ ngỏ"><pre>Hỏi notebook: trên các nguồn hiện có, cái gì đã có bằng chứng và cái gì còn bỏ ngỏ về [đề tài]? Yêu cầu notebook trả lời kèm trích dẫn. Trình bày lại cho tôi thành hai phần, mỗi ý ghi nguồn và dán kèm đoạn trích nguyên văn mà notebook trả về.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Hai phần "đã có bằng chứng" và "còn bỏ ngỏ", mỗi ý một đoạn trích. Ghi lại các điểm còn bỏ ngỏ để dùng ở bước sau.</p></div>
 
 <h3 id="b3-b-2">B.2. Phát biểu gap, rồi kiểm chứng</h3>
 <p>Prompt 3.10 không được bỏ: đối chiếu từng khẳng định với đoạn trích trước khi đưa vào bài. Khẳng định khớp với đoạn trích thì giữ, lệch thì viết lại hoặc ghi [CẦN NGUỒN].</p>
@@ -322,7 +319,6 @@ Sau đó bổ sung vào CLAUDE.md quy tắc: khi cần thông tin từ nhiều b
 3. Liệt kê tên tất cả các cột và phân loại rạch ròi: Đâu là biến định danh/nhân khẩu học, đâu là các item thang đo Likert (thuộc khái niệm nào).
 Trình bày câu trả lời bằng bảng rõ ràng, tiếng Việt chuẩn mực.</pre></div></li>
 </ol>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>320 dòng, 18 cột: 1 cột mã phiếu, 5 biến nhân khẩu học, 12 item Likert chia đều cho DL, KS và IP.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Bộ skill cài ở Buổi 1 có skill <code>data-analysis</code> với quy trình kiểm tra dữ liệu, thống kê mô tả, kiểm tra thang đo, kiểm định giả thuyết. Claude thường tự dùng; muốn chắc, thêm câu "dùng skill data-analysis" vào đầu prompt.</p></div>
 
 <h3 id="b3-5-3">5.3. Làm sạch dữ liệu: nhặt sạn trước khi nấu</h3>
@@ -342,7 +338,6 @@ Trình bày câu trả lời bằng bảng rõ ràng, tiếng Việt chuẩn m�
 3. Kiểm tra các nhãn không nhất quán ở biến định danh hoặc dòng trùng lặp hoàn toàn.
 4. Đề xuất quy trình làm sạch theo phương pháp listwise deletion: Nêu rõ tổng số quan sát bị loại theo từng lý do, và xác định chính xác số quan sát sạch còn lại để đưa vào phân tích.
 Trình bày bằng các bảng đối soát chi tiết.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>14 ô trống nằm rải rác ở 14 phiếu khác nhau. 4 giá trị ngoài thang: <code>R045</code> có <code>DL3</code> = 0, <code>R110</code> có <code>KS1</code> = 0, <code>R077</code> có <code>IP2</code> = 7, <code>R203</code> có <code>IP4</code> = 9. Không có nhãn lệch hay dòng trùng. Loại 18 phiếu, còn <b>302 quan sát sạch</b>.</p></div>
 
 <h3 id="b3-5-5">5.5. Thao tác: lưu bộ dữ liệu sạch kèm từ điển biến</h3>
 <p>Kết quả làm sạch mới nằm trong hội thoại. Bước này lưu nó thành file để dùng lại và để người khác kiểm tra được. <b>Từ điển biến</b> (codebook) là bảng giải thích từng cột: tên, ý nghĩa, giá trị hợp lệ, thuộc khái niệm nào. Hội đồng hay người phản biện đọc từ điển biến là hiểu dữ liệu của bạn mà không cần hỏi lại.</p>
@@ -350,7 +345,6 @@ Trình bày bằng các bảng đối soát chi tiết.</pre></div>
 Sau đó tạo file từ điển biến (codebook) dạng markdown trong cùng thư mục, gồm:
 1. Bảng mô tả từng cột: tên cột, ý nghĩa, loại biến (định danh, nhân khẩu học, item Likert), các giá trị hợp lệ, thuộc khái niệm nào.
 2. Ghi chú quy trình làm sạch: số phiếu bị loại theo từng lý do, mã các phiếu bị loại, số quan sát còn lại.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Thư mục <code>du-lieu/</code> có: file gốc còn nguyên, file CSV sạch 302 dòng và file từ điển biến <code>.md</code>, hai file mới đều mang số thứ tự. Đối chiếu từ điển biến với bảng mô tả dữ liệu mẫu ở mục 5.1.</p></div>
 `
     },
     {
@@ -371,7 +365,6 @@ Sau đó tạo file từ điển biến (codebook) dạng markdown trong cùng t
 1. Lập bảng thống kê mô tả đặc điểm mẫu nghiên cứu (nhân khẩu học): Giới tính, Nhóm tuổi, Kinh nghiệm công tác, Quy mô doanh nghiệp, Ngành nghề. Mỗi biến nêu rõ Số lượng (Tần số N) và Tỷ lệ phần trăm (%).
 2. Tính giá trị Trung bình (Mean) và Độ lệch chuẩn (Standard Deviation - SD) cho từng item từ DL1 đến IP4, đồng thời tính điểm trung bình đại diện cho 3 thang đo tổng hợp (DL, KS, IP).
 Trình bày chuẩn bảng APA 7, phông Times New Roman, các số thập phân lấy 2 chữ số sau dấu phẩy.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Mỗi biến nhân khẩu học cộng đủ 302 người, tỷ lệ cộng tròn 100% (ví dụ giới tính: Nam 146, Nữ 156). Mean của 12 item nằm trong khoảng 3.35 đến 3.45, SD từng item khoảng 0.93 đến 1.00. Điểm trung bình thang đo: DL ≈ 3.39, KS ≈ 3.39, IP ≈ 3.43.</p></div>
 
 <h3 id="b3-6-3">6.3. Cronbach's Alpha: các câu hỏi có cùng đo một điều không</h3>
 <p>Khái niệm trừu tượng như "Lãnh đạo số" không đo được bằng một câu hỏi, nên phải dùng một nhóm câu hỏi (item). <b>Cronbach's Alpha</b> đo mức <b>nhất quán nội tại</b> của nhóm câu hỏi đó: các item có cùng "nói một chuyện" hay không.</p>
@@ -404,7 +397,6 @@ Với mỗi thang đo, hãy báo cáo:
 - Kết luận về tính sẵn sàng của dữ liệu để tiến hành phân tích hồi quy và kiểm định giả thuyết tiếp theo.
 Văn phong khách quan, chuẩn mực học thuật.</pre></div></li>
 </ol>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Alpha: DL ≈ 0.815, KS ≈ 0.805, IP ≈ 0.835, cả ba đều đạt ngưỡng 0.70. Mọi item có tương quan biến - tổng từ khoảng 0.59 trở lên. Bỏ bất kỳ item nào cũng làm Alpha giảm, nên giữ đủ 12 item.</p></div>
 `
     },
     {
@@ -445,7 +437,6 @@ Văn phong khách quan, chuẩn mực học thuật.</pre></div></li>
    - IP = Mean(IP1, IP2, IP3, IP4)
 2. Chạy mô hình hồi quy tuyến tính đơn kiểm định tác động tổng thể: Biến phụ thuộc IP theo Biến độc lập DL.
 3. Báo cáo bảng kết quả gồm: Hệ số hồi quy chưa chuẩn hóa (B), Sai số chuẩn (SE), Hệ số Beta chuẩn hóa, Giá trị thống kê t, Mức ý nghĩa p-value, Hệ số xác định R² và R² hiệu chỉnh, Thống kê kiểm định F.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>B ≈ 0.52 (SE ≈ 0.05), Beta chuẩn hóa ≈ 0.50, t ≈ 9.9, p &lt; 0.001, R² ≈ 0.25. Nghĩa là trong mẫu này, Lãnh đạo số giải thích được khoảng 25% sự khác biệt về Hiệu quả đổi mới giữa các người trả lời.</p></div>
 
 <h3 id="b3-7-4">7.4. Thao tác: kiểm định trung gian Bootstrap 95%</h3>
 <div class="prompt" data-nguon="btvn" data-label="BTVN 8. Kiểm định trung gian Bootstrap 95%"><pre>Thực hiện quy trình kiểm định vai trò trung gian của Chia sẻ tri thức (KS) trong mối quan hệ giữa Lãnh đạo số (DL) và Hiệu quả đổi mới (IP) theo phương pháp Bootstrap 95% (Preacher &amp; Hayes):
@@ -455,7 +446,6 @@ Văn phong khách quan, chuẩn mực học thuật.</pre></div></li>
 4. Ước lượng Tác động gián tiếp (Indirect Effect = a * b) kèm Khoảng tin cậy Bootstrap 95% (Lower Bound - Upper Bound).
 5. Kết luận rõ ràng: Vai trò trung gian có ý nghĩa thống kê hay không? Đây là trung gian một phần (partial) hay toàn phần (full)?
 Lập bảng tổng hợp mô hình trung gian chuẩn APA.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Đường a ≈ 0.47, đường b ≈ 0.32, tác động trực tiếp c' ≈ 0.37 (đều p &lt; 0.001). Tác động gián tiếp a × b ≈ 0.15, khoảng tin cậy Bootstrap 95% khoảng [0.09; 0.21], không chứa 0. Vì c' vẫn có ý nghĩa, Chia sẻ tri thức là <b>trung gian một phần</b>. Kiểm tra nhanh: 0.37 + 0.15 ≈ 0.52 = c.</p></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Bootstrap lấy mẫu ngẫu nhiên, nên hai lần chạy có thể lệch nhau ở chữ số thập phân thứ ba của khoảng tin cậy. Đó là bình thường. Muốn chạy lại ra đúng số cũ, nhờ Claude cố định "seed" ngẫu nhiên và ghi seed vào báo cáo.</p></div>
 
 <h3 id="b3-7-5">7.5. Diễn giải thận trọng (hedging)</h3>
@@ -473,7 +463,6 @@ Lập bảng tổng hợp mô hình trung gian chuẩn APA.</pre></div>
 - Nêu rõ mối liên hệ thuận giữa DL, KS và IP.
 - Giải thích ý nghĩa của vai trò trung gian một phần của KS trong bối cảnh DNNVV.
 - Nhắc lại rõ ràng tính chất của dữ liệu cắt ngang, từ chối khẳng định quan hệ nhân quả tuyệt đối, và diễn đạt bằng các thuật ngữ cẩn trọng: "cho thấy", "có mối liên hệ thuận", "ủng hộ giả thuyết".</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Đoạn văn dùng các cụm "có liên hệ thuận", "cho thấy", "ủng hộ giả thuyết"; có câu nói rõ dữ liệu cắt ngang chưa cho phép kết luận nhân quả; không có chữ "chứng minh", "gây ra".</p></div>
 `
     },
     {
@@ -518,7 +507,6 @@ Với mỗi hạn chế, nêu rõ tác động của nó tới phạm vi áp d�
 <div class="prompt" data-nguon="btvn" data-label="BTVN 12. Rà câu chữ nói quá trong báo cáo"><pre>Hãy rà soát toàn bộ văn bản trong file 03_bao-cao-phan-tich-du-lieu.md và chỉ ra tất cả những câu có dấu hiệu phóng đại (Overclaiming / Hyping), ví dụ dùng các từ: "chứng minh", "khẳng định chắc chắn", "gây ra", "tạo nên".
 Sau đó, hãy đề xuất câu viết lại thay thế áp dụng phong cách Hedging thận trọng của giới nghiên cứu quốc tế.</pre></div></li>
 </ol>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>File báo cáo <code>.md</code> đủ 8 phần, các bảng điền số thật trùng với kết quả đã chạy ở Phần 5-7. Phần 7 nêu 3 hạn chế kèm hướng khắc phục. Không còn câu khẳng định nhân quả.</p></div>
 
 <h3 id="b3-8-3">8.3. Làm mượt văn: ranh giới đúng và sai</h3>
 <p>Dùng AI hỗ trợ viết là được phép ở nhiều nơi, miễn giữ đúng <b>liêm chính học thuật</b>:</p>
@@ -566,7 +554,6 @@ NGUYÊN TẮC BẮT BUỘC:
 - BẮT BUỘC 100% sử dụng phông chữ Times New Roman.
 - Cỡ chữ 13, giãn dòng 1.3 - 1.5 lines, lề trang chuẩn A4 (Trên 2cm, Dưới 2cm, Trái 3cm, Phải 2cm).
 - Các bảng biểu có viền rõ ràng, tiêu đề bảng in đậm phía trên, ghi chú nguồn phía dưới.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>File <code>.docx</code> mang số thứ tự, mở bằng Word thấy phông Times New Roman, lề A4 đúng yêu cầu, bảng có viền và tiêu đề. Kiểm tra lại vài con số trong bảng so với file <code>.md</code>.</p></div>
 
 <h3 id="b3-9-2">9.2. Thao tác: bản HTML có biểu đồ</h3>
 <p>Bản HTML mở bằng trình duyệt, có biểu đồ, hợp để trình chiếu khi báo cáo tiến độ hoặc gửi nhanh cho người hướng dẫn xem. Xem trước sản phẩm mẫu bên dưới để biết kết quả trông thế nào.</p>
@@ -606,7 +593,6 @@ NGUYÊN TẮC BẮT BUỘC:
 <div class="prompt" data-nguon="them" data-label="BTVN thêm 2. Đóng vai phản biện chất vấn nghiên cứu"><pre>Hãy đóng vai một Vị Phản biện khó tính và sắc sảo trong Hội đồng Đánh giá Luận án Tiến sĩ:
 1. Đặt ra 3 câu hỏi chất vấn hóc búa nhất nhắm vào các điểm yếu phương pháp luận trong báo cáo vừa rồi (về việc dùng dữ liệu cắt ngang để kiểm định trung gian, về cỡ mẫu 302 doanh nghiệp, về nguy cơ sai lệch phương pháp chung Common Method Bias).
 2. Đề xuất cho tôi câu trả lời thông minh, khiêm tốn nhưng chặt chẽ về mặt học thuật để thuyết phục Hội đồng.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>3 câu hỏi chất vấn nhắm đúng điểm yếu của thiết kế, kèm gợi ý trả lời thừa nhận hạn chế và nêu cách khắc phục. Lưu lại để dùng khi chuẩn bị bảo vệ ở Buổi 4.</p></div>
 `
     },
     {

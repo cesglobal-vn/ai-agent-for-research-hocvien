@@ -146,7 +146,6 @@ Kết quả cho tôi file word báo cáo</pre></div></li>
   <li><b>Kiểm tra chéo 1-2 ô.</b> Mở PDF gốc, dò lại cỡ mẫu và một kết quả chính. Đây là kỷ luật chống bịa đã học ở Buổi 2.</li>
 </ol>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Nếu Claude báo không tìm thấy file, thêm một dòng cuối prompt: "Các file nằm trong thư mục [tên thư mục]". Agent chính cần biết file ở đâu để ghi vào tờ giấy giao việc cho từng subagent.</p></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Một file Word báo cáo tổng hợp 5 bài báo, mỗi bài đủ 6 mục: tác giả và năm, câu hỏi nghiên cứu, phương pháp, cỡ mẫu, kết quả chính, hạn chế. Cuộc trò chuyện chính chỉ hiện phần tóm tắt, không có toàn văn 5 bài báo.</p></div>
 `
     },
 
@@ -218,7 +217,6 @@ Một bảng biên bản kiểm toán gồm 4 cột: Hạng mục kiểm tra, Tr
   <li><b>Sửa báo cáo ở cuộc trò chuyện chính.</b> Đọc cột "Đề xuất sửa", chọn điểm cần sửa rồi nhờ Claude sửa. Việc sửa file cần bạn duyệt nên để agent chính làm, không giao cho subagent.</li>
 </ol>
 <div class="callout note"><p class="callout-title">Ghi nhớ</p><p>Dữ liệu khảo sát một thời điểm (cắt ngang) chỉ cho thấy mối liên hệ, không chứng minh nguyên nhân. Câu đúng mực: "Kết quả cho thấy chuyển đổi số có liên hệ thuận chiều với đổi mới sáng tạo", thay vì "chứng minh chuyển đổi số gây ra đổi mới sáng tạo".</p></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Một ma trận lý thuyết 5 dòng kèm 3 khoảng trống nghiên cứu, và một biên bản kiểm toán chỉ rõ con số nào khớp, câu nào cần sửa cách diễn đạt.</p></div>
 `
     },
 
@@ -266,7 +264,6 @@ Một bảng biên bản kiểm toán gồm 4 cột: Hạng mục kiểm tra, Tr
 <div class="prompt" data-nguon="them" data-label="Gọi agent vừa tạo để làm một việc"><pre>Dùng agent [tên agent vừa tạo] để [việc cần làm], đầu vào là file [tên file]. Nộp lại kết quả theo đúng định dạng đã ghi trong agent.</pre></div></li>
 </ol>
 <div class="callout warn"><p class="callout-title">Lưu ý</p><p>Giao quyền tối thiểu. Agent chỉ đọc và nhận xét thì chỉ cho đọc. Agent được sửa file vẫn phải theo quy tắc an toàn dữ liệu của Buổi 1 và Buổi 3: lưu bản cũ, đánh số file mới, không xóa hàng loạt.</p></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Một file .md mới trong <code>.claude/agents/</code> của dự án. Khi bạn gọi tên agent, Claude giao việc cho nó và nhận lại kết quả đúng định dạng đã hẹn.</p></div>
 `
     },
 
@@ -327,7 +324,6 @@ Sau đó bạn tạo agent tương ứng trong thư mục dự án hiện tại 
 <div class="prompt" data-nguon="them" data-label="Giao một việc lớn cho cả agent team"><pre>Dùng agent team trong dự án này để [việc lớn, ví dụ: rà soát toàn bộ Chương 2]. Bạn điều phối: chia việc cho đúng agent, cho chạy song song các phần độc lập, gom kết quả thành một báo cáo và cho tôi biết agent nào đã làm phần nào.</pre></div></li>
 </ol>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Không thấy thư mục <code>.claude</code>? Trên máy Mac, thư mục bắt đầu bằng dấu chấm bị ẩn. Cách nhanh nhất là hỏi Claude: "Liệt kê các agent đang có trong dự án này".</p></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Sơ đồ đội dạng HTML có vai trò, cách phối hợp, model và effort của từng agent; các file agent tương ứng trong <code>.claude/agents/</code>. Đây là sản phẩm "Đội agent chuyên trách cho đề tài".</p></div>
 `
     },
 
@@ -366,7 +362,6 @@ Mỗi agent có tên ngắn gọn ví dụ agent phân tích số liệu, agent 
   <li><b>Giữ bản đồ khớp với đội thật:</b> thêm, bớt hoặc đổi vai agent thì cập nhật cả sơ đồ và Agent Office.</li>
 </ul>
 <div class="prompt" data-nguon="them" data-label="Cập nhật sơ đồ và Agent Office khi đội thay đổi"><pre>Đội agent vừa thay đổi: [thêm / bớt / đổi vai agent nào]. Cập nhật sơ đồ html và Agent Office theo đúng các agent hiện có trong thư mục .claude/agents/ của dự án, giữ nguyên phong cách cũ.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Một file Agent Office mở được trên trình duyệt, mỗi agent trong đội là một nhân vật có tên, có hoạt cảnh giao việc theo sơ đồ. Đây là sản phẩm "Agent Office của nhà nghiên cứu".</p></div>
 `
     },
 
@@ -458,7 +453,6 @@ Báo lại cho tôi: loại ký tự ẩn và số lượng tìm thấy, tên fi
 <h3 id="b4-7-7">7.7. Khai báo sử dụng AI</h3>
 <p>Làm sạch ký tự ẩn là để file in, biên dịch và nộp không lỗi. Minh bạch học thuật vẫn cần bản khai báo sử dụng AI đã học ở Buổi 3, đặt ở mục Lời cảm ơn, Phương pháp hoặc mục tuyên bố riêng theo quy định của trường, tạp chí. Ví dụ:</p>
 <div class="callout note"><p class="callout-title">Ghi nhớ</p><p>"Tác giả đã sử dụng Claude Code để hỗ trợ rà soát chính tả, định dạng bảng biểu và gợi ý cách diễn đạt. Toàn bộ số liệu, thiết kế mô hình và kết luận khoa học do tác giả kiểm chứng độc lập và chịu trách nhiệm."</p></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Bản thảo đã rà văn phong bằng humanizer và vn-humanize, có bảng đối soát cho thấy không con số hay trích dẫn nào bị đổi, đã sạch ký tự ẩn và có khai báo sử dụng AI.</p></div>
 `
     },
 
@@ -511,7 +505,6 @@ Mỗi slide ghi rõ:
    - [điểm bạn lo nhất trong đề tài]
 2. Với 5 câu nguy hiểm nhất, soạn câu trả lời mẫu theo khung PREP: khiêm tốn, cầu thị, chặt chẽ về phương pháp, dẫn đúng số liệu trong dự án, không bịa.
 3. Lưu thành file bộ câu hỏi phản biện trong thư mục dự án.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Một file bộ câu hỏi phản biện dự kiến của hội đồng: 15 câu hỏi chia theo nhóm, 5 câu khó nhất có câu trả lời mẫu dẫn đúng số liệu của đề tài.</p></div>
 
 <h3 id="b4-8-4">8.4. Luyện trả lời từng câu</h3>
 <p>Đọc câu trả lời mẫu chưa đủ. Hãy tập trả lời bằng lời của chính bạn, từng câu một:</p>
@@ -554,7 +547,6 @@ Mỗi slide ghi rõ:
 <div class="prompt" data-nguon="them" data-label="Viết file quy trình nghiên cứu cá nhân"><pre>Đọc CLAUDE.md, index.md, danh sách skill và agent trong dự án này. Viết cho tôi file "quy-trinh-nghien-cuu-ca-nhan.md" theo 12 bước: Đề tài, CLAUDE.md, Tài liệu, Skill phân tích, Ma trận tổng quan, Khoảng trống nghiên cứu, Phương pháp, Dữ liệu, Agent Team, Bản thảo, Phản biện, Bảo vệ.
 Mỗi bước ghi: việc cần làm, skill hoặc agent dùng, file đầu vào, file đầu ra nằm ở thư mục nào trong dự án, và tôi đang ở mức nào (xong / đang làm / chưa làm).
 Cập nhật index.md sau khi tạo file.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>File <code>quy-trinh-nghien-cuu-ca-nhan.md</code> trong dự án, có 12 bước gắn với skill, agent và file thật của bạn. Đây là sản phẩm "Quy trình nghiên cứu cá nhân với AI Agent".</p></div>
 
 <h3 id="b4-9-4">9.4. Checklist toàn khóa</h3>
 <ul>

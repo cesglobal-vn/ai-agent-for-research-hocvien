@@ -258,7 +258,6 @@ Check giúp tôi vấn đề về bảo mật và an toàn</pre></div>
 <li><b>Xem Claude tạo gì.</b> Một thư mục mới trong <code>.claude/skills/</code> (ví dụ <code>research-gap/</code>) chứa SKILL.md. Ghi lại tên skill để dùng ở Phần 8.</li>
 </ol>
 <div class="prompt" data-nguon="lop" data-label="Tạo skill research gap"><pre>Tôi muốn bạn tạo giúp tôi 1 skill research gap cho đề tài nghiên cứu khoa học, luận án của tôi trong 4 năm tới</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Thư mục skill mới trong <code>.claude/skills/</code>, có SKILL.md với description nói rõ dùng khi nào và phần thân gồm các bước làm.</p></div>
 
 <h3 id="b2-4-4">4.4. Soát lại skill vừa tạo</h3>
 <p>Mở SKILL.md vừa tạo và soát 4 điểm. Đây cũng là thói quen cho mọi skill bạn tạo sau này.</p>
@@ -401,7 +400,6 @@ Kết quả trả về cho tôi sau khi dùng skill là 1 file pdf chuẩn văn 
   <a class="file" href="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/B%C3%A0i%20b%C3%A1o%2002%20-%20AI%20t%E1%BA%A1o%20sinh%20trong%20nghi%C3%AAn%20c%E1%BB%A9u%20h%E1%BB%8Dc%20thu%E1%BA%ADt.docx" download="Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật.docx">Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật (.docx)</a>
 </div>
 <div class="prompt" data-nguon="lop" data-label="Thử skill trên bài báo 02" data-file="02-buoi-02-tong-quan-tai-lieu-va-skill/demo/bai-bao-toan-van/Bài báo 02 - AI tạo sinh trong nghiên cứu học thuật.docx"><pre>Phân tích bài báo này</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude gọi skill phan-tich-bai-bao và tạo file PDF đủ 5 phần cho bài báo 02; mục nào bài không nêu thì ghi "Tài liệu không đề cập". Bạn chỉ gõ một câu, không phải dặn lại bố cục hay quy tắc nào.</p></div>
 
 <h3 id="b2-7-3">7.3. Cài SkillSpector để tự kiểm tra skill mới</h3>
 <p>Đã có skill của riêng mình, giờ dựng thêm lớp kiểm tra tự động ở mục 3.4. Chính SkillSpector cũng là skill tải từ ngoài: chắc chắn link đúng là repo của NVIDIA như trong prompt, và nếu muốn, rà nó bằng prompt ở mục 3.3 trước khi cài.</p>
@@ -459,7 +457,6 @@ Cài skill này cho tôi, ở cấp global, mỗi khi tôi cài skill mới thì
 <div class="prompt" data-nguon="them" data-label="Phát biểu 3 khoảng trống nghiên cứu"><pre>Dùng skill [tên skill research gap đã tạo ở Phần 4]. Từ các điểm còn bỏ ngỏ ở trên, hãy tổng hợp thành 3-4 theme lớn và phát biểu 3 Research Gap (khoảng trống nghiên cứu) cụ thể, mỗi gap kèm theo 1 câu hỏi nghiên cứu tương ứng. Chỉ dùng bằng chứng từ tài liệu thật, lưu kết quả vào file tong-quan-tai-lieu/research-gap.md.</pre></div>
 <h4>Bước 3: kiểm chứng nguồn (bắt buộc)</h4>
 <p>Chạy prompt "Rà soát nguồn chưa chắc chắn" ở mục 5.4 cho file <code>tong-quan-tai-lieu/research-gap.md</code>, rồi tự tra những nguồn Claude chỉ ra.</p>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p><code>research-gap.md</code> có 3-4 theme và 3 khoảng trống, mỗi khoảng trống có bằng chứng ghi rõ lấy từ bài nào và một câu hỏi nghiên cứu.</p></div>
 
 <h3 id="b2-8-4">8.4. Lập ma trận tổng quan tài liệu</h3>
 <div class="prompt" data-nguon="them" data-label="Lập ma trận tổng quan tài liệu"><pre>Dùng skill literature-review. Hãy đọc các bài nghiên cứu đã có và lập một Ma trận trích xuất tài liệu dạng bảng Markdown.
@@ -530,7 +527,6 @@ Lưu bài viết vào file tong-quan-tai-lieu/bao-cao-tong-quan-tai-lieu.md.</pr
 - Căn lề trang A4 chuẩn: Lề trên 2cm, lề dưới 2cm, lề trái 3cm, lề phải 2cm.
 - Bảng biểu (nếu có): Đóng khung rõ ràng, tiêu đề bảng in đậm phía trên.
 Tự động cài đặt thư viện cần thiết (như python-docx) nếu máy chưa có và báo đường dẫn file hoàn thành.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude tạo file <code>tong-quan-tai-lieu/Bao-cao-tong-quan-luan-an.docx</code> và báo đường dẫn. Mở bằng Microsoft Word, kiểm tra phông chữ, cỡ chữ, giãn dòng và lề trang.</p></div>
 
 <h3 id="b2-9-5">9.5. Đóng gói quy trình xuất Word thành skill</h3>
 <p>Luận án còn nhiều chương. Lần nào xuất Word cũng gõ lại cả tràng yêu cầu phông chữ, lề, giãn dòng thì tốn công và dễ sót. Bạn vừa làm tay xong ở mục 9.4, giờ đóng gói nó thành skill.</p>
@@ -543,7 +539,6 @@ Tự động cài đặt thư viện cần thiết (như python-docx) nếu máy
 Khi tạo xong, giải thích ngắn gọn cho tôi.</pre></div>
 <p>Mở phiên mới (hoặc đóng mở lại Claude Code), hỏi <code>Hãy liệt kê các skill của bạn xem đã có skill xuat-word-luan-van chưa?</code>, rồi chạy thử bằng đúng một câu, không nhắc lại quy tắc phông chữ hay lề:</p>
 <div class="prompt" data-nguon="them" data-label="Thử skill xuat-word-luan-van"><pre>Dùng skill xuat-word-luan-van để xuất lại file tong-quan-tai-lieu/research-gap.md ra file Word (.docx) cho tôi.</pre></div>
-<div class="callout result"><p class="callout-title">Kết quả mong đợi</p><p>Claude gọi skill xuat-word-luan-van và tạo file Word đúng thể thức mà bạn không phải dặn lại quy tắc nào.</p></div>
 `
     },
     {
