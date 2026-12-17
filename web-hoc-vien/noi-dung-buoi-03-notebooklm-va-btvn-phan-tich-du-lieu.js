@@ -1,6 +1,7 @@
 /*
  * Nội dung Buổi 3 - Claude x NotebookLM: tổng quan tài liệu có trích dẫn, kèm bài tập về nhà phân tích dữ liệu.
- * Phần trên lớp (Phần 0-1, A-F, prompt 3.1 - 3.28) bám đúng slide 03-buoi-03-phan-tich-du-lieu-va-bao-cao/buoi-03-slide-phan-tich-du-lieu-va-bao-cao.html,
+ * Phần trên lớp (Phần 0-1, A-E, prompt 3.1 - 3.23) bám đúng slide; Phần F dùng 2 prompt Notion giảng viên chạy trên lớp (3.24 - 3.25).
+ * Slide gốc: 03-buoi-03-phan-tich-du-lieu-va-bao-cao/buoi-03-slide-phan-tich-du-lieu-va-bao-cao.html,
  * prompt chép nguyên văn từ slide nên số prompt trên web trùng số trên slide.
  * Phần BTVN (mục 5.1 - 9.4) là quy trình phân tích dữ liệu khảo sát, học viên tự chạy prompt BTVN 1 - BTVN 15 ở nhà.
  * Bộ số tự chấm (mục 9.3) tính lại từ file CSV, khớp sản phẩm mẫu san-pham-mau/bao-cao-phan-tich-du-lieu.md.
@@ -11,7 +12,7 @@
   navTitle: "NotebookLM và tổng quan",
   title: "Claude x NotebookLM: tổng quan tài liệu có trích dẫn",
   lead: "Để NotebookLM giữ kho nguồn, để Claude làm việc trên đoạn trích thật, rồi lưu tiến độ lên Notion. Từ một kho hàng chục bài báo đến research gap có bằng chứng, ma trận tài liệu và bản tổng quan APA 7 xuất Word. Phần phân tích dữ liệu định lượng là bài tập về nhà.",
-  deliverable: "Notebook đề tài nối với Claude, research gap và ma trận tài liệu có đoạn trích, bản tổng quan APA 7 xuất Word kèm skill, workspace Notion lưu kho tài liệu và tiến độ. Bài tập về nhà: báo cáo phân tích dữ liệu khảo sát xuất Word.",
+  deliverable: "Notebook đề tài nối với Claude, research gap và ma trận tài liệu có đoạn trích, bản tổng quan APA 7 xuất Word kèm skill, workspace Notion tự lưu công việc nghiên cứu. Bài tập về nhà: báo cáo phân tích dữ liệu khảo sát xuất Word.",
   docs: [
     { label: "Slide Buổi 3", href: "03-buoi-03-phan-tich-du-lieu-va-bao-cao/buoi-03-slide-phan-tich-du-lieu-va-bao-cao.html" },
     { label: "Bài giảng BTVN phân tích dữ liệu", href: "https://github.com/cesglobal-vn/ai-agent-for-research-hocvien/blob/main/03-buoi-03-phan-tich-du-lieu-va-bao-cao/buoi-03-phan-tich-du-lieu-va-bao-cao.md" }
@@ -28,7 +29,7 @@
   <div class="card"><h4>Một notebook nối với Claude</h4><p>Notebook chứa các bài báo thật của đề tài. Claude hỏi notebook qua MCP, nhận câu trả lời kèm đoạn trích nguyên văn.</p></div>
   <div class="card"><h4>Research gap và ma trận tài liệu</h4><p>3 khoảng trống nghiên cứu kèm câu hỏi nghiên cứu, ma trận mỗi dòng một bài. Mọi ý đều truy được về đoạn gốc.</p></div>
   <div class="card"><h4>Bản tổng quan APA 7 và skill</h4><p>Phần tổng quan tài liệu khoảng 1200 từ, xuất Word đúng format, kèm một skill để lần sau xuất lại chỉ bằng một câu.</p></div>
-  <div class="card"><h4>Workspace Notion cho đề tài</h4><p>Bảng kho tài liệu, việc cần làm, nhật ký làm việc. Claude ghi lên Notion khi bạn bảo "chốt buổi".</p></div>
+  <div class="card"><h4>Workspace Notion cho nghiên cứu</h4><p>Bảng, lịch công việc, dự án nghiên cứu, công việc hằng ngày. Claude tự lưu công việc, dữ kiện, việc đã xong lên Notion.</p></div>
 </div>
 
 <h3 id="b3-0-2">0.2. Mạch của buổi học</h3>
@@ -37,7 +38,7 @@
   <li><b>Phần 1:</b> hiểu vì sao nhiều nguồn thì Claude đọc thẳng tốn token, khó trích nguồn, và NotebookLM giải chỗ này thế nào.</li>
   <li><b>Phần A-D:</b> dựng kho nguồn, tìm khoảng trống có bằng chứng, viết bản tổng quan, đóng gói skill (prompt 3.1 - 3.18).</li>
   <li><b>Phần E:</b> Studio của NotebookLM (mind map, slide, bảng, báo cáo, podcast), làm nếu còn giờ (prompt 3.19 - 3.23).</li>
-  <li><b>Phần F:</b> nối Notion để lưu kho tài liệu và tiến độ (prompt 3.24 - 3.28).</li>
+  <li><b>Phần F:</b> nối Notion, dựng workspace và để Claude tự lưu công việc (prompt 3.24 - 3.25).</li>
 </ul>
 <p>Làm tuần tự trong một phiên Claude Code: bước sau dùng kết quả của bước trước. Số prompt trên web trùng với số prompt trên slide.</p>
 
@@ -207,9 +208,9 @@ Sau đó bổ sung vào CLAUDE.md quy tắc: khi cần thông tin từ nhiều b
 <div class="callout warn"><p class="callout-title">Trước khi coi là xong</p><p>Tự kiểm các chỗ [CẦN NGUỒN] bằng Google Scholar hoặc DOI. Chưa kiểm được thì để trống, không để AI điền. Bản 1200 từ chỉ là bản nháp đầu.</p></div>
 
 <h3 id="b3-c-3">C.3. Xuất Word đúng format</h3>
-<p>Chọn một trong hai hướng, tùy bạn đã có file mẫu của trường hay chưa.</p>
+<p>Chọn một trong hai hướng, tùy bạn đã có file mẫu của trường hay chưa. Trường chưa phát file mẫu thì dùng file mẫu minh họa gửi kèm ở prompt 3.15b: A4, Times New Roman 13, giãn dòng 1,5, lề trên 3,5 cm, dưới 3 cm, trái 3,5 cm, phải 2 cm, tiêu đề chương in hoa căn giữa, mục đánh số 1.1, 1.1.1, bảng và hình đánh số theo chương. Tải file về, chép vào thư mục dự án rồi thay <code>[đường dẫn]</code> bằng đường dẫn file đó, hoặc kéo file vào khung chat cùng prompt.</p>
 <div class="prompt" data-nguon="lop" data-label="3.15a. Chưa có mẫu của trường"><pre>Xuất bản tổng quan vừa viết ra file Word để gửi giảng viên hướng dẫn, đúng format báo cáo nghiên cứu chuẩn Việt Nam: A4, Times New Roman 13, giãn dòng 1.5, lề trên 2cm dưới 2cm trái 3cm phải 2cm, căn đều, đánh số trang, tài liệu tham khảo APA 7. Lưu vào thư mục file xuất, báo tôi đường dẫn.</pre></div>
-<div class="prompt" data-nguon="lop" data-label="3.15b. Đã có mẫu của trường"><pre>Tôi có file mẫu định dạng của trường ở [đường dẫn]. Xuất bản tổng quan ra Word sao cho font, cỡ chữ, giãn dòng, lề, kiểu tiêu đề, cách đánh số giống file mẫu. Lưu vào thư mục file xuất, báo tôi đường dẫn.</pre></div>
+<div class="prompt" data-nguon="lop" data-label="3.15b. Đã có mẫu của trường" data-file="03-buoi-03-phan-tich-du-lieu-va-bao-cao/demo/mau-tai-lieu/Mẫu định dạng báo cáo nghiên cứu của trường.docx"><pre>Tôi có file mẫu định dạng của trường ở [đường dẫn]. Xuất bản tổng quan ra Word sao cho font, cỡ chữ, giãn dòng, lề, kiểu tiêu đề, cách đánh số giống file mẫu. Lưu vào thư mục file xuất, báo tôi đường dẫn.</pre></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Cỡ chữ thân bài (13 hay 14) và lề khác nhau tùy trường. Có file mẫu thì dùng hướng b cho chính xác. Mở file Word kiểm lại font, lề, bảng.</p></div>
 `
     },
@@ -252,7 +253,7 @@ Sau đó bổ sung vào CLAUDE.md quy tắc: khi cần thông tin từ nhiều b
     {
       id: "b3-phan-f",
       badge: "Phần F",
-      title: "Lưu kho tài liệu và tiến độ lên Notion",
+      title: "Lưu công việc lên Notion",
       html: `
 <h3 id="b3-f-1">F.1. Một cổng MCP, nhiều công cụ</h3>
 <p>MCP (Model Context Protocol) là chuẩn mở để Claude cắm vào công cụ bên ngoài. NotebookLM là một phích cắm, Notion là phích cắm thứ hai.</p>
@@ -260,27 +261,21 @@ Sau đó bổ sung vào CLAUDE.md quy tắc: khi cần thông tin từ nhiều b
   <tr><th>Nơi</th><th>Vai trò</th><th>Giữ gì</th></tr>
   <tr><td>NotebookLM</td><td>Đọc và tra: kho nguồn</td><td>Bài báo, tài liệu. Trả lời có trích dẫn.</td></tr>
   <tr><td>Claude Code</td><td>Làm và viết: project</td><td>Ma trận, research gap, bản thảo, file Word nằm trong máy.</td></tr>
-  <tr><td>Notion</td><td>Ghi và theo dõi: sổ tay tiến độ</td><td>Kho tài liệu dạng bảng, việc cần làm, nhật ký làm việc. Xem được cả trên điện thoại.</td></tr>
+  <tr><td>Notion</td><td>Ghi và theo dõi: sổ tay tiến độ</td><td>Lịch công việc, dự án nghiên cứu, công việc hằng ngày. Xem được cả trên điện thoại.</td></tr>
 </table></div>
 <div class="callout analogy"><p class="callout-title">Ví von dễ hiểu</p><p>MCP giống cổng sạc USB-C: thiết bị nào làm đúng chuẩn đều cắm vào được. NotebookLM, Notion, Google Drive mỗi bên có một phích cắm chuẩn MCP, Claude cắm vào là dùng, theo quyền của chính tài khoản bạn.</p></div>
 
-<h3 id="b3-f-2">F.2. Nối Notion, dựng workspace đề tài</h3>
-<p>Cài Notion cho máy tính, đăng nhập đúng tài khoản bạn định lưu việc nghiên cứu. Chạy 3.24 trước, chưa nối được thì làm theo hướng dẫn Claude đưa ra. Link ở 3.25 là trang Notion viết sẵn cho AI agent.</p>
-<div class="prompt" data-nguon="lop" data-label="3.24. Kiểm tra kết nối Notion"><pre>Bạn có kết nối connector hoặc MCP với Notion của tôi không? Nếu chưa, hướng dẫn tôi kết nối từng bước.</pre></div>
-<div class="prompt" data-nguon="lop" data-label="3.25. Dựng workspace cho đề tài"><pre>https://developers.notion.com/prompts/setup.md
-Đọc nội dung trong link, sau đó dựng workspace Notion phục vụ đề tài trong CLAUDE.md: một trang chủ đề tài, bảng Kho tài liệu, bảng Việc cần làm, bảng Nhật ký làm việc. Trình bày cấu trúc cho tôi duyệt trước khi tạo, không xóa trang có sẵn.</pre></div>
-<div class="callout warn"><p class="callout-title">Lưu ý</p><p>Trang đăng nhập và hỏi quyền của Notion thì bạn tự bấm, không gửi mật khẩu cho Claude. Prompt 3.25 bắt Claude trình bày cấu trúc trước: đọc kỹ rồi mới đồng ý. Claude có thể đề nghị lịch chạy định kỳ hay sửa cài đặt, chỉ đồng ý khi hiểu rõ nó làm gì.</p></div>
+<h3 id="b3-f-2">F.2. Dựng workspace Notion cho nghiên cứu</h3>
+<p>Cài Notion cho máy tính, đăng nhập đúng tài khoản bạn định lưu việc nghiên cứu. Link trong prompt là trang Notion viết sẵn cho AI agent: Claude đọc rồi tự kết nối và dựng workspace theo CLAUDE.md của bạn. Chưa kết nối được thì làm theo các bước Claude hướng dẫn.</p>
+<div class="prompt" data-nguon="lop" data-label="3.24. Dựng workspace Notion cho nghiên cứu"><pre>https://developers.notion.com/prompts/setup.md
+Đọc nội dung trong link sau đó set up workspace để hỗ trợ tôi trong công việc nghiên cứu và công việc hằng ngày theo CLAUDE.md của tôi
+Workspace gồm table, lịch công việc, dự án nghiên cứu, công việc hằng ngày,... sao cho công việc và dữ liệu được sắp xếp 1 cách khoa học, thứ tự và có hệ thống để AI dễ dàng tìm kiếm sau này</pre></div>
+<div class="callout warn"><p class="callout-title">Lưu ý</p><p>Trang đăng nhập và hỏi quyền của Notion thì bạn tự bấm, không gửi mật khẩu cho Claude. Claude có thể đề nghị lịch chạy định kỳ hay sửa cài đặt, chỉ đồng ý khi hiểu rõ nó làm gì.</p></div>
 
-<h3 id="b3-f-3">F.3. Đưa kho nguồn và research gap lên Notion</h3>
-<p>Nối ba nơi lại: danh sách nguồn từ notebook, kết quả từ project, việc còn dở thành checklist.</p>
-<div class="prompt" data-nguon="lop" data-label="3.26. Đồng bộ kho tài liệu lên Notion"><pre>Lấy danh sách nguồn trong notebook [tên notebook] và thêm vào bảng Kho tài liệu trên Notion: tác giả, năm, tên bài, DOI hoặc link, trạng thái (Đã nạp / Lỗi / Cần kiểm chứng). Nguồn nào đã có thì không thêm trùng.</pre></div>
-<div class="prompt" data-nguon="lop" data-label="3.27. Đưa research gap và việc còn dở lên Notion"><pre>Tạo trang "Research gap - [ngày]" trong workspace đề tài: chép 3 research gap và câu hỏi nghiên cứu từ file đã lưu, kèm đường dẫn file ma trận và bản tổng quan trong máy. Mỗi chỗ còn [CẦN NGUỒN] thành một việc trong bảng Việc cần làm.</pre></div>
-<div class="callout note"><p class="callout-title">Ghi nhớ</p><p>Notion là bản theo dõi, không phải bản gốc: file trong project vẫn là bản chính thức. Notion giữ danh sách và tiến độ để xem nhanh, kể cả trên điện thoại.</p></div>
-
-<h3 id="b3-f-4">F.4. Gõ "chốt buổi", Claude tự ghi nhật ký</h3>
-<p>Ghi quy tắc vào CLAUDE.md của dự án: chỉ ghi Notion khi bạn bảo, không ghi lung tung. Quy tắc nằm ở CLAUDE.md dự án nên chỉ áp dụng cho đề tài này.</p>
-<div class="prompt" data-nguon="lop" data-label="3.28. Quy tắc chốt buổi tự lưu"><pre>Bổ sung vào CLAUDE.md của dự án này: cuối mỗi buổi làm việc, khi tôi gõ "chốt buổi", bạn tóm tắt việc đã làm, file đã tạo, việc còn dở, rồi ghi một dòng vào bảng Nhật ký làm việc trên Notion. Không tự ghi Notion khi tôi chưa gõ "chốt buổi".</pre></div>
-<div class="callout result"><p class="callout-title">Thử ngay</p><p>Mở phiên mới, gõ <b>chốt buổi</b>. Mở Notion xem bảng Nhật ký làm việc đã có dòng mới chưa: ngày, việc đã làm (dựng notebook, 3 research gap), file đã tạo (ma trận, bản tổng quan, file Word), việc còn dở (kiểm các chỗ [CẦN NGUỒN]).</p></div>
+<h3 id="b3-f-3">F.3. Tự lưu công việc vào Notion</h3>
+<p>Ghi một lần vào CLAUDE.md global, từ đó mọi phiên làm việc với Claude đều tự lưu công việc, dữ kiện, việc đã xong lên Notion, không phải dặn lại.</p>
+<div class="prompt" data-nguon="lop" data-label="3.25. Tự lưu công việc vào Notion"><pre>Ghi vào CLAUDE.md global giúp tôi, khi tôi và bạn cùng làm việc và trao đổi, thì công việc, dữ kiện, việc hoàn thành,... sẽ được tự động lưu vào notion</pre></div>
+<div class="callout note"><p class="callout-title">Ghi nhớ</p><p>Notion là bản theo dõi, không phải bản gốc: file trong project vẫn là bản chính thức. Notion giữ danh sách và tiến độ để xem nhanh, kể cả trên điện thoại. Sửa CLAUDE.md xong nên mở phiên mới để quy tắc có hiệu lực.</p></div>
 `
     },
     {
@@ -601,16 +596,14 @@ NGUYÊN TẮC BẮT BUỘC:
       title: "Bài tập về nhà và chuẩn bị buổi sau",
       html: `
 <h3 id="b3-bai-tap-1">1. Bài tập về nhà</h3>
-<p>Bài 1-3 làm trên đề tài thật của bạn, không dùng đề tài mẫu. Nhớ gõ "chốt buổi" sau mỗi lần làm để nhật ký trên Notion ghi lại tiến độ.</p>
+<p>Bài 1-3 làm trên đề tài thật của bạn, không dùng đề tài mẫu.</p>
 <h4>Bài 1: Nạp đủ 20 nguồn (30 phút)</h4>
 <ul>
   <li>Bổ sung notebook lên ít nhất 20 nguồn thật.</li>
-  <li>Cập nhật bảng Kho tài liệu trên Notion bằng prompt 3.26.</li>
 </ul>
 <h4>Bài 2: Xử lý [CẦN NGUỒN] (45 phút)</h4>
 <ul>
   <li>Tự kiểm từng chỗ [CẦN NGUỒN] bằng Google Scholar hoặc DOI.</li>
-  <li>Kiểm xong đánh dấu hoàn thành trong bảng Việc cần làm trên Notion.</li>
 </ul>
 <h4>Bài 3: Kiểm chéo ma trận (30 phút)</h4>
 <ul>
@@ -633,7 +626,7 @@ NGUYÊN TẮC BẮT BUỘC:
   <li>File research gap đã đối chiếu đoạn trích, kiểm 3 khẳng định quan trọng.</li>
   <li>Ma trận tài liệu, dàn ý, bản tổng quan APA 7 và bản Word.</li>
   <li>Một skill xuất Word đã chạy thử được.</li>
-  <li>Workspace Notion có kho tài liệu, việc cần làm, nhật ký.</li>
+  <li>Workspace Notion cho nghiên cứu, CLAUDE.md global có quy tắc tự lưu công việc vào Notion.</li>
   <li>(BTVN) Bộ dữ liệu sạch 302 quan sát và báo cáo phân tích 8 phần xuất Word, số khớp bảng tự chấm.</li>
 </ul>
 <p><b>Hiểu để dùng sau:</b></p>
@@ -650,7 +643,7 @@ NGUYÊN TẮC BẮT BUỘC:
 <ul>
   <li><b>Notebook đề tài:</b> kho nguồn đã nạp và kết nối vẫn chạy. Cầu nối báo hết phiên thì đăng nhập lại trước buổi.</li>
   <li><b>Project và bản thảo:</b> ma trận, research gap, bản tổng quan, skill xuất Word trong project Buổi 1.</li>
-  <li><b>Nhật ký Notion:</b> danh sách việc còn dở, để buổi sau giao cho các agent xử lý.</li>
+  <li><b>Notion:</b> công việc và việc còn dở Claude đã lưu, để buổi sau giao cho các agent xử lý.</li>
 </ul>
 `
     }

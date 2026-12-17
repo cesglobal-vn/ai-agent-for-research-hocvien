@@ -20,9 +20,7 @@
     .map((m) => ({ id: m[1], title: stripTags(m[2]) }));
   const tocLabel = (section) => {
     const num = /^Phần\s+(\d+|[A-Z])$/.exec(section.badge || "");
-    if (num) return `${num[1]}. ${section.title}`;
-    // Phần bài tập về nhà: gắn chữ BTVN trước tên để học viên nhận ra trong mục lục
-    return section.badge === "BTVN" ? `BTVN: ${section.title}` : section.title;
+    return num ? `${num[1]}. ${section.title}` : section.title;
   };
 
   const renderHero = (s) => `
