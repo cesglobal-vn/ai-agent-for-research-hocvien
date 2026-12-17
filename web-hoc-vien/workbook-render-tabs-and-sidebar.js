@@ -19,8 +19,10 @@
   const subHeadings = (html) => [...html.matchAll(/<h3[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)]
     .map((m) => ({ id: m[1], title: stripTags(m[2]) }));
   const tocLabel = (section) => {
-    const num = /^Phần\s+(\d+)/i.exec(section.badge || "");
-    return num ? `${num[1]}. ${section.title}` : section.title;
+    const num = /^Phần\s+(\d+|[A-Z])$/.exec(section.badge || "");
+    if (num) return `${num[1]}. ${section.title}`;
+    // Phần bài tập về nhà: gắn chữ BTVN trước tên để học viên nhận ra trong mục lục
+    return section.badge === "BTVN" ? `BTVN: ${section.title}` : section.title;
   };
 
   const renderHero = (s) => `
@@ -60,7 +62,7 @@
       <header class="hero">
         <div class="hero-meta"><span class="hero-tag">Tra cứu nhanh</span></div>
         <h1>Kho prompt</h1>
-        <p class="hero-lead">Tất cả prompt của 4 buổi, xếp theo thứ tự trong bài. Nhãn <b>Trên lớp</b> là prompt giảng viên chạy trong buổi học, <b>Thực hành thêm</b> là prompt để bạn luyện thêm sau buổi. Bấm Sao chép để dán vào Claude Code, bấm "Xem trong bài" để đọc phần lý thuyết đi kèm.</p>
+        <p class="hero-lead">Tất cả prompt của 4 buổi, xếp theo thứ tự trong bài. Nhãn <b>Trên lớp</b> là prompt giảng viên chạy trong buổi học, <b>Thực hành thêm</b> là prompt để bạn luyện thêm sau buổi, <b>BTVN</b> là bài tập về nhà: tự chạy lần lượt theo thứ tự. Bấm Sao chép để dán vào Claude Code, bấm "Xem trong bài" để đọc phần lý thuyết đi kèm.</p>
       </header>
       <div id="prompt-bank"></div>
     </div>`;

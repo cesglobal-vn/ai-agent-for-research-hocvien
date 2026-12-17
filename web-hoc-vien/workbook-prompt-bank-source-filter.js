@@ -1,5 +1,5 @@
 /*
- * Bộ lọc nguồn prompt trong tab "Kho prompt": Tất cả / Trên lớp / Thực hành thêm.
+ * Bộ lọc nguồn prompt trong tab "Kho prompt": Tất cả / Trên lớp / Thực hành thêm / BTVN.
  * Đọc data-nguon trên từng .prompt-bank-item (do workbook-prompts-search-and-theme.js gắn), nên phải chạy sau file đó.
  */
 (function () {
@@ -12,6 +12,7 @@
     { key: "", text: "Tất cả" },
     { key: "lop", text: "Trên lớp" },
     { key: "them", text: "Thực hành thêm" },
+    { key: "btvn", text: "BTVN" },
   ];
   const countOf = (key) => (key ? items.filter((it) => it.dataset.nguon === key).length : items.length);
 

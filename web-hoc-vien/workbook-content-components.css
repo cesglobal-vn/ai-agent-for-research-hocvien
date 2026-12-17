@@ -130,11 +130,12 @@ a.file::before {
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 4h2v8.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3V4ZM5 18h14v2H5v-2Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* Nhãn nguồn prompt: Trên lớp / Thực hành thêm */
+/* Nhãn nguồn prompt: Trên lớp / Thực hành thêm / BTVN (bài tập về nhà) */
 .prompt-tools { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 .prompt-src { font-size: 12px; font-weight: 700; white-space: nowrap; padding: 3px 9px; border-radius: 999px; border: 1px solid; }
 .prompt-src.lop { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-text); }
 .prompt-src.them { background: transparent; border-color: currentColor; color: var(--muted); }
+.prompt-src.btvn { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
 
 /* Tab Kho prompt */
 .prompt-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }

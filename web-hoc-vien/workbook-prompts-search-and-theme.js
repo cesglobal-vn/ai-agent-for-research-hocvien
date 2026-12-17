@@ -18,6 +18,7 @@
   const NGUON = {
     lop: { text: "Trên lớp", hint: "Prompt giảng viên chạy trong buổi học" },
     them: { text: "Thực hành thêm", hint: "Prompt để bạn luyện thêm sau buổi, không chạy trên lớp" },
+    btvn: { text: "BTVN", hint: "Bài tập về nhà: tự chạy lần lượt sau buổi học, không làm trên lớp" },
   };
   // File cần gửi kèm (data-file="đường/dẫn/1|đường/dẫn/2", tính từ gốc web): học viên kéo file vào khung chat cùng prompt
   const buildAttach = (files) => !files.length ? "" : `
@@ -69,11 +70,13 @@
     group.id = `kho-${s.id}`;
     group.innerHTML = `<div class="section-header"><span class="section-badge">Buổi ${s.number}</span><h2>${escapeHtml(s.title)}</h2></div><div class="section-body"></div>`;
     const body = group.querySelector(".section-body");
+    // Nhãn đã mang số riêng (vd "3.2a. ...", "BTVN 3. ...", số khớp slide) thì giữ nguyên, còn lại đánh số theo thứ tự trong buổi
+    const hasOwnNumber = (label) => /^(\d+\.\d+[a-z]?|BTVN( thêm)? \d+)\. /.test(label);
     list.forEach((p, i) => {
       const item = document.createElement("div");
       item.className = "prompt-bank-item";
       item.dataset.nguon = p.nguon;
-      item.appendChild(buildPromptBox(`${s.number}.${i + 1}. ${p.label}`, p.text, p.nguon, p.files));
+      item.appendChild(buildPromptBox(hasOwnNumber(p.label) ? p.label : `${s.number}.${i + 1}. ${p.label}`, p.text, p.nguon, p.files));
       const source = document.createElement("p");
       source.className = "prompt-bank-source";
       source.innerHTML = `<a href="#${p.anchorId}">Xem trong bài: ${escapeHtml(p.sectionTitle)}</a>`;
