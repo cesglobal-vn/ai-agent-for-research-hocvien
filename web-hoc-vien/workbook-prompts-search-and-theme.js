@@ -71,12 +71,13 @@
     group.innerHTML = `<div class="section-header"><span class="section-badge">Buổi ${s.number}</span><h2>${escapeHtml(s.title)}</h2></div><div class="section-body"></div>`;
     const body = group.querySelector(".section-body");
     // Nhãn đã mang số riêng (vd "3.2a. ...", "BTVN 3. ...", số khớp slide) thì giữ nguyên, còn lại đánh số theo thứ tự trong buổi
-    const hasOwnNumber = (label) => /^(\d+\.\d+[a-z]?|BTVN( thêm)? \d+)\. /.test(label);
-    list.forEach((p, i) => {
+    const hasOwnNumber = (label) => /^(\d+\.\d+[a-z]?|(BTVN( thêm)?|Video) \d+)\. /.test(label);
+    let autoNo = 0;
+    list.forEach((p) => {
       const item = document.createElement("div");
       item.className = "prompt-bank-item";
       item.dataset.nguon = p.nguon;
-      item.appendChild(buildPromptBox(hasOwnNumber(p.label) ? p.label : `${s.number}.${i + 1}. ${p.label}`, p.text, p.nguon, p.files));
+      item.appendChild(buildPromptBox(hasOwnNumber(p.label) ? p.label : `${s.number}.${++autoNo}. ${p.label}`, p.text, p.nguon, p.files));
       const source = document.createElement("p");
       source.className = "prompt-bank-source";
       source.innerHTML = `<a href="#${p.anchorId}">Xem trong bài: ${escapeHtml(p.sectionTitle)}</a>`;

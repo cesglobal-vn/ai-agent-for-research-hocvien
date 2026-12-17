@@ -31,7 +31,7 @@
 </div>
 
 <h3 id="b4-0-2">0.2. Mạch của buổi học</h3>
-<div class="flow"><span>Phân biệt 4 khái niệm</span><span>Subagent đọc 5 bài báo</span><span>Agent chuyên trách</span><span>Agent Team</span><span>Agent Office</span><span>Rà văn phong</span><span>Làm sạch ký tự ẩn</span><span>Câu hỏi phản biện</span><span>Quy trình cá nhân</span></div>
+<div class="flow"><span>Video giới thiệu đề tài</span><span>Phân biệt 4 khái niệm</span><span>Subagent đọc 5 bài báo</span><span>Agent chuyên trách</span><span>Agent Team</span><span>Agent Office</span><span>Rà văn phong</span><span>Làm sạch ký tự ẩn</span><span>Câu hỏi phản biện</span><span>Quy trình cá nhân</span></div>
 <div class="callout tip"><p class="callout-title">Mẹo</p><p>Làm theo thứ tự, đừng nhảy cóc. Agent Office ở Phần 6 dựng từ sơ đồ đội ở Phần 5; câu hỏi phản biện ở Phần 8 dùng agent phản biện tạo ở Phần 4.</p></div>
 
 <h3 id="b4-0-3">0.3. Chuẩn bị trước buổi</h3>
@@ -42,7 +42,28 @@
   <li>5 bài báo dạng PDF: dùng 5 bài mẫu tải ở Phần 2, hoặc 5 bài báo thật của đề tài bạn.</li>
   <li>Một đoạn bản thảo cần rà soát, ví dụ đoạn Thảo luận trong báo cáo phân tích dữ liệu Buổi 3.</li>
   <li>Một ảnh văn phòng 3D bạn thích (tìm trên mạng), dùng làm hình tham khảo khi dựng Agent Office.</li>
+  <li>Tiện ích Claude in Chrome đã cài và tài khoản Google để tạo giọng đọc trên Google AI Studio (phần Mở đầu).</li>
 </ul>
+`
+    },
+
+    {
+      id: "b4-video",
+      badge: "Mở đầu",
+      title: "Tạo video giới thiệu đề tài",
+      html: `
+<p>Mở đầu buổi bằng một sản phẩm nhìn thấy ngay: video 45 giây giới thiệu đề tài của bạn, có giọng đọc, hiệu ứng âm thanh và nhạc. Claude tự viết kịch bản từ CLAUDE.md, dựng hình bằng code theo một phong cách phim có sẵn, còn giọng đọc tạo trên Google AI Studio qua Claude in Chrome.</p>
+
+<h3 id="b4-video-1">Cài bộ skill làm video lemo-opuscar</h3>
+<p>Lemo-Opuscar là bộ skill làm phim hoàn toàn bằng code, có sẵn 99 phong cách để chọn (xem trước ở <a href="https://lemomo-ai.github.io/lemo-opuscar/" target="_blank" rel="noopener">trang giới thiệu</a>). Skill do bên thứ ba viết: như đã học ở Buổi 2, xem qua nội dung và mức độ an toàn trước khi cài.</p>
+<div class="prompt" data-nguon="lop" data-label="Video 1. Cài bộ skill lemo-opuscar"><pre>https://github.com/lemomo-ai/lemo-opuscar
+cài bộ skill này cho tôi nhé. Đặt tại thư mục skill cấp project</pre></div>
+<div class="callout tip"><p class="callout-title">Mẹo</p><p>Bộ skill chạy tốt nhất khi Claude làm ở mức suy nghĩ cao: gõ <code>/effort high</code> trước khi làm video. Cài xong, đóng và mở lại Claude Code để nạp skill mới.</p></div>
+
+<h3 id="b4-video-2">Làm video 45 giây giới thiệu đề tài</h3>
+<p>Cần cài sẵn tiện ích <b>Claude in Chrome</b> và có tài khoản Google để vào Google AI Studio tạo giọng đọc.</p>
+<div class="prompt" data-nguon="lop" data-label="Video 2. Làm video 45 giây giới thiệu đề tài"><pre>Sử dụng skill vừa cài đặt, đọc nội dung trong CLAUDE.md và đề tài của tôi, dựa vào đây tự viết kịch bản và làm cho tôi video 45 giây để giới thiệu về đề tài này. Có giọng đọc, sound effect, nhạc,... sao cho thu hút. Phần voice thì bạn sẽ dùng AI Studio để tạo voice cho tôi. Bạn hãy dùng Claude in Chrome để tự thao tác tạo voice cho tôi. Nếu cần đăng nhập thì dừng lại hướng dẫn tôi. Dùng giọng đọc nam, sao cho phù hợp, nhanh nhẹn, thu hút</pre></div>
+<div class="callout warn"><p class="callout-title">Lưu ý</p><p>Trang đăng nhập Google thì bạn tự đăng nhập, không gửi mật khẩu cho Claude. Làm video tốn thời gian máy chạy hơn hẳn các việc khác, cứ để Claude làm đến khi xong. Nếu Claude xin cài thêm công cụ để dựng video, đọc kỹ đó là công cụ gì rồi mới đồng ý.</p></div>
 `
     },
 
