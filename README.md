@@ -1,4 +1,4 @@
-# 🎓 K3 - Bộ Kỹ Năng AI Cho Nghiên Cứu Khoa Học & Luận Án Tiến Sĩ
+# 🎓 Bộ Kỹ Năng AI Cho Nghiên Cứu Khoa Học & Luận Án Tiến Sĩ
 
 > Khóa học và bộ công cụ giúp **nghiên cứu sinh, giảng viên và học viên cao học** làm chủ **AI Agent (Claude Code)** để hỗ trợ nghiên cứu khoa học: thiết lập workspace, tổng quan tài liệu, phân tích dữ liệu định lượng, viết báo cáo học thuật chuẩn APA 7 và xây dựng portfolio nghiên cứu.
 >
@@ -10,7 +10,6 @@
 <p align="center">
   <img alt="Tiếng Việt" src="https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-100%25%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-brightgreen">
   <img alt="Đối tượng" src="https://img.shields.io/badge/%C4%90%E1%BB%91i%20t%C6%B0%E1%BB%A3ng-Nghi%C3%AAn%20C%E1%BB%A9u%20Sinh%20%7C%20Gi%E1%BA%A3ng%20Vi%C3%AAn-blue">
-  <img alt="Khóa" src="https://img.shields.io/badge/Kh%C3%B3a-K3%20NCKH-orange">
   <img alt="Skill" src="https://img.shields.io/badge/Skill-10%20k%E1%BB%B9%20n%C4%83ng%20AI-purple">
 </p>
 
