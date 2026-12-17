@@ -1,0 +1,120 @@
+/*
+ * Khối minh họa cho slide dùng chung (nạp sau slide-blueprint-theme.css):
+ * huy hiệu logo, sơ đồ luồng có mũi tên, biểu đồ thanh, khung hỏi đáp có trích dẫn, chồng file PDF, dải lộ trình buổi.
+ * Logo nằm ở slide-chung/logo/ (tải từ Wikimedia Commons).
+ *
+ * <span class="logo-chip"><img src="../slide-chung/logo/claude-symbol.svg" alt="">Claude</span>
+ * <div class="flow"> <div class="node">...</div> <div class="link"><span>nhãn</span></div> <div class="node">...</div> </div>
+ * <div class="bars"> <div class="bar-row" style="--v:100%"><span class="bar-name">..</span><span class="bar-track"><i></i></span><span class="bar-val">..</span></div> </div>
+ * <div class="chat"> <div class="bubble user">..</div> <div class="bubble ai">.. <sup class="cite">1</sup></div> <div class="passage"><b>[1]</b> ..</div> </div>
+ * <div class="journey"> <span>01 Dựng kho</span> <span class="on">02 ...</span> </div>
+ */
+
+/* ---- Huy hiệu logo ---- */
+.logo-chip { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 20px; color: var(--ink-deep); }
+.logo-chip img { width: 34px; height: 34px; object-fit: contain; }
+.logo-xl { width: 96px; height: 96px; object-fit: contain; display: block; }
+.logo-lg { width: 64px; height: 64px; object-fit: contain; display: block; }
+.logo-md { width: 44px; height: 44px; object-fit: contain; display: inline-block; vertical-align: middle; }
+.logo-row { display: flex; align-items: center; gap: 22px; }
+.logo-plus { font-family: var(--font-mono); font-size: 34px; color: var(--ink); opacity: .6; }
+
+/* ---- Sơ đồ luồng: nút và mũi tên ---- */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.flow.center { align-items: center; }
+.node {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+  border: 1.5px solid var(--ink); background: rgba(255, 255, 255, .6); padding: 20px 18px;
+}
+.node h4 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 27px; line-height: 1.25; color: var(--ink); }
+.node p { margin: 0; font-size: 16.5px !important; line-height: 1.5 !important; color: var(--text-2) !important; }
+.node.solid { background: var(--solid); border-color: var(--solid); }
+.node.solid h4, .node.solid p { color: #fff !important; }
+.node.solid p { opacity: .88; }
+.node.dashed { border-style: dashed; background: transparent; }
+.node .who { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); opacity: .7; }
+.node.solid .who { color: #fff; }
+.link { flex: 0 0 150px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0 6px; }
+.link span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; line-height: 1.35; color: var(--ink); text-align: center; }
+.link::after {
+  content: ""; width: 100%; height: 12px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) left center / calc(100% - 12px) 2px no-repeat,
+    conic-gradient(from 225deg at 100% 50%, var(--ink) 0 90deg, transparent 0) right center / 12px 12px no-repeat;
+}
+.link.both::before {
+  content: ""; order: 3; width: 100%; height: 12px; transform: scaleX(-1);
+  background:
+    linear-gradient(var(--ink), var(--ink)) left center / calc(100% - 12px) 2px no-repeat,
+    conic-gradient(from 225deg at 100% 50%, var(--ink) 0 90deg, transparent 0) right center / 12px 12px no-repeat;
+}
+.link.both span:last-child { order: 4; }
+.link.narrow { flex-basis: 90px; }
+
+/* Nhãn số đỏ cam đánh dấu bước trong sơ đồ */
+.pin {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--gold); color: #fff; font-family: var(--font-mono); font-size: 14px; font-weight: 500; flex: none;
+}
+
+/* ---- Biểu đồ thanh ngang ---- */
+.bars { display: grid; gap: 18px; }
+.bar-row { display: grid; grid-template-columns: 300px 1fr 230px; align-items: center; gap: 18px; }
+.bar-name { font-size: 18px; line-height: 1.4; color: var(--text); }
+.bar-name small { display: block; font-size: 14px; color: var(--text-2); }
+.bar-track { height: 34px; background: rgba(31, 58, 214, .08); border: 1px solid var(--ink-faint); position: relative; }
+.bar-track i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); min-width: 6px; background: var(--ink); }
+.bar-row.warn .bar-track i { background: #c2462f; }
+.bar-row.good .bar-track i { background: #2f8f5b; }
+.bar-val { font-family: var(--font-mono); font-size: 17px; color: var(--ink-deep); }
+.slide.active .bar-track i { animation: grow .9s cubic-bezier(.2, .7, .2, 1) both .25s; }
+@keyframes grow { from { width: 0; } to { width: var(--v); } }
+
+/* ---- Khung hỏi đáp có trích dẫn ---- */
+.chat { display: flex; flex-direction: column; gap: 12px; }
+.bubble { max-width: 92%; padding: 12px 16px; font-size: 17px; line-height: 1.55; border: 1.5px solid var(--ink); background: rgba(255, 255, 255, .7); color: var(--text); }
+.bubble.user { align-self: flex-end; background: var(--solid); border-color: var(--solid); color: #fff; }
+.bubble .who { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+.bubble.user .who { color: #fff; opacity: .8; }
+.bubble .who img { width: 20px; height: 20px; }
+.cite { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin: 0 2px; padding: 0 5px; border-radius: 11px; background: var(--gold); color: #fff; font-family: var(--font-mono); font-size: 12px; vertical-align: 2px; }
+.passage { border-left: 3px solid var(--gold); background: rgba(217, 147, 47, .1); padding: 10px 14px; font-size: 15.5px; line-height: 1.5; color: var(--text); }
+.passage b { color: #8a5412; font-family: var(--font-mono); font-size: 13px; margin-right: 6px; }
+.passage small { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; color: var(--text-2); }
+
+/* ---- Chồng file PDF minh họa ---- */
+.pile { position: relative; height: 210px; }
+.pile .doc {
+  position: absolute; width: 120px; height: 152px; border: 1.5px solid var(--ink); background: #fffdf6; box-shadow: 4px 4px 0 var(--ink-faint);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--ink);
+}
+.pile .doc::before { content: ""; position: absolute; left: 12px; right: 12px; top: 16px; height: 46px; background: repeating-linear-gradient(var(--ink-faint) 0 2px, transparent 2px 9px); }
+.pile .doc b { display: inline-block; align-self: flex-start; padding: 1px 6px; background: #c2462f; color: #fff; font-size: 11px; letter-spacing: .1em; }
+.pile .doc:nth-child(1) { left: 0; top: 40px; transform: rotate(-8deg); }
+.pile .doc:nth-child(2) { left: 70px; top: 22px; transform: rotate(-3deg); }
+.pile .doc:nth-child(3) { left: 140px; top: 30px; transform: rotate(4deg); }
+.pile .doc:nth-child(4) { left: 210px; top: 14px; transform: rotate(-2deg); }
+.pile .doc:nth-child(5) { left: 280px; top: 34px; transform: rotate(7deg); }
+.pile .more { position: absolute; left: 420px; top: 80px; font-family: var(--font-serif); font-size: 40px; color: var(--ink); }
+
+/* ---- Dải lộ trình buổi: chương đang học tô đặc ---- */
+.journey { display: flex; gap: 0; border: 1.5px solid var(--ink); }
+.journey span {
+  flex: 1; padding: 10px 12px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .08em; line-height: 1.35;
+  color: var(--ink-soft); text-align: center; border-left: 1px solid var(--ink-faint);
+}
+.journey span:first-child { border-left: 0; }
+.journey span.on { background: var(--ink); color: #fff; }
+.journey span.done { color: var(--ink); background: var(--hl); }
+
+/* Thẻ có logo ở góc trên phải */
+.card.with-logo { position: relative; }
+.card.with-logo > img.corner { position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; object-fit: contain; }
+
+/* Hai cột: minh họa bên trái, chữ bên phải */
+.g11 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.g12 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.active .bar-track i { animation: none; }
+}

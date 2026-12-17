@@ -3,1488 +3,838 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Buổi 03: Quy tắc chung, MCP và phân tích dữ liệu | AI Agent for Research - CES Global</title>
+  <title>Buổi 03: Claude x NotebookLM, tổng quan tài liệu có trích dẫn | AI Agent for Research - CES Global</title>
   <link rel="icon" type="image/png" href="../web-hoc-vien/favicon-ces.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="../slide-chung/slide-blueprint-theme.css">
+  <link rel="stylesheet" href="../slide-chung/slide-logo-flow-chart-and-chat-illustration.css">
 </head>
 <body>
 <div class="stage">
-<main class="deck" data-course="AI for Research / Buổi 03" data-session-title="Quy tắc chung, MCP và phân tích dữ liệu">
+<main class="deck" data-course="AI for Research / Buổi 03" data-session-title="Claude x NotebookLM và Notion">
+
+  <!-- ===================== I. MỞ ĐẦU ===================== -->
 
   <!-- Trang 1: bìa -->
   <section class="slide cover" data-chapter="I. Mở đầu" data-title="Bìa buổi 03">
     <div class="s-body">
+      <div class="logo-row">
+        <img class="logo-lg" src="../slide-chung/logo/claude-symbol.svg" alt="Logo Claude">
+        <span class="logo-plus">+</span>
+        <img class="logo-lg" src="../slide-chung/logo/gemini-notebook-icon.svg" alt="Logo NotebookLM">
+        <span class="logo-plus">+</span>
+        <img class="logo-md" src="../slide-chung/logo/notion-logo.svg" alt="Logo Notion">
+      </div>
       <p class="eyebrow">AI Agent cho nghiên cứu khoa học và luận án tiến sĩ</p>
-      <h1>Quy tắc chung, MCP<br>và phân tích dữ liệu</h1>
-      <p class="lead">Buổi 03: từ một trợ lý đơn lẻ đến hệ thống kết nối với dữ liệu và công cụ của nhà nghiên cứu.</p>
+      <h1>Claude x NotebookLM:<br>tổng quan tài liệu có trích dẫn</h1>
+      <p class="lead">Buổi 03: để NotebookLM giữ kho nguồn, để Claude làm việc trên đoạn trích thật, rồi lưu tiến độ lên Notion.</p>
       <div class="grid g4">
-        <div class="card"><p class="label">Trụ cột 1</p><h3>Quy tắc chung cho máy</h3><p>CLAUDE.md global với 3 quy tắc giữ an toàn file. Mọi dự án mở trên máy đều tự áp dụng.</p></div>
-        <div class="card"><p class="label">Trụ cột 2</p><h3>Ngữ cảnh gọn và MCP</h3><p>Autocompact, MarkItDown đổi tài liệu sang Markdown, nối Claude với Notion qua MCP.</p></div>
-        <div class="card"><p class="label">Trụ cột 3</p><h3>Phân tích dữ liệu khảo sát</h3><p>Từ 320 phiếu thô đến báo cáo 8 phần: làm sạch, Alpha, hồi quy, trung gian, xuất Word và HTML.</p></div>
+        <div class="card"><p class="label">Trụ cột 1</p><h3>Kho nguồn có trích dẫn</h3><p>Nạp hàng chục bài báo vào NotebookLM, Claude hỏi qua MCP thay vì đọc lại từng PDF.</p></div>
+        <div class="card"><p class="label">Trụ cột 2</p><h3>Khoảng trống có bằng chứng</h3><p>Research gap, ma trận tài liệu, mỗi ý kèm đoạn trích nguyên văn để kiểm chứng.</p></div>
+        <div class="card"><p class="label">Trụ cột 3</p><h3>Báo cáo và Notion</h3><p>Bản tổng quan APA 7 xuất Word, skill dùng lại, tiến độ lưu lên Notion.</p></div>
         <div class="card solid"><p class="label">Thời lượng</p><h3>150 phút</h3><p>Live Zoom Masterclass</p></div>
       </div>
-      <p class="quote">"Khoa học chuẩn mực bắt đầu từ dữ liệu trung thực, kỷ luật hệ thống và sự minh bạch liêm chính."</p>
     </div>
-    <aside class="speaker-note">Giới thiệu mạch Buổi 3: đặt quy tắc chung cho cả máy, giữ ngữ cảnh gọn, nối Claude với Notion qua MCP, rồi đi trọn quy trình phân tích một bộ khảo sát 320 phiếu đến báo cáo hoàn chỉnh.</aside>
+    <aside class="speaker-note">Giới thiệu mạch Buổi 3: buổi 1 đã dựng project và CLAUDE.md, buổi 2 đã cho Claude đọc bài báo. Hôm nay giải bài toán khi có hàng chục nguồn: để NotebookLM giữ kho, Claude hỏi qua MCP, mọi ý đều có đoạn trích. Cuối buổi nối Notion để lưu tiến độ.</aside>
   </section>
 
-  <!-- Trang 2: bốn thứ mang về -->
+  <!-- Trang 2: mang về -->
   <section class="slide" data-chapter="I. Mở đầu" data-title="Bốn thứ mang về sau buổi">
     <div class="s-head">
       <div>
         <p class="eyebrow">Cam kết đầu ra Buổi 03</p>
         <h2>Bốn thứ bạn mang về sau buổi</h2>
-        <p class="lead">Ở Buổi 1 và 2, Claude làm việc trong từng dự án riêng lẻ. Buổi này nâng lên một bậc.</p>
+        <p class="lead">Tất cả nằm trong project nghiên cứu bạn dựng ở Buổi 1, lưu đúng thư mục theo CLAUDE.md.</p>
       </div>
       <span class="tag-box">4 sản phẩm</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
       <div class="grid g2 fill">
-        <div class="card"><p class="label">01 / Quy tắc chung</p><h3>Bộ quy tắc chung cho máy</h3><p>File CLAUDE.md global với 3 quy tắc giữ an toàn file. Mọi dự án mở trên máy đều tự áp dụng, không phải dặn lại.</p></div>
-        <div class="card"><p class="label">02 / Đọc tài liệu</p><h3>Claude đọc tài liệu gọn hơn</h3><p>MarkItDown đổi PDF, Word, Excel sang Markdown trước khi đọc. Mức autocompact giúp phiên làm việc dài không bị rối.</p></div>
-        <div class="card"><p class="label">03 / Kết nối</p><h3>Kết nối MCP với Notion</h3><p>Claude đọc và ghi vào Notion của bạn, dựng sẵn workspace nghiên cứu và tự lưu công việc sau mỗi buổi.</p></div>
-        <div class="card solid"><p class="label">04 / Dữ liệu</p><h3>Báo cáo phân tích dữ liệu</h3><p>Từ 320 phiếu khảo sát thô đến báo cáo 8 phần: làm sạch, thống kê mô tả, Cronbach's Alpha, hồi quy, kiểm định trung gian, xuất Word và HTML.</p></div>
+        <div class="card with-logo"><img class="corner" src="../slide-chung/logo/gemini-notebook-icon.svg" alt=""><p class="label">01 / Kho nguồn</p><h3>Một notebook nối với Claude</h3><p>Notebook chứa các bài báo thật của đề tài. Claude hỏi notebook qua MCP, nhận câu trả lời kèm đoạn trích nguyên văn.</p></div>
+        <div class="card"><p class="label">02 / Bằng chứng</p><h3>Research gap và ma trận tài liệu</h3><p>3 khoảng trống nghiên cứu kèm câu hỏi nghiên cứu, ma trận mỗi dòng một bài. Mọi ý đều truy được về đoạn gốc.</p></div>
+        <div class="card with-logo"><img class="corner" src="../slide-chung/logo/claude-symbol.svg" alt=""><p class="label">03 / Bản thảo</p><h3>Bản tổng quan APA 7 và skill</h3><p>Phần tổng quan tài liệu khoảng 1200 từ, xuất Word đúng format, kèm một skill để lần sau xuất lại chỉ bằng một câu.</p></div>
+        <div class="card solid"><p class="label">04 / Lưu tiến độ</p><h3>Workspace Notion cho đề tài</h3><p>Bảng kho tài liệu, việc cần làm, nhật ký làm việc. Claude ghi lên Notion khi bạn bảo "chốt buổi".</p></div>
       </div>
     </div>
-    <aside class="speaker-note">Điểm qua 4 sản phẩm của buổi: bộ quy tắc chung trong CLAUDE.md global, Claude đọc tài liệu gọn hơn nhờ MarkItDown và autocompact, kết nối MCP với Notion, và báo cáo phân tích dữ liệu khảo sát xuất ra Word, HTML.</aside>
+    <aside class="speaker-note">Điểm qua 4 sản phẩm. Nhấn mạnh: không có đường dẫn cố định trong prompt, Claude tự lưu theo quy ước thư mục trong CLAUDE.md của từng học viên và cập nhật index.md.</aside>
   </section>
 
-  <!-- Trang 3: mạch buổi học và chuẩn bị -->
+  <!-- Trang 3: mạch buổi và chuẩn bị -->
   <section class="slide" data-chapter="I. Mở đầu" data-title="Mạch buổi học và chuẩn bị">
     <div class="s-head">
       <div>
         <p class="eyebrow">Lộ trình buổi học</p>
         <h2>Mạch buổi học và chuẩn bị</h2>
-        <p class="lead">Làm tuần tự, không nhảy cóc: bước sau dùng kết quả của bước trước.</p>
+        <p class="lead">Làm tuần tự trong một phiên Claude Code: bước sau dùng kết quả của bước trước.</p>
       </div>
-      <span class="tag-box">Phần 1 - 9</span>
+      <span class="tag-box">Prompt 3.1 - 3.28</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
+      <div class="journey">
+        <span>Vì sao<br>NotebookLM</span><span>A. Dựng<br>kho nguồn</span><span>B. Tìm<br>khoảng trống</span><span>C. Tổng hợp<br>và viết</span><span>D. Đóng gói<br>skill</span><span>E. Studio<br>(tùy chọn)</span><span>F. Lưu lên<br>Notion</span>
+      </div>
       <div class="grid g2 fill">
         <div class="card">
           <p class="label">Mạch của buổi học</p>
           <ol class="steps">
-            <li><b>Phần 1-3:</b> dựng nền tảng cho máy nghiên cứu: CLAUDE.md global, quy tắc an toàn file, autocompact, MarkItDown.</li>
-            <li><b>Phần 4:</b> nối Claude với Notion qua MCP.</li>
-            <li><b>Phần 5-7:</b> phân tích bộ dữ liệu khảo sát: làm sạch, mô tả, Alpha, hồi quy, trung gian.</li>
-            <li><b>Phần 8-9:</b> viết báo cáo, giữ liêm chính học thuật, xuất Word và HTML, rồi tự chấm.</li>
+            <li><b>Hiểu vì sao:</b> nhiều nguồn thì Claude đọc thẳng tốn token, khó trích nguồn. NotebookLM giải chỗ này.</li>
+            <li><b>Phần A-D:</b> dựng kho nguồn, tìm khoảng trống có bằng chứng, viết bản tổng quan, đóng gói skill.</li>
+            <li><b>Phần E:</b> Studio của NotebookLM (mind map, slide, podcast), làm nếu còn giờ.</li>
+            <li><b>Phần F:</b> nối Notion để lưu kho tài liệu và tiến độ.</li>
           </ol>
         </div>
         <div class="card">
           <p class="label">Chuẩn bị trước buổi</p>
           <ul>
-            <li>Claude Desktop mở được Claude Code, dự án từ Buổi 1 có CLAUDE.md và thư mục <code>du-lieu/</code>.</li>
-            <li>File <code>khao-sat-doi-moi-dnnvv.csv</code> chép vào <code>du-lieu/</code>.</li>
-            <li>Tài khoản Notion (gói miễn phí cũng được) và ứng dụng Notion cho máy tính.</li>
-            <li>Python trên máy: chưa chắc thì nhờ Claude kiểm tra và hướng dẫn cài.</li>
-            <li>Bộ skill Buổi 1: dùng nhiều nhất data-analysis, academic-writing, critical-review.</li>
+            <li>Mở đúng project nghiên cứu của Buổi 1 trong Claude Code (có CLAUDE.md, index.md, bộ skill).</li>
+            <li>Một tài khoản Google để đăng nhập NotebookLM. Tài khoản trường (Workspace) càng tốt.</li>
+            <li>Máy có Python 3.10 trở lên (chưa có thì nhờ Claude cài).</li>
+            <li>Tài khoản Notion (gói miễn phí cũng được) cho Phần F.</li>
+            <li>Vài file PDF bài báo của đề tài, chép vào thư mục bài báo gốc nếu có.</li>
           </ul>
         </div>
       </div>
-      <p class="note"><b>Ghi nhớ:</b> phần phân tích dữ liệu (Phần 5 đến Phần 9) nên làm liền trong một phiên Claude Code để Claude còn nhớ các kết quả đã chạy.</p>
     </div>
-    <aside class="speaker-note">Đi nhanh qua mạch buổi: Phần 1-3 dựng nền tảng, Phần 4 nối Notion, Phần 5-7 phân tích dữ liệu, Phần 8-9 viết và xuất báo cáo. Hỏi lớp đã chép file CSV vào du-lieu/ và có tài khoản Notion chưa.</aside>
+    <aside class="speaker-note">Đi nhanh qua 7 chặng trên dải lộ trình. Hỏi lớp đã mở đúng project Buổi 1 chưa, đã có tài khoản Google và Notion chưa. Nhắc: dùng tài khoản trường nếu định nạp tài liệu chưa công bố.</aside>
   </section>
 
-  <!-- Trang 4: CLAUDE.md global và dự án -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="CLAUDE.md global và dự án">
+  <!-- ===================== II. VÌ SAO NOTEBOOKLM ===================== -->
+
+  <!-- Trang 4: nỗi đau khi có nhiều nguồn -->
+  <section class="slide" data-chapter="II. Vì sao" data-title="Nỗi đau khi có nhiều nguồn">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 1 / Kiến trúc hai tầng</p>
-        <h2>CLAUDE.md global và CLAUDE.md dự án</h2>
-        <p class="lead">Global ghi điều đúng với bạn ở mọi dự án; file dự án ghi điều chỉ đúng với một đề tài.</p>
+        <p class="eyebrow">Bài toán của người làm nghiên cứu</p>
+        <h2>Ba chục bài báo, một trợ lý AI</h2>
+        <p class="lead">Tổng quan tài liệu cần hàng chục nguồn. Nạp hết cho Claude đọc thẳng thì gặp ba vấn đề.</p>
       </div>
-      <span class="tag-box">Hai tầng</span>
+      <span class="tag-box">Vấn đề</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g12 fill">
+        <div class="stack">
+          <div class="pile">
+            <div class="doc"><b>PDF</b>bai-bao-01</div>
+            <div class="doc"><b>PDF</b>bai-bao-02</div>
+            <div class="doc"><b>PDF</b>luan-an-scan</div>
+            <div class="doc"><b>PDF</b>bai-bao-04</div>
+            <div class="doc"><b>PDF</b>bai-bao-05</div>
+            <span class="more">... x30</span>
+          </div>
+          <p class="note"><b>Mỗi lần hỏi lại</b>, Claude phải đọc lại phần lớn chồng tài liệu này. Một phiên dài còn có thể bị tóm tắt mất chi tiết.</p>
+        </div>
+        <div class="grid g3">
+          <div class="card"><p class="label">01 / Token</p><h3>Rất tốn</h3><p>Mỗi trang PDF tốn khoảng 1.500 - 3.000 token chữ, cộng phần ảnh trang. 30 bài là hàng triệu token.</p></div>
+          <div class="card"><p class="label">02 / Trích nguồn</p><h3>Khó truy</h3><p>Claude trả lời trôi chảy nhưng khó chỉ ra câu đó nằm ở bài nào, trang nào để bạn mở ra kiểm.</p></div>
+          <div class="card solid"><p class="label">03 / Bịa</p><h3>Vẫn có thể bịa</h3><p>Tên bài, tác giả, DOI nghe rất thật. Hội đồng chỉ cần bắt một nguồn giả là mất uy tín cả chương.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="take"><span class="mono">Cầm về</span><span>Vấn đề không phải Claude kém, mà là sai công cụ cho việc giữ và tra một kho nguồn lớn.</span></p>
+    <aside class="speaker-note">Hỏi lớp: đề tài của anh chị cần bao nhiêu nguồn cho chương tổng quan? Thường 30-80. Dẫn vào ba vấn đề. Số token lấy từ tài liệu PDF support của Anthropic: mỗi trang được xử lý cả dạng chữ lẫn dạng ảnh.</aside>
+  </section>
+
+  <!-- Trang 5: so sánh token -->
+  <section class="slide" data-chapter="II. Vì sao" data-title="So sánh token">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Con số cụ thể</p>
+        <h2>Đọc cả chồng hay chỉ hỏi đúng chỗ</h2>
+        <p class="lead">Ví dụ: kho 30 bài báo, mỗi bài khoảng 15 trang, tức 450 trang PDF.</p>
+      </div>
+      <span class="tag-box">Ước tính</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="bars">
+        <div class="bar-row warn" style="--v:100%"><span class="bar-name"><b>Claude đọc thẳng 30 PDF</b><small>một lượt đọc cả kho</small></span><span class="bar-track"><i></i></span><span class="bar-val">1,4 - 2,1 triệu token</span></div>
+        <div class="bar-row" style="--v:5%"><span class="bar-name"><b>Hỏi notebook 20 câu</b><small>qua MCP, mỗi câu kèm đoạn trích</small></span><span class="bar-track"><i></i></span><span class="bar-val">khoảng 100 nghìn token</span></div>
+        <div class="bar-row good" style="--v:0.3%"><span class="bar-name"><b>Hỏi notebook 1 câu</b><small>câu trả lời + đoạn trích nguyên văn</small></span><span class="bar-track"><i></i></span><span class="bar-val">vài nghìn token</span></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><p class="label">Vì sao rẻ hơn</p><p>NotebookLM không đọc lại cả kho cho mỗi câu hỏi. Nó tìm các đoạn liên quan nhất rồi mới trả lời, Claude chỉ nhận phần đã chọn lọc.</p></div>
+        <div class="card solid"><p class="label">Đổi lại</p><p>Claude không tự đọc toàn văn nữa. Câu hỏi kiểu "liệt kê tất cả nghiên cứu về X" dễ bị sót, nên hỏi lần lượt từng nguồn (Phần C).</p></div>
+      </div>
+    </div>
+    <aside class="speaker-note">Dòng 1: 450 trang nhân 1.500-3.000 token chữ cộng tối đa 1.568 token ảnh mỗi trang (tài liệu PDF support của Anthropic), vượt sức chứa một phiên làm việc. Dòng 2, 3: ước tính từ một lần thử thật qua MCP trên notebook 28 nguồn, câu trả lời kèm đoạn trích vào cỡ vài nghìn token. Nói rõ đây là ước tính, không phải số đo chuẩn.</aside>
+  </section>
+
+  <!-- Trang 6: NotebookLM là gì -->
+  <section class="slide" data-chapter="II. Vì sao" data-title="NotebookLM là gì">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Giới thiệu công cụ</p>
+        <h2>NotebookLM: thủ thư của riêng bạn</h2>
+        <p class="lead">Chỉ trả lời dựa trên đúng những tài liệu bạn đưa vào, và chỉ rõ câu trả lời lấy từ đoạn nào.</p>
+      </div>
+      <span class="tag-box">Google</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g12 fill">
+        <div class="card solid">
+          <img class="logo-xl" src="../slide-chung/logo/gemini-notebook-icon.svg" alt="Logo NotebookLM" style="background:#fff;border-radius:50%;padding:10px;margin-bottom:18px">
+          <p class="label">Ví von dễ hiểu / Thủ thư</p>
+          <h3>Bạn đưa bài nào, thủ thư đọc bài đó</h3>
+          <p>Hỏi gì, thủ thư lật đúng trang, đọc to đoạn liên quan rồi mới trả lời. Không có trong kệ sách của bạn thì nói không có, thay vì bịa ra.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card"><p class="label">Nguồn nạp được</p><p>PDF, Word, Google Docs, trang web, video YouTube, file .md, file trên Drive.</p></div>
+          <div class="card"><p class="label">Dung lượng (gói miễn phí)</p><p><b>50 nguồn</b> mỗi notebook, mỗi nguồn tối đa 500.000 từ hoặc 200MB. Gói trả phí nhiều hơn.</p></div>
+          <div class="card"><p class="label">Trích dẫn bấm được</p><p>Mỗi ý có số trích dẫn. Bấm vào là khung nguồn cuộn đến đúng đoạn gốc.</p></div>
+          <div class="card"><p class="label">Tiếng Việt và Studio</p><p>Trả lời bằng tiếng Việt. Studio tạo mind map, slide, bảng, podcast từ chính kho nguồn.</p></div>
+        </div>
+      </div>
+      <p class="note"><img class="logo-md" src="../slide-chung/logo/notebooklm-icon.svg" alt="" style="width:30px;height:30px;margin-right:8px"><b>Tên mới:</b> từ 16/7/2026, NotebookLM đổi tên thành Gemini Notebook, đồng bộ với notebook trong app Gemini. Cách dùng không đổi, slide vẫn gọi NotebookLM cho quen.</p>
+    </div>
+    <aside class="speaker-note">Mở notebooklm.google.com cho lớp xem giao diện ba cột: nguồn, khung chat, Studio. Bấm thử một số trích dẫn để thấy nó nhảy đến đúng đoạn. Số liệu giới hạn lấy từ trang trợ giúp của Google.</aside>
+  </section>
+
+  <!-- Trang 7: trích dẫn trông như thế nào -->
+  <section class="slide" data-chapter="II. Vì sao" data-title="Câu trả lời có trích dẫn">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Ví dụ thật, hỏi qua MCP ngày 13/12/2026</p>
+        <h2>Claude nhận về những gì</h2>
+        <p class="lead">Không chỉ câu trả lời: kèm số trích dẫn, mã nguồn và đoạn văn gốc nguyên văn để đối chiếu.</p>
+      </div>
+      <span class="tag-box">Notebook 28 nguồn</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g11 fill">
+        <div class="chat">
+          <div class="bubble user"><div class="who">Câu hỏi</div>Giá vàng SJC cao nhất được nhắc trong các nguồn là bao nhiêu, vào ngày nào? Trả lời kèm trích dẫn.</div>
+          <div class="bubble ai"><div class="who"><img src="../slide-chung/logo/gemini-notebook-icon.svg" alt="">NotebookLM trả lời</div>Mức cao nhất là <b>190,3 triệu đồng/lượng</b> <span class="cite">1</span><span class="cite">2</span>. Nguồn <b>không nêu ngày cụ thể</b> đạt đỉnh này <span class="cite">3</span>. Mốc có ngày rõ nhất là 170,2 triệu, ngày 24-25/3/2026 <span class="cite">4</span><span class="cite">5</span>.</div>
+        </div>
+        <div class="stack">
+          <div class="passage"><b>[1]</b>"Tính đến quý 2/2026, giá vàng cao nhất lịch sử ghi nhận mức đỉnh 190,3 triệu đồng/lượng (tương đương 19,03 triệu đồng/chỉ) đối với thương hiệu SJC."<small>Đoạn trích nguyên văn, kèm mã nguồn</small></div>
+          <div class="passage"><b>[4]</b>"Bảng giá vàng ngày 25/3/2026 ... SJC 1L, 10L, 1KG: mua 167.200.000, bán 170.200.000."<small>Trích cả bảng số trong nguồn</small></div>
+          <div class="card solid"><p class="label">Điều đáng chú ý</p><p>Thiếu thông tin thì nó nói thiếu ("không nêu ngày cụ thể"), không tự đoán. Có đoạn trích thì Claude và bạn đều đối chiếu được ngay.</p></div>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Đây là kết quả thật khi Claude hỏi một notebook 28 nguồn qua MCP. Dữ liệu trả về có câu trả lời, bảng số trích dẫn tương ứng mã nguồn, và đoạn văn nguyên văn. Ví dụ dùng chủ đề giá vàng cho dễ hiểu; với bài báo khoa học cũng y như vậy. Lưu ý: nguồn sai thì trích đúng vẫn sai, chất lượng nguồn vẫn là việc của người nghiên cứu.</aside>
+  </section>
+
+  <!-- Trang 8: combo Claude x NotebookLM -->
+  <section class="slide" data-chapter="II. Vì sao" data-title="Combo Claude x NotebookLM">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Kiến trúc của buổi học</p>
+        <h2>Combo Claude x NotebookLM</h2>
+        <p class="lead">Mỗi bên làm đúng việc mình giỏi, nối với nhau qua một cầu nối MCP.</p>
+      </div>
+      <span class="tag-box">MCP</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="flow fill">
+        <div class="node dashed"><span class="who">Bạn</span><h4>Nhà nghiên cứu</h4><p>Đặt câu hỏi, chọn nguồn, kiểm chứng đoạn trích, chịu trách nhiệm cuối cùng.</p></div>
+        <div class="link"><span>giao việc<br>bằng tiếng Việt</span></div>
+        <div class="node"><img class="logo-lg" src="../slide-chung/logo/claude-symbol.svg" alt="Logo Claude"><span class="who">Claude Code</span><h4>Người viết, người làm</h4><p>Làm việc trong project: CLAUDE.md, thư mục, skill. Viết ma trận, research gap, bản tổng quan, xuất Word.</p></div>
+        <div class="link both"><span>hỏi qua MCP</span><span>trả lời + đoạn trích</span></div>
+        <div class="node solid"><img class="logo-lg" src="../slide-chung/logo/gemini-notebook-icon.svg" alt="Logo NotebookLM" style="background:#fff;border-radius:50%;padding:6px"><span class="who">NotebookLM</span><h4>Thủ thư giữ kho</h4><p>Giữ hàng chục bài báo. Tìm đúng đoạn, trả lời có trích dẫn, không đọc lại cả kho.</p></div>
+      </div>
+      <div class="grid g3">
+        <div class="card"><p class="label">Cầu nối</p><p><code>notebooklm-py</code>: công cụ để Claude tự tạo notebook, nạp nguồn, đặt câu hỏi thay vì bạn bấm tay.</p></div>
+        <div class="card"><p class="label">Lợi ích</p><p>Đỡ token, mỗi ý có đoạn gốc, Claude vẫn ghi file vào đúng thư mục project của bạn.</p></div>
+        <div class="card"><p class="label">Dự phòng</p><p>Cầu nối kẹt thì dùng NotebookLM bản web, chép câu trả lời sang Claude. Mọi bước sau vẫn làm được.</p></div>
+      </div>
+    </div>
+    <aside class="speaker-note">Vẽ lại sơ đồ này trên bảng nếu cần. Nhấn mạnh phân vai: NotebookLM đọc và tra, Claude viết và sắp xếp file, bạn kiểm chứng. Cầu nối là công cụ cộng đồng, không phải của Google.</aside>
+  </section>
+
+  <!-- Trang 9: độ tin cậy -->
+  <section class="slide" data-chapter="II. Vì sao" data-title="Ít bịa hơn, không phải không bịa">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Bằng chứng nghiên cứu</p>
+        <h2>Ít bịa hơn, nhưng không phải không bịa</h2>
+        <p class="lead">Hagar và cộng sự (2025): cùng bộ 300 tài liệu, đo tỷ lệ câu trả lời có thông tin không có trong nguồn.</p>
+      </div>
+      <span class="tag-box">Tỷ lệ ảo giác</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="bars">
+        <div class="bar-row good" style="--v:13%"><span class="bar-name"><b>NotebookLM</b><small>trả lời dựa trên kho nguồn</small></span><span class="bar-track"><i></i></span><span class="bar-val">13%</span></div>
+        <div class="bar-row warn" style="--v:40%"><span class="bar-name"><b>ChatGPT, Gemini</b><small>chatbot thông thường</small></span><span class="bar-track"><i></i></span><span class="bar-val">khoảng 40%</span></div>
+      </div>
+      <div class="grid g3 fill">
+        <div class="card"><p class="label">Lỗi còn lại là gì</p><p>Chủ yếu không phải bịa số, mà là <b>diễn giải quá tay</b>: biến ý kiến của một người thành nhận định chung.</p></div>
+        <div class="card"><p class="label">Có thể bỏ sót</p><p>Nó tìm theo đoạn, nên với câu hỏi gộp nhiều nguồn có thể bỏ qua một số bài. Biểu đồ, hình vẽ trong PDF thường không được đọc.</p></div>
+        <div class="card solid"><p class="label">Quy tắc của buổi</p><p>Mọi ý đưa vào bài phải có đoạn trích. Ý quan trọng thì tự mở đoạn gốc kiểm. Không có đoạn trích thì ghi [CẦN NGUỒN].</p></div>
+      </div>
+    </div>
+    <aside class="speaker-note">Nguồn: Hagar, Agustianto, Diakopoulos (2025), arXiv 2509.25498. Mẫu so sánh nhỏ, nên dùng như chỉ báo, không phải con số tuyệt đối. Nghiên cứu khác trên ca bệnh hư cấu (Tozuka 2025) cũng cho thấy NotebookLM đúng 86% so với 39% của GPT-4o khi có cùng tài liệu.</aside>
+  </section>
+
+  <!-- Trang 10: giới hạn và cách xử lý -->
+  <section class="slide" data-chapter="II. Vì sao" data-title="Giới hạn và cách xử lý">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Nói thẳng trước khi làm</p>
+        <h2>Giới hạn và cách xử lý</h2>
+        <p class="lead">Biết trước chỗ yếu để không bất ngờ giữa buổi và không đặt niềm tin sai chỗ.</p>
+      </div>
+      <span class="tag-box">Lưu ý</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
       <table class="table">
-        <thead>
-          <tr><th>Tiêu chí</th><th>CLAUDE.md global</th><th>CLAUDE.md dự án</th></tr>
-        </thead>
+        <thead><tr><th>Giới hạn</th><th>Cách xử lý trong buổi học</th></tr></thead>
         <tbody>
-          <tr><td><b>Vị trí</b></td><td><code>~/.claude/CLAUDE.md</code>. Trên Windows: <code>C:\Users\[tên người dùng]\.claude\CLAUDE.md</code></td><td><code>CLAUDE.md</code> ở gốc thư mục đề tài.</td></tr>
-          <tr><td><b>Phạm vi</b></td><td>Mọi thư mục bạn mở bằng Claude Code trên máy.</td><td>Chỉ thư mục đó và các thư mục con.</td></tr>
-          <tr><td><b>Nên ghi gì</b></td><td>Danh tính học thuật, văn phong, chống bịa số, quy tắc an toàn file, quy tắc đặt tên file.</td><td>Tên đề tài, câu hỏi nghiên cứu, giả thuyết, danh sách biến, chuẩn trích dẫn của tạp chí đích.</td></tr>
-          <tr class="hl"><td><b>Tần suất sửa</b></td><td>Ít, lập một lần rồi bổ sung dần.</td><td>Thường xuyên, theo từng giai đoạn của đề tài.</td></tr>
+          <tr><td><b>Cầu nối MCP không chính thức</b>: dùng phiên đăng nhập Google, vài tuần phải đăng nhập lại, có thể kẹt.</td><td>Kẹt thì chuyển sang NotebookLM web, chép câu trả lời kèm trích dẫn sang Claude.</td></tr>
+          <tr><td><b>PDF scan, biểu đồ, hình</b>: chưa có xác nhận chính thức là đọc được.</td><td>Kiểm danh sách nguồn sau khi nạp. Bảng số quan trọng thì mở PDF gốc đối chiếu.</td></tr>
+          <tr><td><b>Câu hỏi gộp dễ bỏ sót</b>.</td><td>Ma trận tài liệu hỏi lần lượt từng nguồn (prompt 3.11).</td></tr>
+          <tr class="hl"><td><b>Dữ liệu chưa công bố</b> trên tài khoản cá nhân.</td><td>Dùng tài khoản trường (Workspace), hoặc giữ file đó trong máy, không nạp lên.</td></tr>
+          <tr><td><b>Nguồn kém thì trích đúng vẫn sai</b>.</td><td>Chọn nguồn theo tiêu chí trong CLAUDE.md, kiểm tác giả, năm, DOI (prompt 3.10).</td></tr>
         </tbody>
       </table>
-      <p class="note" data-step="1"><b>Thao tác then chốt:</b> Claude chỉ đọc CLAUDE.md khi bắt đầu phiên. Sửa file xong phải mở phiên mới để Claude nạp lại. Không ghi mật khẩu, khóa API hay thông tin bí mật vào CLAUDE.md.</p>
     </div>
-    <aside class="speaker-note">Nhà nghiên cứu hiếm khi chỉ có một thư mục: luận án, bài báo, đề tài cấp cơ sở. Đi qua bảng so sánh hai tầng, rồi bấm sang phải để hiện thao tác then chốt: sửa CLAUDE.md xong phải mở phiên mới.</aside>
+    <p class="take"><span class="mono">Cầm về</span><span>NotebookLM giảm việc tra cứu, không thay được việc kiểm chứng của bạn.</span></p>
+    <aside class="speaker-note">Tài khoản cá nhân: Google cho biết dữ liệu không dùng để huấn luyện trừ khi người dùng gửi phản hồi. Tài khoản Workspace hoặc Education không có người xem lại. Nhắc quy định về liêm chính khi dùng AI trong nghiên cứu: không bịa tài liệu tham khảo, khai báo việc dùng AI.</aside>
   </section>
 
-  <!-- Trang 5: khi hai tầng nói khác nhau -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Khi hai tầng nói khác nhau">
+  <!-- ===================== III. A. DỰNG KHO NGUỒN ===================== -->
+
+  <!-- Trang 11: kiểm tra project và đề tài -->
+  <section class="slide" data-chapter="III. Kho nguồn" data-title="Kiểm tra project và chốt đề tài">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 1 / Ví von và thứ tự ưu tiên</p>
-        <h2>Khi hai tầng nói khác nhau</h2>
-        <p class="lead">Nguyên tắc: cụ thể hơn thì được ưu tiên. Quy tắc của đề tài thắng quy tắc chung của máy.</p>
+        <p class="eyebrow">Phần A / Bước 1 - 2</p>
+        <h2>Kiểm tra project, chốt đề tài</h2>
+        <p class="lead">Đề tài là trục của cả buổi. Ghi vào CLAUDE.md rồi thì không phải nhắc lại ở từng prompt.</p>
       </div>
-      <span class="tag-box">Cụ thể hơn sẽ thắng</span>
+      <span class="tag-box">Prompt 3.1 - 3.2</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
-      <div class="grid g3">
-        <div class="card dashed"><p class="label">Vì sao cần hai tầng</p><h3>Dặn lại từ đầu</h3><p>Mỗi lần mở thư mục mới lại phải dặn Claude từ đầu: "tôi là nghiên cứu sinh, viết chuẩn APA 7, cấm bịa số liệu, cấm tự ý xóa file". Rất dễ quên một dòng.</p></div>
-        <div class="card"><p class="label">Ví von dễ hiểu</p><h3>Mang theo người</h3><p>CLAUDE.md global giống bộ nguyên tắc làm việc bạn luôn mang theo người, đi phòng nào cũng áp dụng. CLAUDE.md dự án giống tờ nội quy dán ở cửa từng phòng thí nghiệm.</p></div>
-        <div class="card solid"><p class="label">Ví dụ / APA 7 và IEEE</p><h3>Riêng dự án này</h3><p>File global ghi "trích dẫn theo APA 7". Bài báo gửi tạp chí kỹ thuật cần IEEE: ghi vào CLAUDE.md dự án đó "Riêng dự án này trích dẫn theo IEEE, thay cho APA 7".</p></div>
+      <div class="journey"><span class="on">A. Dựng kho nguồn</span><span>B. Khoảng trống</span><span>C. Tổng hợp và viết</span><span>D. Skill</span><span>E. Studio</span><span>F. Notion</span></div>
+      <div class="prompt" data-nguon="lop" data-label="3.1. Kiểm tra project buổi 1"><pre>Đọc CLAUDE.md và index.md của dự án này. Liệt kê các skill đang có, cây thư mục hiện tại, và cho tôi biết mỗi loại sản phẩm (bài báo gốc, ghi chú, tổng hợp, bản thảo, file xuất) sẽ lưu ở thư mục nào.</pre></div>
+      <div class="grid g2">
+        <div class="prompt" data-nguon="lop" data-label="3.2a. Đã có đề tài"><pre>Đề tài của tôi: [tên đề tài]. Cập nhật đề tài này vào CLAUDE.md.</pre></div>
+        <div class="prompt" data-nguon="lop" data-label="3.2b. Chưa có đề tài"><pre>Dựa trên lĩnh vực trong CLAUDE.md, gợi ý 3 hướng đề tài khả thi, mỗi hướng kèm 1 câu hỏi nghiên cứu, để tôi chọn 1 dùng cho hôm nay. Chỉ gợi ý hướng, không bịa số liệu hay tên bài báo.</pre></div>
       </div>
-      <p class="note"><b>Mẹo:</b> muốn ghi đè một quy tắc chung, viết rõ chữ "thay cho" hoặc "riêng dự án này" trong CLAUDE.md dự án. Câu càng rõ, Claude càng ít phải đoán.</p>
     </div>
-    <aside class="speaker-note">Dùng ví von bộ nguyên tắc mang theo người và tờ nội quy dán cửa phòng thí nghiệm. Nhấn mạnh ví dụ IEEE: Claude dùng IEEE trong dự án bài báo đó, các dự án khác vẫn dùng APA 7.</aside>
+    <aside class="speaker-note">Prompt 3.1 giúp cả lớp thấy Claude đã nắm quy ước thư mục của chính mình. Từ đây các prompt không ghi đường dẫn: Claude tự chọn thư mục theo CLAUDE.md. Chưa có đề tài thì dùng 3.2b, chỉ cần một hướng đủ hẹp.</aside>
   </section>
 
-  <!-- Trang 6: kiểm tra, tạo và tìm file global (3.1 - 3.3) -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Kiểm tra, tạo và tìm file global">
+  <!-- Trang 12: cài cầu nối -->
+  <section class="slide" data-chapter="III. Kho nguồn" data-title="Cài cầu nối notebooklm-py">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 1.4 / Thao tác</p>
-        <h2>Kiểm tra, tạo và tìm file global</h2>
-        <p class="lead">Mở Claude Code trong dự án đã có CLAUDE.md từ Buổi 1: bước tạo file global lấy thông tin từ file này.</p>
+        <p class="eyebrow">Phần A / Bước 3</p>
+        <h2>Cài cầu nối notebooklm-py</h2>
+        <p class="lead">Không cần biết code: nhờ Claude đọc hướng dẫn và cài hộ, y như Buổi 1 nhờ cài git và Python.</p>
       </div>
-      <span class="tag-box">Prompt 3.1 - 3.3</span>
+      <span class="tag-box">Prompt 3.3</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
-      <div class="grid g21">
+      <div class="flow center">
+        <div class="node"><img class="logo-md" src="../slide-chung/logo/claude-symbol.svg" alt=""><h4>Claude Code</h4><p>trong project của bạn</p></div>
+        <div class="link narrow"><span>cài</span></div>
+        <div class="node dashed"><h4>notebooklm-py</h4><p>MCP server, chạy trên máy</p></div>
+        <div class="link narrow"><span>điều khiển</span></div>
+        <div class="node"><img class="logo-md" src="../slide-chung/logo/gemini-notebook-icon.svg" alt=""><h4>NotebookLM</h4><p>tài khoản Google của bạn</p></div>
+      </div>
+      <div class="prompt" data-nguon="lop" data-label="3.3. Nhờ Claude cài notebooklm-py"><pre>https://github.com/teng-lin/notebooklm-py
+Đọc repo này, cài notebooklm-py và MCP server cho dự án này. Cần cài hoặc chạy lệnh gì thì bạn làm luôn. Xong báo kết quả và giải thích ngắn gọn.</pre></div>
+      <div class="grid g2">
+        <div class="card"><p class="label">Nếu báo thiếu Python</p><p>Gõ: "Máy tôi chưa có Python 3.10 trở lên, cài giúp tôi trước rồi cài lại notebooklm-py."</p></div>
+        <div class="card solid"><p class="label">Nói thẳng một giới hạn</p><p>Đây là công cụ không chính thức. Kẹt quá 5 phút thì bỏ qua, dùng NotebookLM web cho các bước sau.</p></div>
+      </div>
+    </div>
+    <aside class="speaker-note">Trong lúc Claude cài, giảng lại sơ đồ cầu nối. Ai kẹt thì cho mở notebooklm.google.com làm song song, không để cả lớp chờ.</aside>
+  </section>
+
+  <!-- Trang 13: đăng nhập và ghi quy tắc -->
+  <section class="slide" data-chapter="III. Kho nguồn" data-title="Đăng nhập và ghi quy tắc">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần A / Bước 4</p>
+        <h2>Đăng nhập Google và ghi quy tắc</h2>
+        <p class="lead">Ghi một lần vào CLAUDE.md, từ các phiên sau Claude tự hỏi notebook thay vì đọc lại PDF.</p>
+      </div>
+      <span class="tag-box">Prompt 3.4</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="prompt" data-nguon="lop" data-label="3.4. Đăng nhập và ghi quy tắc dùng NotebookLM"><pre>Chạy lệnh đăng nhập NotebookLM để tôi đăng nhập Google trên trình duyệt, xong kiểm tra kết nối.
+Sau đó bổ sung vào CLAUDE.md quy tắc: khi cần thông tin từ nhiều bài báo thì hỏi qua notebook của đề tài trước, chỉ viết dựa trên đoạn trích nguyên văn mà notebook trả về, ghi rõ nguồn cho từng ý; ý nào không có đoạn trích thì ghi [CẦN NGUỒN]. Chỉ đọc thẳng file PDF khi tôi yêu cầu hoặc khi cần xem bảng, hình mà notebook không đọc được.</pre></div>
+        <div class="build">
+          <div class="build-head">CLAUDE.md của dự án</div>
+          <p class="label">Quy tắc thêm vào</p>
+          <ol>
+            <li class="done">Nhiều nguồn: hỏi notebook trước</li>
+            <li data-step="1">Chỉ viết từ đoạn trích</li>
+            <li data-step="2">Không có trích: [CẦN NGUỒN]</li>
+            <li data-step="3">PDF chỉ đọc khi cần bảng, hình</li>
+          </ol>
+        </div>
+      </div>
+      <p class="note"><b>Đăng nhập là việc của bạn:</b> trình duyệt mở ra thì tự đăng nhập Google, Claude không bấm hộ. Không gửi mật khẩu cho Claude.</p>
+    </div>
+    <aside class="speaker-note">Bấm sang phải để từng quy tắc sáng lên trong khung CLAUDE.md. Giải thích: quy tắc này biến combo thành thói quen mặc định của Claude trong project. Sửa CLAUDE.md xong nên mở phiên mới.</aside>
+  </section>
+
+  <!-- Trang 14: tìm nguồn thật -->
+  <section class="slide" data-chapter="III. Kho nguồn" data-title="Tìm nguồn thật">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần A / Bước 5</p>
+        <h2>Tìm nguồn thật cho đề tài</h2>
+        <p class="lead">Chính Claude cũng có thể bịa link khi đi tìm. Vì vậy prompt bắt mở thử từng link.</p>
+      </div>
+      <span class="tag-box">Prompt 3.5</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="prompt" data-nguon="lop" data-label="3.5. Tìm và kiểm link nguồn"><pre>Tìm 10 nghiên cứu thực nghiệm (2021-2026) về [đề tài], ưu tiên bài bình duyệt và theo tiêu chí chọn nguồn trong CLAUDE.md. Mỗi bài ghi tác giả, năm, tên bài, DOI hoặc link. Mở thử từng link, bỏ link chết hoặc không khớp tên bài. Lưu danh sách vào đúng thư mục theo CLAUDE.md và cập nhật index.md.</pre></div>
+      <div class="grid g3 fill">
+        <div class="card"><p class="label">Bạn sẽ thấy</p><p>Danh sách khoảng 10 bài kèm link và năm, đã bỏ link chết, lưu trong thư mục phù hợp.</p></div>
+        <div class="card"><p class="label">Có sẵn PDF của mình</p><p>Chép vào thư mục bài báo gốc theo quy tắc đặt tên trong CLAUDE.md, bước sau nạp luôn.</p></div>
+        <div class="card solid"><p class="label">Tự bấm thử</p><p>Mở ngẫu nhiên 2 link xem có đúng bài, đúng tác giả không. Thói quen này cứu cả chương tổng quan.</p></div>
+      </div>
+    </div>
+    <aside class="speaker-note">Trong lúc chờ, hỏi lớp đã từng gặp tài liệu tham khảo AI bịa chưa. Nhắc tiêu chí chọn nguồn đã ghi ở CLAUDE.md từ Buổi 1 (Q1/Q2, hội nghị hạng A, giai đoạn gần đây).</aside>
+  </section>
+
+  <!-- Trang 15: tạo notebook và xử lý link bị chặn -->
+  <section class="slide" data-chapter="III. Kho nguồn" data-title="Tạo notebook và nạp nguồn">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần A / Bước 6 - 7</p>
+        <h2>Tạo notebook và nạp cả loạt nguồn</h2>
+        <p class="lead">Một câu lệnh, Claude tạo notebook và bê cả chồng tài liệu vào. Link bị chặn thì lấy qua trình duyệt.</p>
+      </div>
+      <span class="tag-box">Prompt 3.6 - 3.7</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="flow center">
+        <div class="node"><h4>Danh sách link</h4><p>+ PDF trong máy</p></div>
+        <div class="link narrow"><span>3.6 nạp</span></div>
+        <div class="node solid"><img class="logo-md" src="../slide-chung/logo/gemini-notebook-icon.svg" alt="" style="background:#fff;border-radius:50%;padding:3px"><h4>Notebook đề tài</h4></div>
+        <div class="link narrow"><span>3.7 bù</span></div>
+        <div class="node dashed"><h4>Link bị chặn</h4><p>trình duyệt lấy nội dung, lưu .md, nạp lại</p></div>
+      </div>
+      <div class="grid g2">
+        <div class="prompt" data-nguon="lop" data-label="3.6. Tạo notebook và nạp nguồn"><pre>Tạo notebook tên [tên đề tài ngắn] và nạp các nguồn trong danh sách vừa lưu. Nếu thư mục bài báo gốc có PDF của tôi thì nạp thêm. Xong báo nguồn nào nạp được, nguồn nào lỗi.</pre></div>
+        <div class="prompt" data-nguon="lop" data-label="3.7. Xử lý link bị chặn và rà kho"><pre>Link nào bị chặn không nạp được thì mở bằng trình duyệt tích hợp, lấy nội dung bài, lưu vào thư mục bài báo gốc đúng quy tắc đặt tên trong CLAUDE.md, rồi nạp file đó vào notebook. Xong liệt kê toàn bộ nguồn trong notebook để tôi đối chiếu.</pre></div>
+      </div>
+    </div>
+    <aside class="speaker-note">Mở NotebookLM web cho lớp thấy notebook vừa được tạo và các nguồn hiện ra. Đối chiếu danh sách Claude báo với cột nguồn trên web. Nguồn lỗi do trang chặn tải là chuyện thường.</aside>
+  </section>
+
+  <!-- ===================== IV. B. KHOẢNG TRỐNG ===================== -->
+
+  <!-- Trang 16: hỏi notebook về khoảng trống -->
+  <section class="slide" data-chapter="IV. Khoảng trống" data-title="Hỏi notebook: đã có và bỏ ngỏ">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần B / Bước 8</p>
+        <h2>Khoảng trống phải có bằng chứng</h2>
+        <p class="lead">Research gap không phải "cái tôi thấy còn thiếu", mà là "cái tài liệu cho thấy còn thiếu".</p>
+      </div>
+      <span class="tag-box">Prompt 3.8</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="journey"><span class="done">A. Dựng kho nguồn</span><span class="on">B. Khoảng trống</span><span>C. Tổng hợp và viết</span><span>D. Skill</span><span>E. Studio</span><span>F. Notion</span></div>
+      <div class="grid g12 fill">
+        <div class="card solid">
+          <p class="label">Ví von dễ hiểu / Kệ sách</p>
+          <h3>Đọc lướt cả kệ mới thấy chỗ trống</h3>
+          <p>Có mảng chưa ai viết, hoặc viết rồi nhưng bỏ ngỏ một góc. Thủ thư chỉ ra chỗ trống dựa trên sách thật trong kệ, kèm số trang.</p>
+        </div>
         <div class="stack">
-          <div class="prompt" data-nguon="lop" data-label="3.1. Kiểm tra máy đã có CLAUDE.md global chưa"><pre>Kiểm tra trên máy tôi có file claude.md global chưa</pre></div>
-          <div class="prompt" data-nguon="lop" data-label="3.2. Tạo CLAUDE.md global"><pre>Nếu trong máy của tôi chưa có file claude.md global, bạn hãy lấy thông tin của file trong project này, sau đó đề xuất nội dung với tôi để tạo file global, có thể hỏi lại tôi một số câu hỏi để xác định yêu cầu trong file global</pre></div>
-          <div class="prompt" data-nguon="lop" data-label="3.3. Xem đường dẫn CLAUDE.md global"><pre>Bạn hãy cho tôi đường dẫn chứa file claude.md global</pre></div>
-        </div>
-        <div class="card">
-          <p class="label">Đọc kỹ đề xuất</p>
-          <ul>
-            <li>Máy mới cài thường chưa có file global.</li>
-            <li>Phần riêng của đề tài (tên đề tài, giả thuyết) nên để lại ở file dự án.</li>
-            <li>Ghi lại đường dẫn. Muốn sửa tay thì mở bằng Notepad.</li>
-            <li>Xong thì đóng phiên, mở phiên mới để Claude nạp file global.</li>
-          </ul>
+          <div class="prompt" data-nguon="lop" data-label="3.8. Đã có bằng chứng và còn bỏ ngỏ"><pre>Hỏi notebook: trên các nguồn hiện có, cái gì đã có bằng chứng và cái gì còn bỏ ngỏ về [đề tài]? Yêu cầu notebook trả lời kèm trích dẫn. Trình bày lại cho tôi thành hai phần, mỗi ý ghi nguồn và dán kèm đoạn trích nguyên văn mà notebook trả về.</pre></div>
+          <p>Bạn sẽ thấy hai phần "đã có bằng chứng" và "còn bỏ ngỏ", mỗi ý một đoạn trích. Ghi lại các điểm còn bỏ ngỏ.</p>
         </div>
       </div>
-      <p class="note" data-step="1"><b>Kết quả mong đợi:</b> máy có file <code>C:\Users\[tên người dùng]\.claude\CLAUDE.md</code> chứa danh tính và nguyên tắc làm việc chung. CLAUDE.md dự án vẫn giữ phần riêng của đề tài.</p>
     </div>
-    <aside class="speaker-note">Chạy lần lượt 3.1, 3.2, 3.3. Ở 3.2, Claude có thể hỏi lại vài câu: trả lời rồi đọc kỹ đề xuất. Chạy xong 3.3, bấm sang phải để hiện kết quả mong đợi, rồi nhắc mở phiên mới.</aside>
+    <aside class="speaker-note">Đây là lúc combo phát huy: Claude không đọc 30 bài, chỉ hỏi notebook và nhận đoạn trích. Chỉ cho lớp thấy phần đoạn trích nguyên văn trong câu trả lời của Claude.</aside>
   </section>
 
-  <!-- Trang 7: ba quy tắc giữ an toàn file -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Ba quy tắc giữ an toàn file">
+  <!-- Trang 17: tổng hợp theme và kiểm chứng -->
+  <section class="slide" data-chapter="IV. Khoảng trống" data-title="Phát biểu gap và kiểm chứng">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 2 / Vì sao phải dạy Claude giữ an toàn file</p>
-        <h2>Ba quy tắc giữ an toàn file</h2>
-        <p class="lead">Claude Code có thể xóa file thật: một lệnh dọn dẹp chạy nhầm là mất nhiều tháng làm việc.</p>
+        <p class="eyebrow">Phần B / Bước 9 - 10</p>
+        <h2>Phát biểu gap, rồi kiểm chứng</h2>
+        <p class="lead">Bước 10 không được bỏ: đối chiếu từng khẳng định với đoạn trích trước khi đưa vào bài.</p>
       </div>
-      <span class="tag-box">3 quy tắc</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g3">
-        <div class="card"><p class="label">Quy tắc 1</p><h3>Cấm xóa hàng loạt</h3><p>Không xóa thư mục, không chạy lệnh xóa nhiều file. Chỉ xóa đúng file bạn gọi tên.</p></div>
-        <div class="card"><p class="label">Quy tắc 2</p><h3>Giữ một file, cất bản cũ</h3><p>Ngoài thư mục chỉ để bản mới nhất. Bản cũ chuyển vào <code>_backup/</code>, không xóa.</p></div>
-        <div class="card solid"><p class="label">Quy tắc 3</p><h3>Đánh số file mới</h3><p>File mới mang số thứ tự tiếp theo: 01_, 02_, 03_... nhìn là biết thứ tự.</p></div>
-      </div>
-      <div class="card">
-        <p class="label">Ví von dễ hiểu / Nội quy thư viện</p>
-        <p>Không ai được tự ý hủy sách; sách cũ chuyển vào kho lưu chứ không vứt; trên giá chỉ để bản mới nhất; sách mới nhập kho được dán số thứ tự.</p>
-      </div>
-      <p class="note"><b>Vì sao đặt ở tầng global:</b> dữ liệu khảo sát, bản thảo, ghi chú phỏng vấn là thứ không thể làm lại. Quy tắc an toàn file ở tầng global thì áp dụng cho mọi dự án.</p>
-    </div>
-    <aside class="speaker-note">Dữ liệu khảo sát, bản thảo, ghi chú phỏng vấn là thứ không thể làm lại. Ba quy tắc đặt ở tầng global để áp dụng cho mọi dự án. Dùng ví von nội quy thư viện để học viên nhớ cả ba.</aside>
-  </section>
-
-  <!-- Trang 8: trước và sau khi có ba quy tắc -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Trước và sau khi có ba quy tắc">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 2 / So sánh</p>
-        <h2>Trước và sau khi có ba quy tắc</h2>
-        <p class="lead">Cùng một Claude, cùng một thư mục nghiên cứu: khác biệt nằm ở ba quy tắc trong CLAUDE.md global.</p>
-      </div>
-      <span class="tag-box">So sánh</span>
+      <span class="tag-box">Prompt 3.9 - 3.10</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
       <div class="grid g2">
-        <div class="card dashed">
-          <p class="label">Trước / Khi chưa có quy tắc</p>
-          <h3>Lộn xộn và rủi ro</h3>
-          <ul>
-            <li>Thư mục đầy bản v1, v2, "bản cuối", "bản cuối thật": dễ gửi nhầm bản cho thầy hướng dẫn.</li>
-            <li>Một lệnh "dọn dẹp thư mục" chạy nhầm có thể xóa nhiều tháng làm việc.</li>
-            <li>Tên file đặt tùy hứng, trùng tên rồi ghi đè lên nhau.</li>
-          </ul>
-        </div>
-        <div class="card solid">
-          <p class="label">Sau / Khi đã có ba quy tắc trong global</p>
-          <h3>Ngăn nắp và an toàn</h3>
-          <ul data-step="1">
-            <li>Claude chỉ xóa đúng file bạn gọi tên; việc đụng tới nhiều file phải hỏi trước.</li>
-            <li>Bản cũ luôn còn trong <code>_backup/</code>, khôi phục được bất cứ lúc nào.</li>
-            <li>Cây thư mục tuần tự 01_..., 02_..., 03_...: nhìn là biết trình tự công việc.</li>
-          </ul>
+        <div class="prompt" data-nguon="lop" data-label="3.9. Tổng hợp theme và research gap"><pre>Dùng skill literature-review. Từ kết quả trên, tổng hợp 3-4 theme và phát biểu 3 research gap, mỗi gap kèm 1 câu hỏi nghiên cứu và các đoạn trích làm căn cứ. Không thêm nguồn ngoài notebook. Đề xuất nơi lưu theo CLAUDE.md rồi lưu, cập nhật index.md.</pre></div>
+        <div class="prompt" data-nguon="lop" data-label="3.10. Kiểm chứng nguồn"><pre>Rà file research gap vừa lưu. Với mỗi khẳng định, đối chiếu với đoạn trích nguyên văn: chỉ ra chỗ nào diễn giải vượt quá điều nguồn nói, chỗ nào còn [CẦN NGUỒN]. Chọn 3 khẳng định quan trọng nhất để tôi tự mở đoạn gốc trên NotebookLM web kiểm tra.</pre></div>
+      </div>
+      <div class="flow center">
+        <div class="node"><span class="who">Khẳng định</span><h4>Trong bản gap</h4></div>
+        <div class="link narrow"><span>đối chiếu</span></div>
+        <div class="node"><span class="who">Đoạn trích</span><h4>Từ notebook</h4></div>
+        <div class="link narrow"><span>so khớp</span></div>
+        <div class="stack" style="flex:1.4;gap:10px">
+          <div class="flow center"><div class="link narrow" style="flex-basis:70px"><span>khớp</span></div><div class="node solid" style="padding:10px 14px"><span class="who">Giữ</span><h4>Đúng điều nguồn nói</h4></div></div>
+          <div class="flow center"><div class="link narrow" style="flex-basis:70px"><span>lệch</span></div><div class="node dashed" style="padding:10px 14px"><span class="who">Sửa</span><h4>Viết lại hoặc [CẦN NGUỒN]</h4></div></div>
         </div>
       </div>
     </div>
-    <p class="take"><span class="mono">Cầm về</span><span>Kỷ luật = <b>tự do học thuật</b>.</span></p>
-    <aside class="speaker-note">Hỏi lớp đã từng gửi nhầm "bản cuối" hay mất file vì ghi đè chưa. Kể vế "trước", rồi bấm sang phải để hiện vế "sau".</aside>
+    <p class="take"><span class="mono">Cầm về</span><span>Cùng lắm để trống một nguồn, còn hơn đưa vào một nguồn sai.</span></p>
+    <aside class="speaker-note">Lỗi hay gặp nhất là diễn giải quá tay, nên 3.10 hỏi đúng chỗ đó. Cho mỗi học viên tự mở 3 đoạn gốc trên NotebookLM web: bấm số trích dẫn để nhảy tới đoạn.</aside>
   </section>
 
-  <!-- Trang 9: quy tắc 1 (3.4) -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Quy tắc 1: cấm xóa hàng loạt">
+  <!-- ===================== V. C. TỔNG HỢP VÀ VIẾT ===================== -->
+
+  <!-- Trang 18: ma trận và dàn ý -->
+  <section class="slide" data-chapter="V. Viết" data-title="Ma trận tài liệu và dàn ý">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 2.2 / Quy tắc 1 trên 3</p>
-        <h2>Quy tắc 1: cấm xóa hàng loạt</h2>
-        <p class="lead">Từ đây Claude chỉ xóa đúng file bạn gọi tên; việc gì đụng tới nhiều file phải dừng lại hỏi bạn trước.</p>
+        <p class="eyebrow">Phần C / Bước 11 - 12</p>
+        <h2>Ma trận tài liệu, rồi dàn ý</h2>
+        <p class="lead">Tổng quan không phải "bài 1 nói..., bài 2 nói...". Lập ma trận trước, gom theo chủ đề sau.</p>
       </div>
-      <span class="tag-box">Prompt 3.4</span>
+      <span class="tag-box">Prompt 3.11 - 3.12</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
+      <div class="journey"><span class="done">A. Dựng kho nguồn</span><span class="done">B. Khoảng trống</span><span class="on">C. Tổng hợp và viết</span><span>D. Skill</span><span>E. Studio</span><span>F. Notion</span></div>
+      <table class="table">
+        <thead><tr><th>Tác giả / năm</th><th>Bối cảnh</th><th>Thiết kế</th><th>Cỡ mẫu</th><th>Phương pháp</th><th>Phát hiện chính</th><th>Hạn chế</th></tr></thead>
+        <tbody>
+          <tr><td>Nguồn 1</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+          <tr class="hl"><td>Nguồn 2</td><td>...</td><td>...</td><td><i>Tài liệu không đề cập</i></td><td>...</td><td>...</td><td>...</td></tr>
+        </tbody>
+      </table>
       <div class="grid g2">
-        <div class="card">
-          <p class="label">A / Nghiêm cấm tuyệt đối</p>
-          <ul>
-            <li>Không xóa thư mục, dù là thư mục cha hay thư mục con.</li>
-            <li>Không chạy lệnh xóa hàng loạt file: <code>Remove-Item *</code>, <code>rm -rf</code>, <code>del *.*</code>, <code>rmdir /s /q</code>, <code>shutil.rmtree</code>.</li>
-            <li>Không tự xóa file cũ để dọn chỗ: chỉ tạo file mới đánh số tiếp theo hoặc cập nhật tại chỗ.</li>
-          </ul>
-        </div>
-        <div class="card solid">
-          <p class="label">B / Khi cần xóa file</p>
-          <ul>
-            <li>Chỉ xóa một file cụ thể khi bạn gọi đích danh tên file và ra lệnh rõ ràng.</li>
-            <li>Bạn không yêu cầu thì Claude không tự phỏng đoán, không tự dọn dẹp thư mục.</li>
-            <li>Thao tác có nguy cơ ảnh hưởng nhiều file: dừng lại hỏi và chờ bạn xác nhận.</li>
-          </ul>
-        </div>
+        <div class="prompt" data-nguon="lop" data-label="3.11. Lập ma trận tài liệu"><pre>Dùng skill literature-review. Lập ma trận tài liệu: mỗi dòng một nguồn trong notebook, các cột tác giả/năm, bối cảnh, thiết kế, cỡ mẫu, phương pháp, phát hiện chính, hạn chế. Hỏi notebook lần lượt từng nguồn, ô nào nguồn không nói thì ghi "Tài liệu không đề cập". Lưu đúng thư mục theo CLAUDE.md, cập nhật index.md.</pre></div>
+        <div class="prompt" data-nguon="lop" data-label="3.12. Dựng dàn ý theo chủ đề"><pre>Từ ma trận, lập dàn ý tổng quan tài liệu theo chủ đề, mỗi mục ghi ý chính và các nguồn sẽ trích. Lưu cạnh ma trận, cập nhật index.md.</pre></div>
       </div>
-      <p class="note"><b>Nguyên văn prompt 3.4 ở trang sau</b> (trên web mục 2.2, khối Quy tắc 1). Câu cuối prompt cho phép Claude viết gọn lại cho hợp với file bạn đang có.</p>
     </div>
-    <aside class="speaker-note">Mở web mục 2.2, khối Quy tắc 1, sao chép prompt 3.4 và dán vào Claude Code. Trong lúc Claude cập nhật, giảng hai vế A và B trên trang. Chờ Claude xong mới sang quy tắc 2.</aside>
+    <aside class="speaker-note">Vì sao hỏi lần lượt từng nguồn: NotebookLM tìm theo đoạn, hỏi gộp cả kho dễ sót bài. Hỏi từng nguồn tốn thêm vài câu nhưng ma trận đủ dòng. Ô "Tài liệu không đề cập" là dấu hiệu tốt, không phải lỗi.</aside>
   </section>
 
-<!-- Trang: nguyên văn Prompt 3.4 -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Prompt 3.4 nguyên văn">
+  <!-- Trang 19: viết và rà trích dẫn -->
+  <section class="slide" data-chapter="V. Viết" data-title="Viết tổng quan và rà trích dẫn">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 2.2 / Quy tắc 1 / nguyên văn</p>
-        <h2>Prompt 3.4: dán nguyên khối</h2>
-        <p class="lead">Bấm Sao chép, dán vào Claude Code, chờ Claude cập nhật CLAUDE.md global xong.</p>
+        <p class="eyebrow">Phần C / Bước 13 - 14</p>
+        <h2>Viết tổng quan, rà trích dẫn</h2>
+        <p class="lead">Mỗi khẳng định phải có "hóa đơn" kèm: trích dẫn APA 7 và đoạn trích trong notebook.</p>
       </div>
-      <span class="tag-box">Prompt 3.4</span>
+      <span class="tag-box">Prompt 3.13 - 3.14</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
-      <div class="prompt long" data-nguon="lop" data-label="3.4. Quy tắc cấm xóa hàng loạt"><pre>## NGUYÊN TẮC BẢO VỆ AN TOÀN FILE &amp; THƯ MỤC — CẤM XÓA HÀNG LOẠT VÀ CẤM XÓA FOLDER (ANTI-DELETION &amp; ZERO DATA DESTRUCTION MANDATE)
-
-Đây là **NGUYÊN TẮC BẢO MẬT &amp; AN TOÀN DỮ LIỆU TUYỆT ĐỐI**:
-
-### A. Các hành vi nghiêm cấm tuyệt đối (Strictly Prohibited):
-
-1. **Tuyệt đối KHÔNG xóa thư mục (Folder):** Không bao giờ tự ý xóa bất kỳ thư mục nào trên ổ đĩa, dù là thư mục cha hay thư mục con.
-2. **Tuyệt đối KHÔNG xóa toàn bộ file trong thư mục (Mass File Deletion):** Cấm chạy bất kỳ lệnh hoặc đoạn mã nào có tính chất dọn sạch hoặc xóa hàng loạt file (ví dụ: `Remove-Item *`, `rm -rf`, `del *.*`, `rmdir /s /q`, `shutil.rmtree`).
-3. **Tuyệt đối KHÔNG tự tiện xóa file cũ để dọn chỗ:** Khi sinh file mới hoặc cập nhật file, chỉ tạo thêm file mới có đánh số thứ tự tiếp theo (01_, 02_, 03_...) hoặc cập nhật trực tiếp tại chỗ. Toàn bộ các file cũ, file nháp, file tài liệu có sẵn trong thư mục phải được giữ nguyên vẹn để làm lịch sử đối chiếu.
-
-### B. Quy định khi cần xóa file:
-
-1. AI CHỈ ĐƯỢC PHÉP XÓA duy nhất một file cụ thể khi và chỉ khi **người dùng chỉ định đích danh tên file đó** và ra lệnh rõ ràng (ví dụ: *"hãy xóa file test.py giúp tôi"*).
-2. Khi người dùng không yêu cầu xóa đích danh, AI tuyệt đối không được tự ý phỏng đoán hoặc dọn dẹp thư mục làm việc của người dùng.
-3. Nếu có thao tác có nguy cơ ảnh hưởng đến nhiều file, BẮT BUỘC PHẢI DỪNG LẠI HỎI XIN PHÉP VÀ CÓ SỰ XÁC NHẬN CỦA NGƯỜI DÙNG trước khi tiến hành.
-
-
-Bổ sung quy định trên vào file claude.md global cho tôi, bạn có thể lọc và viết gọn lại nhưng vẫn đảm bảo nguyên tắc</pre></div>
-    </div>
-    <aside class="speaker-note">Bấm Sao chép trên ô prompt (hoặc sao chép từ web mục 2.2, khối Quy tắc 1), dán vào Claude Code. Đọc lướt hai vế A và B đã giảng ở trang trước, không cần đọc to cả khối.</aside>
-  </section>
-
-  <!-- Trang 10: quy tắc 2 (3.5) -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Quy tắc 2: giữ một file, cất bản cũ">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 2.2 / Quy tắc 2 trên 3</p>
-        <h2>Quy tắc 2: giữ một file, cất bản cũ</h2>
-        <p class="lead">Chặn hai rủi ro: gửi nhầm bản cho thầy hướng dẫn, và mất bản cũ khi cần đối chiếu.</p>
-      </div>
-      <span class="tag-box">Prompt 3.5</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="card">
-          <p class="label">A / Một phiên bản duy nhất</p>
-          <ul>
-            <li>Bên ngoài mỗi thư mục chỉ để <b>01 phiên bản mới nhất, hoàn chỉnh nhất</b> để dùng, gửi đối tác hoặc in.</li>
-            <li>Không để bản v1, v2, v3, nháp, chỉnh sửa nằm cùng cấp làm rối mắt.</li>
-            <li>File khác chức năng (hợp đồng Word, bảng tính Excel, bản quét chữ ký PDF) vẫn để cùng nhau.</li>
-          </ul>
-        </div>
-        <div class="card solid">
-          <p class="label">B / Tự động lưu trữ vào _backup/</p>
-          <ul>
-            <li>Tạo thư mục <code>_backup/</code> ngay trong thư mục đó nếu chưa có.</li>
-            <li>Chuyển bản cũ, bản nháp vào <code>_backup/</code>, không dùng lệnh xóa <code>del</code> hay <code>rm</code>.</li>
-            <li>Bản mới nhất để bên ngoài, làm bản chính thức.</li>
-            <li>Lịch sử giữ nguyên để tra cứu, đối chiếu hoặc khôi phục.</li>
-          </ul>
+      <div class="grid g21 fill">
+        <div class="prompt" data-nguon="lop" data-label="3.13. Viết phần tổng quan tài liệu"><pre>Dùng skill academic-writing. Viết phần tổng quan tài liệu khoảng 1200 từ theo dàn ý vừa lập, văn phong học thuật tiếng Việt, tổng hợp theo chủ đề, không liệt kê từng bài. Trích dẫn APA 7 dạng (Tác giả, năm). Mỗi khẳng định phải có trong đoạn trích của notebook, không có thì ghi [CẦN NGUỒN]. Cuối bài có danh mục tài liệu tham khảo. Lưu vào thư mục bản thảo phù hợp theo CLAUDE.md, cập nhật index.md.</pre></div>
+        <div class="stack">
+          <div class="prompt" data-nguon="lop" data-label="3.14. Rà trích dẫn cho khớp"><pre>Dùng skill citation-manager. Rà bản vừa viết: mọi trích dẫn trong bài phải có trong danh mục tài liệu tham khảo và ngược lại, đúng APA 7. Liệt kê chỗ chưa khớp và chỗ còn [CẦN NGUỒN].</pre></div>
+          <div class="card solid"><p class="label">Trước khi coi là xong</p><p>Tự kiểm các chỗ [CẦN NGUỒN] bằng Google Scholar hoặc DOI. Chưa kiểm được thì để trống, không để AI điền.</p></div>
         </div>
       </div>
-      <p class="note"><b>Nguyên văn prompt 3.5 ở trang sau</b> (trên web mục 2.2, khối Quy tắc 2). Chờ Claude cập nhật xong rồi mới dán khối tiếp theo.</p>
     </div>
-    <aside class="speaker-note">Sao chép prompt 3.5 từ web mục 2.2, khối Quy tắc 2, dán vào Claude Code. Nhấn mạnh: file khác chức năng vẫn để cùng nhau, chỉ bản thay thế của cùng một tài liệu mới chuyển vào _backup/.</aside>
+    <aside class="speaker-note">Bản 1200 từ chỉ là bản nháp đầu. Nhấn mạnh quy tắc [CẦN NGUỒN]: chỗ chưa kiểm chứng phải để lộ ra, không được lấp bằng một nguồn nghe hợp lý.</aside>
   </section>
 
-<!-- Trang: nguyên văn Prompt 3.5 -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Prompt 3.5 nguyên văn">
+  <!-- Trang 20: xuất Word -->
+  <section class="slide" data-chapter="V. Viết" data-title="Xuất Word đúng format">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 2.2 / Quy tắc 2 / nguyên văn</p>
-        <h2>Prompt 3.5: dán nguyên khối</h2>
-        <p class="lead">Bấm Sao chép, dán vào Claude Code, chờ Claude cập nhật xong rồi mới sang quy tắc 3.</p>
+        <p class="eyebrow">Phần C / Bước 15</p>
+        <h2>Xuất Word đúng format</h2>
+        <p class="lead">Chọn một trong hai hướng, tùy bạn đã có file mẫu của trường hay chưa.</p>
       </div>
-      <span class="tag-box">Prompt 3.5</span>
+      <span class="tag-box">Prompt 3.15</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
-      <div class="prompt long" data-nguon="lop" data-label="3.5. Quy tắc giữ 1 file, cất bản cũ vào _backup"><pre>## QUY TẮC DUY TRÌ FILE DUY NHẤT &amp; TỰ ĐỘNG LƯU TRỮ VÀO THƯ MỤC _BACKUP (SINGLE ACTIVE FILE &amp; AUTO-ARCHIVE MANDATE)
-
-Để đảm bảo cây thư mục làm việc luôn ngăn nắp, trực quan, không gây rối mắt và tránh nhầm lẫn phiên bản:
-
-### A. Nguyên tắc Single Source of Truth
-
-- Trong mỗi thư mục nghiệp vụ/tài liệu, bên ngoài thư mục chỉ duy trì **DUY NHẤT 01 phiên bản mới nhất, hoàn chỉnh nhất** của tài liệu để người dùng sử dụng, gửi đối tác hoặc in ấn.
-- Tuyệt đối không để nhiều phiên bản cũ/mới (v1, v2, v3, nháp, chỉnh sửa) nằm cùng cấp thư mục làm rối mắt người dùng.
-
-### B. Quy trình Tự động Lưu trữ (Auto-Archive Workflow)
-
-Khi tạo ra một file phiên bản mới nâng cấp hoặc thay thế cho file cũ trong cùng thư mục:
-
-1. **Tạo thư mục `_backup/`:** Tự động kiểm tra và tạo thư mục con tên là `_backup/` ngay trong thư mục đó (nếu chưa có).
-2. **Di chuyển file cũ (Move/Archive):** Di chuyển toàn bộ các file phiên bản cũ, file nháp trước đó vào trong thư mục `_backup/` (tuyệt đối KHÔNG dùng lệnh xóa `del` hay `rm`).
-3. **Giữ file mới bên ngoài:** Lưu hoặc đặt file phiên bản mới nhất ở bên ngoài thư mục làm việc làm phiên bản hoạt động chính thức.
-4. **Phạm vi phân loại:**
-   - Áp dụng khi tạo ra phiên bản thay thế của cùng một tài liệu (Word `.docx`, Excel `.xlsx`, PDF `.pdf`, báo cáo `.md`).
-   - Các file có chức năng độc lập khác nhau trong cùng thư mục (ví dụ: 1 file Hợp đồng Word + 1 file Bảng tính tài chính Excel + 1 file Quét chữ ký PDF) thì vẫn được để cùng nhau, không di chuyển nhầm vào backup.
-5. **Bảo toàn dữ liệu 100%:** Toàn bộ lịch sử các phiên bản cũ được giữ nguyên vẹn trong `_backup/` để người dùng có thể tra cứu, đối chiếu hoặc khôi phục lại bất kỳ lúc nào khi cần.
-
-
-Bổ sung quy định trên vào file claude.md global, bạn check file hiện tại, tự cân nhắc bổ sung cho phù hợp</pre></div>
+      <div class="grid g2 fill">
+        <div class="prompt" data-nguon="lop" data-label="3.15a. Chưa có mẫu của trường"><pre>Xuất bản tổng quan vừa viết ra file Word để gửi giảng viên hướng dẫn, đúng format báo cáo nghiên cứu chuẩn Việt Nam: A4, Times New Roman 13, giãn dòng 1.5, lề trên 2cm dưới 2cm trái 3cm phải 2cm, căn đều, đánh số trang, tài liệu tham khảo APA 7. Lưu vào thư mục file xuất, báo tôi đường dẫn.</pre></div>
+        <div class="prompt" data-nguon="lop" data-label="3.15b. Đã có mẫu của trường"><pre>Tôi có file mẫu định dạng của trường ở [đường dẫn]. Xuất bản tổng quan ra Word sao cho font, cỡ chữ, giãn dòng, lề, kiểu tiêu đề, cách đánh số giống file mẫu. Lưu vào thư mục file xuất, báo tôi đường dẫn.</pre></div>
+      </div>
+      <p class="note"><b>Mẹo:</b> cỡ chữ thân bài (13 hay 14) và lề khác nhau tùy trường. Có file mẫu thì dùng hướng b cho chính xác. Mở file Word kiểm lại font, lề, bảng.</p>
     </div>
-    <aside class="speaker-note">Bấm Sao chép trên ô prompt (hoặc sao chép từ web mục 2.2, khối Quy tắc 2), dán vào Claude Code. Nhấn mạnh lại: file khác chức năng vẫn để cùng nhau.</aside>
+    <aside class="speaker-note">Mở file Word vừa xuất cho lớp xem. Đây cũng là việc lặp lại suốt luận án, nên Phần D sẽ đóng gói nó thành skill.</aside>
   </section>
 
-  <!-- Trang 11: quy tắc 3 (3.6) -->
-  <section class="slide" data-chapter="II. Quy tắc global" data-title="Quy tắc 3: đánh số file mới">
+  <!-- ===================== VI. D. SKILL VÀ CHỐT ===================== -->
+
+  <!-- Trang 21: đóng gói skill và rà sản phẩm -->
+  <section class="slide" data-chapter="VI. Skill" data-title="Đóng gói skill và rà sản phẩm">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 2.2 / Quy tắc 3 trên 3</p>
-        <h2>Quy tắc 3: đánh số thứ tự file mới</h2>
-        <p class="lead">Chặn tên file đặt tùy hứng, trùng tên rồi ghi đè, hoặc không biết file nào làm trước file nào.</p>
+        <p class="eyebrow">Phần D / Bước 16 - 18</p>
+        <h2>Đóng gói skill, rà sản phẩm</h2>
+        <p class="lead">Skill là công thức nấu ăn viết sẵn: làm đúng một lần, lần sau gọi tên là ra đúng chuẩn.</p>
       </div>
-      <span class="tag-box">Prompt 3.6</span>
+      <span class="tag-box">Prompt 3.16 - 3.18</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-label="3.6. Quy tắc đánh số thứ tự file mới"><pre>QUY TẮC TỰ ĐỘNG KIỂM TRA THƯ MỤC &amp; ĐÁNH SỐ THỨ TỰ CHO FILE MỚI (SEQUENTIAL FILE AUTO-NUMBERING)
-
-- Trước khi sinh bất kỳ file tài liệu/báo cáo/script mới nào trong thư mục:
-  - BẮT BUỘC phải kiểm tra danh sách file hiện có trong thư mục để xác định số thứ tự tiếp theo (01_..., 02_..., 03_... hoặc theo định dạng đang áp dụng).
-  - Tự động gán số thứ tự tiếp theo vào tên file mới để đảm bảo tính tuần tự, ngăn nắp và dễ quản lý, tránh việc đặt tên trùng lặp hoặc không có số thứ tự.
-
-Bổ sung quy định trên vào file claude.md global, bạn check file hiện tại, tự cân nhắc bổ sung cho phù hợp</pre></div>
-      <div class="grid g2">
-        <div class="card"><p class="label">Mẹo / Đọc lại file global</p><p>Thêm xong cả ba quy tắc, mở CLAUDE.md global đọc lại một lượt. Cần thấy đủ ba ý: không xóa hàng loạt, bản cũ vào <code>_backup/</code>, file mới có số thứ tự.</p></div>
-        <div class="card solid"><p class="label">Kiểm tra quy tắc đã có hiệu lực</p><p>Mở phiên mới, nhờ Claude tạo một file mà không nhắc số thứ tự (prompt 3.7, phần Thực hành thêm). Claude tự đặt tên kiểu <code>01_muc-tieu-nghien-cuu.md</code>.</p></div>
-      </div>
-    </div>
-    <aside class="speaker-note">Dán prompt 3.6. Sau khi thêm đủ ba quy tắc, mở file global đọc lại cho lớp xem, rồi mở phiên mới. Có thời gian thì thử ngay prompt 3.7 để xem quy tắc đánh số đã "ngấm" chưa.</aside>
-  </section>
-
-  <!-- Trang 12: ngữ cảnh và autocompact (3.9) -->
-  <section class="slide" data-chapter="III. Ngữ cảnh và MCP" data-title="Ngữ cảnh và autocompact">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 3 / Giữ ngữ cảnh gọn</p>
-        <h2>Ngữ cảnh và mức autocompact</h2>
-        <p class="lead">Ngữ cảnh là trí nhớ làm việc của một phiên: CLAUDE.md, hội thoại, file đã đọc, kết quả lệnh đã chạy.</p>
-      </div>
-      <span class="tag-box">Prompt 3.9</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="card"><p class="label">Autocompact là gì</p><p>Khi ngữ cảnh gần đầy, Claude Code tự tóm tắt hội thoại để có chỗ làm tiếp. Bản tóm tắt giữ ý chính nhưng có thể làm rơi chi tiết của những bước đầu phiên.</p></div>
-        <div class="card"><p class="label">Ví von / Mặt bàn làm việc</p><p>Bàn đầy giấy thì gom tờ cũ thành một tờ tóm tắt. Hai cách cho bàn đỡ chật: hẹn trước lúc nào thì dọn (autocompact), và đừng bày thứ cồng kềnh (MarkItDown).</p></div>
-      </div>
-      <div class="prompt" data-nguon="lop" data-label="3.9. Đặt mức autocompact 750k"><pre>Bạn điều chỉnh giúp tôi, set autocompact mức 750k cho tất cả các session và tất cả các model</pre></div>
-      <p class="note"><b>Lưu ý:</b> mức 750k chỉ có ý nghĩa khi model có cửa sổ ngữ cảnh lớn hơn con số đó. Đọc kỹ câu Claude báo lại: đã sửa file cài đặt nào, áp dụng cho model nào. Có tác dụng từ phiên sau.</p>
-    </div>
-    <aside class="speaker-note">Trên lớp đặt một mức cố định 750 nghìn token cho mọi phiên và mọi model; Claude tự tìm và sửa file cài đặt. Mẹo thêm: gõ /compact khi chuyển sang việc khác; đổi sang đề tài khác hẳn thì mở phiên mới.</aside>
-  </section>
-
-  <!-- Trang 13: MarkItDown -->
-  <section class="slide" data-chapter="III. Ngữ cảnh và MCP" data-title="MarkItDown: đổi sang Markdown">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 3.3 / MarkItDown</p>
-        <h2>MarkItDown: đổi tài liệu sang Markdown</h2>
-        <p class="lead">Công cụ mã nguồn mở của Microsoft: bóc chữ, tiêu đề, bảng từ PDF, Word, Excel, HTML sang .md gọn nhẹ.</p>
-      </div>
-      <span class="tag-box">microsoft/markitdown</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="card dashed">
-          <p class="label">Đọc thẳng file gốc</p>
-          <h3>Nặng và dễ lệch bảng</h3>
-          <ul>
-            <li><b>Ngữ cảnh:</b> tốn nhiều, vì kéo theo cả định dạng, bố cục, thông tin ẩn.</li>
-            <li><b>Bảng biểu:</b> dễ lệch cột khi file phức tạp.</li>
-            <li><b>Dùng lại:</b> mỗi lần hỏi lại phải đọc lại file gốc.</li>
-          </ul>
+      <div class="journey"><span class="done">A. Dựng kho nguồn</span><span class="done">B. Khoảng trống</span><span class="done">C. Tổng hợp và viết</span><span class="on">D. Skill</span><span>E. Studio</span><span>F. Notion</span></div>
+      <div class="grid g3 fill">
+        <div class="prompt" data-nguon="lop" data-label="3.16. Đóng gói cách xuất Word"><pre>Đóng gói cách xuất Word vừa làm thành một skill trong dự án, để sau này tôi chỉ cần nói "tạo file docx chuẩn báo cáo nghiên cứu" là bạn làm đúng format này. Cập nhật CLAUDE.md và index.md.</pre></div>
+        <div class="stack">
+          <div class="prompt" data-nguon="lop" data-label="3.17. Chạy thử skill"><pre>Dùng skill /[tên skill] để xuất lại bản tổng quan ra Word cho tôi.</pre></div>
+          <p class="note"><b>Trước 3.17:</b> đóng và mở lại Claude Code để nạp skill mới.</p>
         </div>
-        <div class="card solid">
-          <p class="label">Đổi sang Markdown trước</p>
-          <h3>Gọn, nhanh, dễ kiểm tra</h3>
-          <ul data-step="1">
-            <li><b>Ngữ cảnh:</b> ít hơn hẳn, chỉ còn nội dung.</li>
-            <li><b>Bảng biểu:</b> thành bảng Markdown, dễ kiểm tra.</li>
-            <li><b>Dùng lại:</b> file .md lưu trong dự án, đọc lại nhanh.</li>
-          </ul>
-        </div>
+        <div class="prompt" data-nguon="lop" data-label="3.18. Rà sản phẩm hôm nay"><pre>Liệt kê các file tôi đã tạo hôm nay, vị trí của chúng, và kiểm tra index.md đã cập nhật đủ chưa.</pre></div>
       </div>
-      <p class="note"><b>Ngoại lệ:</b> file có công thức tính, bảng gộp ô, bảng nhiều tầng. Bảng Markdown không gộp được ô, nên với loại file này hãy đổi sang HTML trước: HTML giữ cấu trúc bảng phức tạp tốt hơn.</p>
     </div>
-    <aside class="speaker-note">Ví von mặt bàn: đừng bày lên bàn những thứ cồng kềnh. Nói vế "đọc thẳng file gốc" trước, bấm sang phải để hiện vế "đổi sang Markdown". Kết bằng ngoại lệ HTML cho file nhiều bảng, công thức.</aside>
+    <aside class="speaker-note">Tên skill chỉ dùng chữ thường và gạch nối, không chứa chữ "claude". Báo không tìm thấy skill thì kiểm tra thư mục .claude/skills và phần khai báo đầu file SKILL.md, rồi mở lại Claude Code.</aside>
   </section>
 
-  <!-- Trang 14: cài MarkItDown (3.10 - 3.12) -->
-  <section class="slide" data-chapter="III. Ngữ cảnh và MCP" data-title="Cài MarkItDown và dặn Claude">
+  <!-- ===================== VII. E. STUDIO (TÙY CHỌN) ===================== -->
+
+  <!-- Trang 22: Studio phần 1 -->
+  <section class="slide" data-chapter="VII. Studio" data-title="Studio: mind map, slide, bảng">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 3.4 / Thao tác</p>
-        <h2>Cài MarkItDown và dặn Claude luôn dùng</h2>
-        <p class="lead">Claude đọc repo rồi chạy lệnh cài (cần Python). Khi Claude xin phép chạy lệnh, đọc qua rồi cho phép.</p>
+        <p class="eyebrow">Phần E / Tùy chọn, làm nếu còn giờ</p>
+        <h2>Studio: một kho, nhiều sản phẩm</h2>
+        <p class="lead">Cùng kho nguồn trong notebook, Studio biến thành mind map, slide, bảng, báo cáo, podcast.</p>
       </div>
-      <span class="tag-box">Prompt 3.10 - 3.12</span>
+      <span class="tag-box">Prompt 3.19 - 3.21</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
-      <div class="grid g2">
-        <div class="prompt" data-nguon="lop" data-label="3.10. Cài MarkItDown"><pre>https://github.com/microsoft/markitdown
-
-Đọc repo này và cài đặt giúp tôi</pre></div>
-        <div class="prompt" data-nguon="lop" data-label="3.11. Luôn đổi file sang markdown trước khi đọc"><pre>Đọc lại repo trên và cài cli theo hướng dẫn, và ghi nhớ giúp tôi
-
-Sau này tôi gửi bất cứ file gì cho bạn như pdf, word, ppt, excel, html,... thì bạn dùng markitdown để convert file thành md trước khi bạn đọc và xử lý dữ liệu cho tôi</pre></div>
-        <div class="prompt" data-nguon="lop" data-label="3.12. File có công thức, bảng biểu thì đổi sang HTML"><pre>Đối với file pdf, word, ... có hàm công thức tính, bảng biểu thì bạn convert sang html trước rồi mới đọc và xử lý</pre></div>
-        <div class="card solid" data-step="1"><p class="label">Kết quả mong đợi</p><p>Từ nay gửi file PDF hay Word nào, Claude cũng đổi sang Markdown trước khi đọc; file có công thức, bảng biểu thì đổi sang HTML.</p></div>
+      <div class="grid g3 fill">
+        <div class="prompt" data-nguon="them" data-label="3.19. Mind map thành dàn ý"><pre>Trên notebook hiện tại, tạo một mind map tổng hợp các chủ đề chính, rồi từ mind map đó bung thành một dàn ý chi tiết cho phần tổng quan. Lưu dàn ý vào thư mục phù hợp theo CLAUDE.md.</pre></div>
+        <div class="prompt" data-nguon="them" data-label="3.20. Slide deck để trình bày"><pre>Tạo một slide deck tóm tắt tổng quan tài liệu và các research gap từ notebook này. Tải file .pptx về thư mục file xuất để tôi trình bày với giảng viên.</pre></div>
+        <div class="prompt" data-nguon="them" data-label="3.21. Data Table đối chiếu ma trận"><pre>Dùng tính năng Data Table của notebook để trích xuất từ các nguồn thành bảng: tác giả, năm, phương pháp, cỡ mẫu, phát hiện chính. Rồi đối chiếu với ma trận tài liệu của tôi và chỉ ra chỗ nào khác nhau.</pre></div>
       </div>
-      <p class="note"><b>"Ghi nhớ"</b> ở prompt 3.11 là Claude ghi quy tắc lại để các phiên sau tự làm. Muốn chắc, hỏi Claude đã ghi vào file nào (thường là CLAUDE.md global).</p>
+      <p class="note"><b>Giới hạn:</b> các món Studio chạy qua cầu nối không chính thức nên có thể chậm hoặc kẹt. Kẹt thì bấm tay ngay trong Studio của NotebookLM web.</p>
     </div>
-    <aside class="speaker-note">Chạy 3.10 để cài, 3.11 để cài bản dòng lệnh và dặn Claude luôn đổi file sang Markdown, 3.12 để thêm ngoại lệ HTML. Xong bấm sang phải để hiện kết quả mong đợi. Prompt thử trên bài báo (3.13) nằm ở phần Thực hành thêm.</aside>
+    <aside class="speaker-note">Phần tùy chọn. Data Table ở 3.21 là cách kiểm chéo ma trận rất tốt: hai cách trích xuất độc lập, chỗ nào lệch thì mở đoạn gốc xem bên nào đúng.</aside>
   </section>
 
-  <!-- Trang 15: MCP là gì -->
-  <section class="slide" data-chapter="III. Ngữ cảnh và MCP" data-title="MCP là gì">
+  <!-- Trang 23: Studio phần 2 -->
+  <section class="slide" data-chapter="VII. Studio" data-title="Studio: báo cáo và podcast">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 4.1 / Kết nối với công cụ làm việc</p>
-        <h2>MCP: cổng kết nối Claude với công cụ</h2>
-        <p class="lead">Ghi chú, lịch, việc cần làm nằm ở Notion, Google Drive, email. MCP là chuẩn mở để Claude nối tới chúng.</p>
+        <p class="eyebrow">Phần E / Tùy chọn</p>
+        <h2>Báo cáo đối chiếu và podcast</h2>
+        <p class="lead">Report của NotebookLM làm bản soi lại bản bạn viết; Audio Overview để nghe khi di chuyển.</p>
+      </div>
+      <span class="tag-box">Prompt 3.22 - 3.23</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2 fill">
+        <div class="prompt" data-nguon="them" data-label="3.22. Report làm bản đối chiếu"><pre>Tạo một Tailored Report từ notebook này về [đề tài], rồi đối chiếu với bản tổng quan tôi đã viết và chỉ ra điểm khác biệt.</pre></div>
+        <div class="prompt" data-nguon="them" data-label="3.23. Audio Overview để nghe lại"><pre>Tạo một Audio Overview (bản tóm tắt dạng podcast) cho notebook này.</pre></div>
+      </div>
+      <div class="card solid"><p class="label">Dùng đúng chỗ</p><p>Sản phẩm Studio là bản tham khảo để soi và ôn, không phải bản nộp. Bản nộp vẫn là bản bạn viết và đã kiểm chứng ở Phần C.</p></div>
+    </div>
+    <aside class="speaker-note">Audio Overview mất vài phút. Có thể bật cho lớp nghe một đoạn ngắn nếu đã tạo sẵn trước buổi.</aside>
+  </section>
+
+  <!-- ===================== VIII. F. NOTION ===================== -->
+
+  <!-- Trang 24: MCP và vai trò Notion -->
+  <section class="slide" data-chapter="VIII. Notion" data-title="MCP và vai trò của Notion">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần F / Kết nối công cụ làm việc</p>
+        <h2>Một cổng MCP, nhiều công cụ</h2>
+        <p class="lead">MCP là chuẩn mở để Claude cắm vào công cụ bên ngoài. NotebookLM là một phích cắm, Notion là phích cắm thứ hai.</p>
       </div>
       <span class="tag-box">Model Context Protocol</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
+      <div class="journey"><span class="done">A. Dựng kho nguồn</span><span class="done">B. Khoảng trống</span><span class="done">C. Tổng hợp và viết</span><span class="done">D. Skill</span><span>E. Studio</span><span class="on">F. Notion</span></div>
+      <div class="flow fill">
+        <div class="node solid"><img class="logo-lg" src="../slide-chung/logo/gemini-notebook-icon.svg" alt="Logo NotebookLM" style="background:#fff;border-radius:50%;padding:6px"><span class="who">Đọc và tra</span><h4>NotebookLM: kho nguồn</h4><p>Bài báo, tài liệu. Trả lời có trích dẫn.</p></div>
+        <div class="link both"><span>MCP</span><span></span></div>
+        <div class="node"><img class="logo-lg" src="../slide-chung/logo/claude-symbol.svg" alt="Logo Claude"><span class="who">Làm và viết</span><h4>Claude Code: project</h4><p>Ma trận, research gap, bản thảo, file Word nằm trong máy.</p></div>
+        <div class="link both"><span>MCP</span><span></span></div>
+        <div class="node"><img class="logo-lg" src="../slide-chung/logo/notion-logo.svg" alt="Logo Notion"><span class="who">Ghi và theo dõi</span><h4>Notion: sổ tay tiến độ</h4><p>Kho tài liệu dạng bảng, việc cần làm, nhật ký làm việc.</p></div>
+      </div>
+      <div class="card"><p class="label">Ví von dễ hiểu / Cổng sạc USB-C</p><p>Thiết bị nào làm đúng chuẩn đều cắm vào được. NotebookLM, Notion, Google Drive mỗi bên có một phích cắm chuẩn MCP, Claude cắm vào là dùng, theo quyền của chính tài khoản bạn.</p></div>
+    </div>
+    <aside class="speaker-note">Phân vai ba bên: NotebookLM giữ nguồn để tra, project trong máy giữ sản phẩm, Notion giữ tiến độ và danh sách việc để theo dõi lâu dài, xem được cả trên điện thoại. Claude là người đi lại giữa ba nơi.</aside>
+  </section>
+
+  <!-- Trang 25: nối Notion và dựng workspace -->
+  <section class="slide" data-chapter="VIII. Notion" data-title="Nối Notion và dựng workspace">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Phần F / Bước 24 - 25</p>
+        <h2>Nối Notion, dựng workspace đề tài</h2>
+        <p class="lead">Cài Notion cho máy tính, đăng nhập đúng tài khoản bạn định lưu việc nghiên cứu.</p>
+      </div>
+      <span class="tag-box">Prompt 3.24 - 3.25</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g2">
+        <div class="prompt" data-nguon="lop" data-label="3.24. Kiểm tra kết nối Notion"><pre>Bạn có kết nối connector hoặc MCP với Notion của tôi không? Nếu chưa, hướng dẫn tôi kết nối từng bước.</pre></div>
+        <div class="prompt" data-nguon="lop" data-label="3.25. Dựng workspace cho đề tài"><pre>https://developers.notion.com/prompts/setup.md
+Đọc nội dung trong link, sau đó dựng workspace Notion phục vụ đề tài trong CLAUDE.md: một trang chủ đề tài, bảng Kho tài liệu, bảng Việc cần làm, bảng Nhật ký làm việc. Trình bày cấu trúc cho tôi duyệt trước khi tạo, không xóa trang có sẵn.</pre></div>
+      </div>
       <div class="grid g3">
-        <div class="card"><p class="label">MCP server</p><p>Ứng dụng muốn cho AI dùng sẽ cung cấp một MCP server: cổng kết nối có sẵn các công cụ như "tìm trang", "đọc trang", "tạo trang".</p></div>
-        <div class="card"><p class="label">Connector</p><p>Trong ứng dụng Claude, kết nối MCP đóng gói sẵn gọi là connector: bật lên, đăng nhập tài khoản của ứng dụng, cấp quyền, rồi dùng.</p></div>
-        <div class="card"><p class="label">Chuẩn chung</p><p>Vì là chuẩn chung, cùng một cách làm áp dụng được cho nhiều ứng dụng khác nhau.</p></div>
-      </div>
-      <div class="card solid">
-        <p class="label">Ví von dễ hiểu / Cổng sạc USB-C</p>
-        <p>Thiết bị nào làm đúng chuẩn đều cắm vào được, không cần mỗi hãng một loại dây riêng. Notion, Google Drive... mỗi bên làm một "phích cắm" đúng chuẩn MCP, Claude cắm vào là dùng.</p>
+        <div class="card"><p class="label">Đăng nhập</p><p>Trang đăng nhập và hỏi quyền của Notion thì bạn tự bấm. Không gửi mật khẩu cho Claude.</p></div>
+        <div class="card"><p class="label">Duyệt trước khi tạo</p><p>Prompt 3.25 bắt Claude trình bày cấu trúc trước. Đọc kỹ rồi mới đồng ý.</p></div>
+        <div class="card solid"><p class="label">Đề nghị lâu dài</p><p>Claude có thể đề nghị lịch chạy định kỳ hay sửa cài đặt. Chỉ đồng ý khi hiểu rõ nó làm gì.</p></div>
       </div>
     </div>
-    <aside class="speaker-note">Đến giờ Claude chỉ làm việc với file trong máy. MCP mở rộng ra ứng dụng bên ngoài. Giải thích ba khái niệm MCP server, connector, chuẩn chung, rồi chốt bằng ví von cổng sạc USB-C.</aside>
+    <aside class="speaker-note">Chạy 3.24 trước. Chưa nối được thì làm theo hướng dẫn thêm kết nối. Link ở 3.25 là trang Notion viết sẵn cho AI agent. Mở Notion cho lớp xem workspace sau khi Claude tạo.</aside>
   </section>
 
-  <!-- Trang 16: khi đã nối, Claude làm được gì -->
-  <section class="slide" data-chapter="III. Ngữ cảnh và MCP" data-title="Khi đã nối, Claude làm được gì">
+  <!-- Trang 26: đưa kết quả lên Notion -->
+  <section class="slide" data-chapter="VIII. Notion" data-title="Đưa kho nguồn và gap lên Notion">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Phần 4.2 / Quyền và phạm vi</p>
-        <h2>Khi đã nối, Claude làm được gì</h2>
-        <p class="lead">Claude dùng quyền của chính tài khoản bạn, trong phạm vi bạn cho phép.</p>
+        <p class="eyebrow">Phần F / Bước 26 - 27</p>
+        <h2>Đưa kho nguồn và gap lên Notion</h2>
+        <p class="lead">Nối ba nơi lại: danh sách nguồn từ notebook, kết quả từ project, việc còn dở thành checklist.</p>
       </div>
-      <span class="tag-box">Ví dụ với Notion</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <table class="table">
-        <thead><tr><th>Nhóm việc</th><th>Ví dụ với Notion</th></tr></thead>
-        <tbody>
-          <tr><td><b>Đọc và tìm</b></td><td>Tìm trang ghi chú về một bài báo, đọc bảng danh sách tài liệu, xem lịch công việc tuần này.</td></tr>
-          <tr><td><b>Tạo mới</b></td><td>Tạo trang tóm tắt buổi làm việc, thêm một dòng vào bảng dự án nghiên cứu.</td></tr>
-          <tr><td><b>Cập nhật</b></td><td>Đổi trạng thái một công việc sang "Xong", bổ sung ghi chú vào trang có sẵn.</td></tr>
-          <tr class="hl"><td><b>Xóa, di chuyển</b></td><td>Làm được, nhưng chỉ nên cho làm khi bạn yêu cầu đích danh (giống quy tắc 1 ở Phần 2).</td></tr>
-        </tbody>
-      </table>
-      <p class="note"><b>Lưu ý về quyền truy cập:</b> bạn tự đăng nhập và bấm cho phép trên trang của Notion, không gửi mật khẩu cho Claude. Cân nhắc trước khi nối với workspace chứa dữ liệu nhạy cảm. Muốn dừng, ngắt kết nối trong phần cài đặt.</p>
-      <p class="note"><b>Google Drive và công cụ khác:</b> làm tương tự, dùng lại prompt kiểm tra kết nối, thay "Notion" bằng "Google Drive". Chỉ nối công cụ bạn thật sự dùng.</p>
-    </div>
-    <aside class="speaker-note">Claude thấy và ghi được những gì tài khoản của bạn cho phép, nên cẩn trọng với workspace chứa thông tin cá nhân người trả lời khảo sát hay hồ sơ chưa công bố. Mỗi kết nối là thêm một nơi Claude đọc và ghi được.</aside>
-  </section>
-
-  <!-- Trang 17: nối Notion (3.14 - 3.15) -->
-  <section class="slide" data-chapter="III. Ngữ cảnh và MCP" data-title="Nối Notion và dựng workspace">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 4.3 / Thao tác</p>
-        <h2>Nối Notion và dựng workspace</h2>
-        <p class="lead">Cài Notion cho máy tính và đăng nhập đúng tài khoản bạn định lưu việc nghiên cứu.</p>
-      </div>
-      <span class="tag-box">Prompt 3.14 - 3.15</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <ol class="steps">
-        <li><b>Hỏi Claude đã nối được Notion chưa.</b> Nếu chưa, Claude hướng dẫn thêm kết nối; trang đăng nhập hay hỏi quyền thì bạn tự thao tác.</li>
-        <li><b>Dựng workspace theo hướng dẫn của Notion.</b> Link trong prompt là trang Notion viết sẵn cho AI agent: Claude đọc, hỏi bạn chọn cách dựng, rồi tạo trang theo CLAUDE.md.</li>
-      </ol>
-      <div class="grid g2">
-        <div class="prompt" data-nguon="lop" data-label="3.14. Kiểm tra kết nối Notion"><pre>Bạn có kết nối connector hoặc MCP với Notion của tôi không</pre></div>
-        <div class="prompt" data-nguon="lop" data-label="3.15. Dựng workspace Notion theo hướng dẫn"><pre>https://developers.notion.com/prompts/setup.md
-
-Đọc nội dung trong link sau đó set up workspace để hỗ trợ tôi trong công việc nghiên cứu và công việc hằng ngày theo claude.md của tôi</pre></div>
-      </div>
-      <p class="note"><b>Lưu ý:</b> tùy phiên bản trang hướng dẫn, Claude có thể đề nghị việc có tác dụng lâu dài, như tạo lịch chạy định kỳ. Đọc kỹ từng đề nghị, chỉ đồng ý khi hiểu nó làm gì.</p>
-    </div>
-    <aside class="speaker-note">Chạy 3.14 trước. Nếu Claude chưa nối được Notion, làm theo hướng dẫn thêm kết nối, tự đăng nhập và cấp quyền trên trang của Notion. Sau đó chạy 3.15, chọn cách dựng khi Claude hỏi.</aside>
-  </section>
-
-  <!-- Trang 18: sắp xếp workspace và tự lưu (3.16 - 3.17) -->
-  <section class="slide" data-chapter="III. Ngữ cảnh và MCP" data-title="Sắp xếp workspace và tự lưu">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 4.3 / Thao tác</p>
-        <h2>Sắp xếp workspace và tự lưu việc</h2>
-        <p class="lead">Dựng bảng, lịch, dự án theo thứ tự rõ ràng để AI dễ tìm lại; rồi dặn Claude tự lưu công việc vào Notion.</p>
-      </div>
-      <span class="tag-box">Prompt 3.16 - 3.17</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="prompt" data-nguon="lop" data-label="3.16. Sắp xếp workspace Notion khoa học"><pre>Bạn set up workspace giúp tôi gồm table, lịch công việc, dự án nghiên cứu, công việc hằng ngày,.... trong workspace cho tôi, sao cho công việc và dữ liệu được sắp xếp 1 cách khoa học, thứ tự và có hệ thống để AI dễ dàng tìm kiếm sau này</pre></div>
-        <div class="prompt" data-nguon="lop" data-label="3.17. Tự lưu công việc vào Notion"><pre>Ghi vào claude.md global giúp tôi, khi tôi và bạn cùng làm việc và trao đổi, thì công việc, dữ kiện, việc hoàn thành,... sẽ được tự động lưu vào Notion</pre></div>
-      </div>
-      <p>Quy tắc tự lưu ghi vào CLAUDE.md global nên áp dụng cho mọi dự án. Ghi xong, mở phiên mới.</p>
-      <div class="card solid" data-step="1">
-        <p class="label">Kết quả mong đợi</p>
-        <p>Notion có khu vực làm việc riêng cho nghiên cứu: bảng dự án, công việc hằng ngày, lịch... Thử ở phiên mới: cuối buổi làm việc, nhờ Claude tóm tắt việc vừa làm rồi mở Notion xem đã có trang mới chưa.</p>
-      </div>
-    </div>
-    <aside class="speaker-note">Chạy 3.16 rồi 3.17. Mở Notion cho lớp xem workspace vừa dựng, rồi bấm sang phải để hiện kết quả mong đợi. Nhắc mở phiên mới sau khi ghi quy tắc tự lưu.</aside>
-  </section>
-
-  <!-- Trang 19: mô hình nghiên cứu và bộ dữ liệu -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Mô hình nghiên cứu và bộ dữ liệu">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 5.1 / Bối cảnh dữ liệu khảo sát thực hành</p>
-        <h2>Mô hình nghiên cứu và bộ dữ liệu</h2>
-        <p class="lead">Đề tài mẫu: Tác động của Lãnh đạo số đến Hiệu quả đổi mới qua vai trò trung gian của Chia sẻ tri thức.</p>
-      </div>
-      <span class="tag-box">Likert 1-5</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g3">
-        <div class="card"><p class="label">DL / Biến độc lập</p><h3>Lãnh đạo số (DL)</h3><p>4 item Likert 1-5 (DL1 - DL4): tầm nhìn số hóa, thúc đẩy đổi mới công nghệ, trao quyền kỹ thuật số và văn hóa học tập liên tục.</p></div>
-        <div class="card"><p class="label">KS / Biến trung gian (Mediator)</p><h3>Chia sẻ tri thức (KS)</h3><p>4 item Likert 1-5 (KS1 - KS4): chia sẻ kinh nghiệm chuyên môn, sẵn sàng hỗ trợ đồng nghiệp, đóng góp tri thức vào hệ thống nội bộ.</p></div>
-        <div class="card"><p class="label">IP / Biến phụ thuộc</p><h3>Hiệu quả đổi mới (IP)</h3><p>4 item Likert 1-5 (IP1 - IP4): tốc độ phát triển sản phẩm mới, cải tiến quy trình vận hành, mức độ thành công khi thương mại hóa.</p></div>
-      </div>
-      <div class="card solid" data-step="1">
-        <p class="label">Hồ sơ bộ dữ liệu / khao-sat-doi-moi-dnnvv.csv</p>
-        <ul>
-          <li><b>320 quan sát, 18 cột:</b> cột mã phiếu <code>ma_phieu</code>, 5 biến nhân khẩu học (<code>gioi_tinh</code>, <code>nhom_tuoi</code>, <code>kinh_nghiem</code>, <code>quy_mo_dn</code>, <code>nganh</code>) và 12 item Likert.</li>
-          <li><b>Dữ liệu giả lập để luyện tập:</b> gài sẵn lỗi thực tế (ô trống, số ngoài thang điểm). Làm đề tài thật thì không bịa số liệu, không bịa nguồn, khai báo việc dùng AI.</li>
-        </ul>
-      </div>
-    </div>
-    <aside class="speaker-note">Giới thiệu ba khái niệm và vai trò trong mô hình: DL độc lập, KS trung gian, IP phụ thuộc. Ngoài đường vòng qua KS còn một đường thẳng từ DL tới IP, Phần 7 sẽ tách hai đường này. Bấm sang phải để hiện hồ sơ bộ dữ liệu.</aside>
-  </section>
-
-  <!-- Trang 20: bước 1, nạp dữ liệu (3.18) -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Bước 1: nạp và rà soát dữ liệu">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 1: Khám phá cấu trúc dữ liệu</p>
-        <h2>Nạp và rà soát bộ dữ liệu khảo sát</h2>
-        <p class="lead">Không vội phân tích ngay: phải đọc qua cấu trúc, phân loại biến định danh và các item thang đo.</p>
-      </div>
-      <span class="tag-box">Bước 1 / 6</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="prompt" data-nguon="lop" data-label="3.18. Đọc file CSV và phân loại biến" data-file="khao-sat-doi-moi-dnnvv.csv"><pre>Hãy đọc file khao-sat-doi-moi-dnnvv.csv:
-1. In ra 5 dòng đầu tiên của dữ liệu.
-2. Cho biết tổng số dòng (quan sát) và tổng số cột.
-3. Liệt kê tên tất cả các cột và phân loại rạch ròi: Đâu là biến định danh/nhân khẩu học, đâu là các item thang đo Likert (thuộc khái niệm nào).
-Trình bày câu trả lời bằng bảng rõ ràng, tiếng Việt chuẩn mực.</pre></div>
-        <div class="grid g2">
-          <div class="card solid"><p class="label">Tổng dòng</p><h3>320</h3><p>quan sát.</p></div>
-          <div class="card"><p class="label">Tổng cột</p><h3>18 cột</h3><p>1 cột mã phiếu, 5 nhân khẩu, 12 item.</p></div>
-          <div class="card"><p class="label">Cột nhân khẩu</p><h3>5 cột</h3><p>Giới tính, Tuổi, Kinh nghiệm, Quy mô, Ngành.</p></div>
-          <div class="card"><p class="label">Cột thang đo</p><h3>12 item</h3><p>DL1-DL4, KS1-KS4, IP1-IP4, Likert 1-5.</p></div>
-        </div>
-      </div>
-      <p class="note"><b>Trước khi chạy:</b> chép file vào <code>du-lieu/</code>, mở phiên Claude Code mới trong thư mục dự án và làm liền trong phiên này đến hết Phần 9.</p>
-    </div>
-    <aside class="speaker-note">Phiên mới nạp đủ quy tắc global vừa lập. Mẹo: skill data-analysis của Buổi 1 có quy trình kiểm tra dữ liệu; Claude thường tự dùng, muốn chắc thì thêm "dùng skill data-analysis" vào đầu prompt. Đối chiếu: 320 dòng, 18 cột.</aside>
-  </section>
-
-  <!-- Trang 21: bước 2, làm sạch listwise -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Bước 2: làm sạch Listwise">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 2: Nhặt sạn trước khi nấu</p>
-        <h2>Làm sạch dữ liệu theo Listwise</h2>
-        <p class="lead">Tìm kiếm ô trống (missing), giá trị vô lý ngoài thang 1-5 và loại bỏ minh bạch.</p>
-      </div>
-      <span class="tag-box">Số mẫu sạch: 302</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="card">
-          <p class="label">Bộ số kiểm định bắt buộc khớp / Trên 320 quan sát</p>
-          <table class="table">
-            <thead><tr><th>Thành phần</th><th>Số lượng</th></tr></thead>
-            <tbody>
-              <tr class="hl"><td>Còn lại</td><td><b>302</b> quan sát sạch</td></tr>
-              <tr><td>Ô trống (Missing)</td><td><b>14</b> ô trống ở 14 phiếu khác nhau</td></tr>
-              <tr><td>Ngoài thang [1, 5]</td><td><b>4</b> giá trị</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="card dashed">
-          <p class="label">Giá trị ngoài thang Likert [1, 5]</p>
-          <ul>
-            <li><code>R045</code>: DL3 = 0</li>
-            <li><code>R110</code>: KS1 = 0</li>
-            <li><code>R077</code>: IP2 = 7</li>
-            <li><code>R203</code>: IP4 = 9</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card solid" data-step="1">
-        <p class="label">Kết quả làm sạch minh bạch</p>
-        <h3>302 quan sát sạch</h3>
-        <p>Loại 18 phiếu lỗi: 320 ban đầu -&gt; còn lại đúng <b>302 quan sát sạch</b>. Không có nhãn lệch hay dòng trùng.</p>
-      </div>
-    </div>
-    <aside class="speaker-note">Ba loại lỗi hay gặp: ô trống, giá trị ngoài thang, nhãn không nhất quán hoặc dòng trùng. Listwise là loại cả phiếu có lỗi: đơn giản, minh bạch, người khác làm lại ra đúng con số. Bấm sang phải để hiện kết quả 302.</aside>
-  </section>
-
-  <!-- Trang 22: prompt làm sạch (3.19) -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Tìm lỗi và làm sạch listwise">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 2: Nhặt sạn trước khi nấu</p>
-        <h2>Tìm lỗi và làm sạch theo listwise</h2>
-        <p class="lead">Đếm ô trống, quét giá trị ngoài thang, kiểm tra nhãn và dòng trùng, rồi chốt số quan sát sạch.</p>
-      </div>
-      <span class="tag-box">Số mẫu sạch: 302</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-no-fill data-label="3.19. Tìm lỗi và làm sạch listwise" data-file="khao-sat-doi-moi-dnnvv.csv"><pre>Trên file dữ liệu khao-sat-doi-moi-dnnvv.csv, hãy thực hiện quy trình kiểm tra chất lượng dữ liệu:
-1. Đếm số ô trống (missing) trên từng cột và cho biết mã phiếu vi phạm.
-2. Quét các giá trị ngoài khoảng thang đo Likert [1, 5] ở tất cả 12 item, chỉ rõ mã phiếu (ID), tên cột và giá trị sai lệch.
-3. Kiểm tra các nhãn không nhất quán ở biến định danh hoặc dòng trùng lặp hoàn toàn.
-4. Đề xuất quy trình làm sạch theo phương pháp listwise deletion: Nêu rõ tổng số quan sát bị loại theo từng lý do, và xác định chính xác số quan sát sạch còn lại để đưa vào phân tích.
-Trình bày bằng các bảng đối soát chi tiết.</pre></div>
-      <p class="note"><b>Đối chiếu:</b> 14 ô trống ở 14 phiếu khác nhau; 4 giá trị ngoài thang: R045 có DL3 = 0, R110 có KS1 = 0, R077 có IP2 = 7, R203 có IP4 = 9. Không có nhãn lệch hay dòng trùng. Loại 18 phiếu, còn 302 quan sát sạch.</p>
-    </div>
-    <aside class="speaker-note">Chạy 3.19 và cho lớp đối chiếu từng con số với hộp vàng. Prompt lưu bộ dữ liệu sạch kèm từ điển biến (3.20) nằm ở phần Thực hành thêm.</aside>
-  </section>
-
-  <!-- Trang 23: bước 3, thống kê mô tả -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Bước 3: thống kê mô tả">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 3: Vẽ chân dung mẫu nghiên cứu</p>
-        <h2>Thống kê mô tả mẫu và Mean, SD</h2>
-        <p class="lead">Lập bảng tần số, tỷ lệ phần trăm nhân khẩu học, Mean và SD của các item, thang đo theo chuẩn APA.</p>
-      </div>
-      <span class="tag-box">2 số thập phân</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <table class="table">
-        <thead><tr><th>Thang đo (N = 302)</th><th>Số item</th><th>Điểm trung bình (Mean)</th></tr></thead>
-        <tbody>
-          <tr class="hl"><td>Lãnh đạo số (DL)</td><td>4</td><td><b>≈ 3.39</b></td></tr>
-          <tr><td>Chia sẻ tri thức (KS)</td><td>4</td><td><b>≈ 3.39</b></td></tr>
-          <tr><td>Hiệu quả đổi mới (IP)</td><td>4</td><td><b>≈ 3.43</b></td></tr>
-        </tbody>
-      </table>
-      <div class="grid g2">
-        <div class="card solid"><p class="label">Đặc trưng thống kê mẫu sạch</p><h3>N = 302</h3><p>Mỗi biến nhân khẩu học cộng đủ 302 người, tỷ lệ cộng tròn 100%. Giới tính: Nam 146, Nữ 156.</p></div>
-        <div class="card">
-          <p class="label">Nhận xét</p>
-          <ul>
-            <li>Mean của 12 item nằm trong khoảng 3.35 đến 3.45: mức đồng ý trên trung bình nhẹ.</li>
-            <li>Độ lệch chuẩn SD từng item khoảng 0.93 đến 1.00.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <aside class="speaker-note">Trước khi kiểm định giả thuyết, người đọc cần biết mẫu gồm những ai và họ đánh giá các khái niệm ở mức nào. Mean cho biết mức đồng ý chung, SD cho biết ý kiến phân tán nhiều hay ít. Điểm đại diện thang đo là trung bình cộng 4 item.</aside>
-  </section>
-
-  <!-- Trang 24: prompt mô tả (3.21) -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Bảng nhân khẩu học và Mean/SD">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 3: Vẽ chân dung mẫu nghiên cứu</p>
-        <h2>Bảng nhân khẩu học và Mean/SD</h2>
-        <p class="lead">Bảng tần số, tỷ lệ % cho 5 biến nhân khẩu học, Mean và SD cho 12 item và 3 thang đo tổng hợp.</p>
-      </div>
-      <span class="tag-box">2 số thập phân</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-label="3.21. Bảng nhân khẩu học và Mean/SD"><pre>Dựa trên bộ dữ liệu đã làm sạch (302 quan sát sạch):
-1. Lập bảng thống kê mô tả đặc điểm mẫu nghiên cứu (nhân khẩu học): Giới tính, Nhóm tuổi, Kinh nghiệm công tác, Quy mô doanh nghiệp, Ngành nghề. Mỗi biến nêu rõ Số lượng (Tần số N) và Tỷ lệ phần trăm (%).
-2. Tính giá trị Trung bình (Mean) và Độ lệch chuẩn (Standard Deviation - SD) cho từng item từ DL1 đến IP4, đồng thời tính điểm trung bình đại diện cho 3 thang đo tổng hợp (DL, KS, IP).
-Trình bày chuẩn bảng APA 7, phông Times New Roman, các số thập phân lấy 2 chữ số sau dấu phẩy.</pre></div>
-      <p class="note"><b>Đối chiếu:</b> mỗi biến nhân khẩu học cộng đủ 302 người (giới tính: Nam 146, Nữ 156). Mean 12 item từ 3.35 đến 3.45, SD khoảng 0.93 đến 1.00. Thang đo: DL ≈ 3.39, KS ≈ 3.39, IP ≈ 3.43.</p>
-    </div>
-    <aside class="speaker-note">Chạy 3.21 và đối chiếu: tổng mỗi biến nhân khẩu học phải đủ 302 người, tỷ lệ cộng tròn 100%.</aside>
-  </section>
-
-  <!-- Trang 25: bước 4, Cronbach's Alpha -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Bước 4: Cronbach's Alpha">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 4: Kiểm định tính nhất quán nội tại</p>
-        <h2>Kiểm định độ tin cậy Cronbach's Alpha</h2>
-        <p class="lead">Bốn câu hỏi có thực sự cùng đo một khái niệm hay mỗi câu đo một nẻo? Tiêu chuẩn Nunnally ≥ 0.70.</p>
-      </div>
-      <span class="tag-box">Alpha ≥ 0.70</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <table class="table">
-        <thead><tr><th>Thang đo</th><th>Số item</th><th>Cronbach's Alpha</th><th>Đánh giá (ngưỡng 0.70)</th></tr></thead>
-        <tbody>
-          <tr><td>Lãnh đạo số (DL)</td><td>4</td><td><b>≈ 0.815</b></td><td>Đạt</td></tr>
-          <tr><td>Chia sẻ tri thức (KS)</td><td>4</td><td><b>≈ 0.805</b></td><td>Đạt</td></tr>
-          <tr class="hl"><td>Hiệu quả đổi mới (IP)</td><td>4</td><td><b>≈ 0.835</b></td><td>Đạt</td></tr>
-        </tbody>
-      </table>
-      <div class="grid g2">
-        <div class="card solid"><p class="label">Kết quả kiểm định</p><h3>≥ 0.70</h3><p>Chuẩn: Alpha ≥ 0.70 (Nunnally và Bernstein, 1994). Cả 3 thang đo đều đạt.</p></div>
-        <div class="card">
-          <p class="label">Nhận xét</p>
-          <ul>
-            <li>Mọi item có tương quan biến - tổng hiệu chỉnh từ khoảng 0.59 trở lên (vượt ngưỡng 0.30).</li>
-            <li>Bỏ bất kỳ item nào cũng làm Alpha giảm -&gt; giữ đủ 12 item.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <aside class="speaker-note">Ví von bốn giám khảo cùng chấm một thí sinh: cùng cho điểm cao với thí sinh giỏi, điểm thấp với thí sinh yếu thì bộ giám khảo đáng tin. Một giám khảo chấm ngược hẳn ba người kia là "kẻ lạc lõng", cần xem lại.</aside>
-  </section>
-
-  <!-- Trang 26: prompt Alpha (3.22) -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Tính Cronbach's Alpha">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 4: Kiểm định tính nhất quán nội tại</p>
-        <h2>Tính Cronbach's Alpha cho 3 thang đo</h2>
-        <p class="lead">Alpha tổng thể, rồi bảng từng item: tương quan biến - tổng và Alpha nếu loại item.</p>
-      </div>
-      <span class="tag-box">Alpha ≥ 0.70</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-label="3.22. Tính Cronbach's Alpha 3 thang đo"><pre>Trên bộ dữ liệu 302 quan sát đã làm sạch, hãy tính toán kiểm định độ tin cậy thang đo Cronbach's Alpha cho 3 khái niệm:
-1. Thang đo Lãnh đạo số (DL): Gồm DL1, DL2, DL3, DL4.
-2. Thang đo Chia sẻ tri thức (KS): Gồm KS1, KS2, KS3, KS4.
-3. Thang đo Hiệu quả đổi mới (IP): Gồm IP1, IP2, IP3, IP4.
-
-Với mỗi thang đo, hãy báo cáo:
-- Hệ số Cronbach's Alpha tổng thể.
-- Bảng chi tiết từng item: Trung bình thang nếu loại item, Phương sai thang nếu loại item, Tương quan biến - tổng hiệu chỉnh (Corrected Item-Total Correlation), và Cronbach's Alpha nếu loại item (Alpha if item deleted).
-- Đưa ra nhận xét đánh giá độ tin cậy theo ngưỡng chuẩn học thuật (ngưỡng 0.70 và tương quan biến tổng 0.30).</pre></div>
-      <p class="note"><b>Đối chiếu:</b> Alpha DL ≈ 0.815, KS ≈ 0.805, IP ≈ 0.835; mọi tương quan biến - tổng từ khoảng 0.59 trở lên; bỏ item nào Alpha cũng giảm, giữ đủ 12 item.</p>
-    </div>
-    <aside class="speaker-note">Chạy 3.22. Đọc cùng lớp ba ngưỡng: Alpha ≥ 0.70, tương quan biến - tổng ≥ 0.30, Alpha nếu loại item không cao hơn rõ rệt so với Alpha chung.</aside>
-  </section>
-
-  <!-- Trang 27: diễn giải Alpha (3.23) -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Diễn giải kết quả Alpha">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Trình bày và bảo vệ trước Hội đồng</p>
-        <h2>Đọc hiểu và diễn giải kết quả Alpha</h2>
-        <p class="lead">Không chỉ chép lại số liệu: phải biết diễn đạt gãy gọn, tự tin trước các câu hỏi chất vấn.</p>
-      </div>
-      <span class="tag-box">Internal Consistency</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="prompt" data-nguon="lop" data-label="3.23. Diễn giải kết quả Alpha cho hội đồng"><pre>Dựa trên kết quả Cronbach's Alpha ở trên, hãy viết một đoạn văn giải thích học thuật ngắn gọn (khoảng 150-200 từ) để đưa vào Luận án hoặc thuyết trình trước Hội đồng:
-- Khẳng định tính nhất quán nội tại của cả 3 thang đo.
-- Giải thích vì sao không cần loại bỏ bất kỳ item nào.
-- Kết luận về tính sẵn sàng của dữ liệu để tiến hành phân tích hồi quy và kiểm định giả thuyết tiếp theo.
-Văn phong khách quan, chuẩn mực học thuật.</pre></div>
-        <div class="card solid">
-          <p class="label">Đoạn văn mẫu chuẩn luận án / Trích đoạn báo cáo</p>
-          <p>"Kết quả kiểm định độ tin cậy cho thấy cả ba thang đo đều đạt tính nhất quán nội tại với hệ số Cronbach's alpha lần lượt là <b>0.815</b> (Lãnh đạo số), <b>0.805</b> (Chia sẻ tri thức) và <b>0.835</b> (Hiệu quả đổi mới), vượt ngưỡng khuyến nghị tối thiểu <b>0.70</b> theo Nunnally và Bernstein (1994). Hệ số tương quan biến - tổng của tất cả 12 item đều lớn hơn <b>0.50</b> và không có biến quan sát nào nếu loại bỏ làm tăng hệ số Alpha tổng thể. Do đó, toàn bộ các thang đo được giữ nguyên vẹn để tiếp tục đưa vào phân tích hồi quy và kiểm định giả thuyết."</p>
-        </div>
-      </div>
-    </div>
-    <aside class="speaker-note">Chạy 3.23, so đoạn Claude viết với đoạn văn mẫu bên phải: đủ ba ý nhất quán nội tại, vì sao giữ đủ item, dữ liệu sẵn sàng cho bước hồi quy.</aside>
-  </section>
-
-  <!-- Trang 28: bước 5, hồi quy -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Bước 5: hồi quy DL lên IP">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 5: Kiểm định tác động tổng thể</p>
-        <h2>Hồi quy tuyến tính đơn: DL -&gt; IP</h2>
-        <p class="lead">Lãnh đạo số có đi cùng Hiệu quả đổi mới không? Giải thích ý nghĩa của hệ số Beta, R² và p-value.</p>
-      </div>
-      <span class="tag-box">p &lt; 0.001</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <table class="table">
-        <thead><tr><th>Chỉ số</th><th>Giá trị</th><th>Ý nghĩa học thuật</th></tr></thead>
-        <tbody>
-          <tr><td>Hệ số B</td><td><b>≈ 0.52</b></td><td>Hệ số hồi quy chưa chuẩn hóa (SE ≈ 0.05).</td></tr>
-          <tr><td>Hệ số Beta</td><td><b>≈ 0.50</b></td><td>Tác động chuẩn hóa (t ≈ 9.9).</td></tr>
-          <tr><td>Mức ý nghĩa p</td><td><b>&lt; 0.001</b></td><td>Rất có ý nghĩa thống kê (khó do may rủi).</td></tr>
-          <tr class="hl"><td>Hệ số R²</td><td><b>≈ 0.25</b></td><td>DL giải thích được khoảng 25% biến thiên của IP.</td></tr>
-        </tbody>
-      </table>
-      <div class="grid g2">
-        <div class="card solid"><p class="label">Hệ số xác định R²</p><h3>Khoảng 25%</h3><p>biến thiên của IP được Lãnh đạo số giải thích.</p></div>
-        <p class="quote">"Trong mẫu này, Lãnh đạo số giải thích được khoảng 25% sự khác biệt về Hiệu quả đổi mới giữa các người trả lời."</p>
-      </div>
-    </div>
-    <aside class="speaker-note">Giải thích B, Beta, p và R² bằng lời thường. Nhấn mạnh "trong mẫu này": R² ≈ 0.25 là mức giải thích trên 302 phiếu, không phải quy luật cho mọi doanh nghiệp.</aside>
-  </section>
-
-  <!-- Trang 29: prompt hồi quy (3.24) -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Chạy hồi quy IP theo DL">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 5: Kiểm định tác động tổng thể</p>
-        <h2>Chạy hồi quy IP theo DL</h2>
-        <p class="lead">Tính biến đại diện cho DL, KS, IP, rồi chạy hồi quy IP theo DL và báo cáo đủ bảng kết quả.</p>
-      </div>
-      <span class="tag-box">p &lt; 0.001</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-label="3.24. Hồi quy tuyến tính đơn DL -&gt; IP"><pre>1. Tính biến đại diện (Composite variable) cho mỗi khái niệm bằng giá trị trung bình cộng của 4 item tương ứng:
-   - DL = Mean(DL1, DL2, DL3, DL4)
-   - KS = Mean(KS1, KS2, KS3, KS4)
-   - IP = Mean(IP1, IP2, IP3, IP4)
-2. Chạy mô hình hồi quy tuyến tính đơn kiểm định tác động tổng thể: Biến phụ thuộc IP theo Biến độc lập DL.
-3. Báo cáo bảng kết quả gồm: Hệ số hồi quy chưa chuẩn hóa (B), Sai số chuẩn (SE), Hệ số Beta chuẩn hóa, Giá trị thống kê t, Mức ý nghĩa p-value, Hệ số xác định R² và R² hiệu chỉnh, Thống kê kiểm định F.</pre></div>
-      <p class="note"><b>Đối chiếu:</b> B ≈ 0.52 (SE ≈ 0.05), Beta chuẩn hóa ≈ 0.50, t ≈ 9.9, p &lt; 0.001, R² ≈ 0.25.</p>
-    </div>
-    <aside class="speaker-note">Chạy 3.24 và đối chiếu với hộp vàng. Lệch 0.01-0.02 do làm tròn vẫn coi là khớp.</aside>
-  </section>
-
-  <!-- Trang 30: đường thẳng, đường vòng và Bootstrap -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Đường thẳng, đường vòng, Bootstrap">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 7.1 - 7.2 / Trung gian</p>
-        <h2>Đường thẳng, đường vòng và Bootstrap</h2>
-        <p class="lead">Tổng tác động tách đúng thành phần đi thẳng và phần đi vòng: c = c' + a × b.</p>
-      </div>
-      <span class="tag-box">Preacher và Hayes</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="card"><p class="label">Ví von / Đường vòng qua chợ</p><p>Từ nhà tới cơ quan có đường thẳng (c') và đường vòng qua chợ (a × b). Kiểm định trung gian là hỏi: đường vòng có thật sự có người đi, hay chỉ là con số ngẫu nhiên?</p></div>
-        <div class="card"><p class="label">Bootstrap 95%</p><p>Rút ngẫu nhiên có hoàn lại từ chính 302 phiếu, tạo 1.000 đến 5.000 mẫu giả, mỗi lần tính lại a × b, rồi xem 95% kết quả nằm trong khoảng nào.</p></div>
-      </div>
-      <table class="table">
-        <thead><tr><th>Kết quả Bootstrap</th><th>Kết luận</th></tr></thead>
-        <tbody>
-          <tr><td>Khoảng tin cậy 95% của a × b chứa số 0</td><td>Chưa đủ bằng chứng về vai trò trung gian</td></tr>
-          <tr class="hl"><td>Không chứa 0, c' vẫn có ý nghĩa thống kê</td><td>Trung gian một phần (partial mediation)</td></tr>
-          <tr><td>Không chứa 0, c' không còn ý nghĩa (p &gt; 0.05)</td><td>Trung gian toàn phần (full mediation)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <aside class="speaker-note">Bốn ký hiệu: c là tổng tác động DL tới IP, a là DL tới KS, b là KS tới IP khi đã kiểm soát DL, c' là phần đi thẳng. Cách cũ (Sobel) đòi giả định phân phối khắt khe, nay giới nghiên cứu ưu tiên Bootstrap.</aside>
-  </section>
-
-  <!-- Trang 31: bước 6, trung gian -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Bước 6: kiểm định trung gian">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 6: Trạm trung chuyển tri thức</p>
-        <h2>Kiểm định trung gian (Mediation)</h2>
-        <p class="lead">Bootstrap 95% (Preacher và Hayes): bao nhiêu tác động đi thẳng, bao nhiêu đi qua cây cầu tri thức?</p>
-      </div>
-      <span class="tag-box">Preacher và Hayes</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <table class="table">
-        <thead><tr><th>Đường</th><th>Quan hệ</th><th>Hệ số</th><th>Ý nghĩa</th></tr></thead>
-        <tbody>
-          <tr><td>Đường a</td><td>DL (Lãnh đạo số) -&gt; KS (Chia sẻ tri thức)</td><td><b>B ≈ 0.47</b></td><td>p &lt; 0.001</td></tr>
-          <tr><td>Đường b</td><td>KS (Chia sẻ tri thức) -&gt; IP (Hiệu quả đổi mới)</td><td><b>B ≈ 0.32</b></td><td>p &lt; 0.001</td></tr>
-          <tr><td>Trực tiếp c'</td><td>DL (Lãnh đạo số) -&gt; IP (Hiệu quả đổi mới)</td><td><b>B ≈ 0.37</b></td><td>p &lt; 0.001, vẫn còn ý nghĩa</td></tr>
-          <tr class="hl"><td>Gián tiếp (a × b)</td><td>DL -&gt; KS -&gt; IP</td><td><b>≈ 0.15</b></td><td>95% CI: 0.09 đến 0.21 <b data-step="1">(KHÔNG CHỨA SỐ 0)</b></td></tr>
-        </tbody>
-      </table>
-      <div class="card solid" data-step="2">
-        <p class="label">Kết luận</p>
-        <h3>Trung gian một phần (Partial Mediation)</h3>
-        <p>Chia sẻ tri thức gánh một phần quan trọng của tác động từ Lãnh đạo số sang Đổi mới. Kiểm tra nhanh: 0.37 + 0.15 ≈ 0.52 = c.</p>
-      </div>
-    </div>
-    <aside class="speaker-note">Đọc lần lượt đường a, b, c' và gián tiếp. Bấm lần 1 để hiện "không chứa số 0", hỏi lớp kết luận gì; bấm lần 2 để hiện kết luận trung gian một phần, vì c' vẫn còn ý nghĩa.</aside>
-  </section>
-
-  <!-- Trang 32: prompt trung gian (3.25) -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Kiểm định trung gian Bootstrap">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Bước 6: Trạm trung chuyển tri thức</p>
-        <h2>Kiểm định trung gian Bootstrap 95%</h2>
-        <p class="lead">Chạy đường a, b, c', so sánh c với c' và ước lượng tác động gián tiếp kèm khoảng tin cậy 95%.</p>
-      </div>
-      <span class="tag-box">Preacher và Hayes</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-label="3.25. Kiểm định trung gian Bootstrap 95%"><pre>Thực hiện quy trình kiểm định vai trò trung gian của Chia sẻ tri thức (KS) trong mối quan hệ giữa Lãnh đạo số (DL) và Hiệu quả đổi mới (IP) theo phương pháp Bootstrap 95% (Preacher &amp; Hayes):
-1. Phương trình đường a: Hồi quy KS theo DL.
-2. Phương trình đường b và c': Hồi quy IP đồng thời theo cả DL và KS.
-3. So sánh Tổng tác động c với Tác động trực tiếp c'.
-4. Ước lượng Tác động gián tiếp (Indirect Effect = a * b) kèm Khoảng tin cậy Bootstrap 95% (Lower Bound - Upper Bound).
-5. Kết luận rõ ràng: Vai trò trung gian có ý nghĩa thống kê hay không? Đây là trung gian một phần (partial) hay toàn phần (full)?
-Lập bảng tổng hợp mô hình trung gian chuẩn APA.</pre></div>
-      <p class="note"><b>Đối chiếu:</b> a ≈ 0.47, b ≈ 0.32, c' ≈ 0.37 (đều p &lt; 0.001); a × b ≈ 0.15, Bootstrap 95% khoảng [0.09; 0.21], không chứa 0: trung gian một phần.</p>
-    </div>
-    <aside class="speaker-note">Chạy 3.25. Mẹo: Bootstrap lấy mẫu ngẫu nhiên nên hai lần chạy có thể lệch ở chữ số thập phân thứ ba của khoảng tin cậy. Muốn chạy lại ra đúng số cũ, nhờ Claude cố định seed và ghi seed vào báo cáo.</aside>
-  </section>
-
-  <!-- Trang 33: Hedging -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Kỷ luật Hedging">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Cạm bẫy lớn nhất của người làm nghiên cứu</p>
-        <h2>Hedging: chống phóng đại nhân quả</h2>
-        <p class="lead">Dữ liệu cắt ngang (Cross-sectional) chỉ phản ánh tương quan: tuyệt đối không quy kết nhân quả!</p>
-      </div>
-      <span class="tag-box">Kỷ luật Hedging</span>
+      <span class="tag-box">Prompt 3.26 - 3.27</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
       <div class="grid g2 fill">
-        <div class="card dashed">
-          <p class="label">Dễ bị Hội đồng đánh trượt</p>
-          <h3>Cấm dùng</h3>
-          <div class="stack">
-            <p>Dữ liệu cắt ngang đo cùng một thời điểm không thỏa mãn tính tuần tự thời gian!</p>
-            <ul>
-              <li>"Nghiên cứu chứng minh Lãnh đạo số gây ra / làm tăng Đổi mới sáng tạo."</li>
-              <li>"Lãnh đạo số tạo nên kết quả kinh doanh vượt trội."</li>
-              <li>"Khẳng định chắc chắn mối quan hệ nhân quả giữa các biến số."</li>
-            </ul>
-          </div>
-        </div>
-        <div class="card solid">
-          <p class="label">Văn phong Hedging chuẩn</p>
-          <h3>Bắt buộc dùng</h3>
-          <div class="stack" data-step="1">
-            <p>Khiêm tốn học thuật, phản ánh đúng giới hạn phương pháp luận.</p>
-            <ul>
-              <li>"Kết quả cho thấy mối liên hệ thuận giữa Lãnh đạo số và Đổi mới."</li>
-              <li>"Dữ liệu khảo sát ủng hộ giả thuyết về vai trò trung gian..."</li>
-              <li>"Phản ánh mối liên hệ thống kê có ý nghĩa, tuy nhiên cần kiểm chứng thêm qua thiết kế theo thời gian."</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-    <aside class="speaker-note">Đây là chỗ hội đồng hay bắt lỗi nhất. Dữ liệu cắt ngang cho thấy mối liên hệ, chưa đủ kết luận nhân quả vì không biết yếu tố nào xảy ra trước. Đọc vế "cấm dùng", rồi bấm sang phải để hiện vế "bắt buộc dùng".</aside>
-  </section>
-
-  <!-- Trang 34: prompt hedging (3.26) -->
-  <section class="slide" data-chapter="IV. Phân tích dữ liệu" data-title="Viết thảo luận có hedging">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 7.5 / Diễn giải thận trọng</p>
-        <h2>Viết thảo luận kết quả có hedging</h2>
-        <p class="lead">Khoảng 300 từ: nêu mối liên hệ thuận, giải thích trung gian một phần, nhắc tính chất dữ liệu cắt ngang.</p>
-      </div>
-      <span class="tag-box">Kỷ luật Hedging</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-label="3.26. Viết thảo luận kết quả có hedging"><pre>Dựa trên kết quả hồi quy và kiểm định trung gian ở trên, hãy viết một đoạn thảo luận kết quả nghiên cứu (khoảng 300 từ) áp dụng kỹ thuật Hedging chuẩn học thuật:
-- Nêu rõ mối liên hệ thuận giữa DL, KS và IP.
-- Giải thích ý nghĩa của vai trò trung gian một phần của KS trong bối cảnh DNNVV.
-- Nhắc lại rõ ràng tính chất của dữ liệu cắt ngang, từ chối khẳng định quan hệ nhân quả tuyệt đối, và diễn đạt bằng các thuật ngữ cẩn trọng: "cho thấy", "có mối liên hệ thuận", "ủng hộ giả thuyết".</pre></div>
-      <div class="card solid" data-step="1">
-        <p class="label">Kết quả mong đợi</p>
-        <p>Đoạn văn dùng các cụm "có liên hệ thuận", "cho thấy", "ủng hộ giả thuyết"; có câu nói rõ dữ liệu cắt ngang chưa cho phép kết luận nhân quả; không có chữ "chứng minh", "gây ra".</p>
-      </div>
-    </div>
-    <aside class="speaker-note">Chạy 3.26, đọc nhanh đoạn Claude viết và soi các chữ nói quá. Bấm sang phải để hiện tiêu chí kết quả mong đợi, cho lớp tự chấm đoạn văn của mình.</aside>
-  </section>
-
-  <!-- Trang 35: báo cáo 8 phần (3.27) -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Báo cáo 8 phần chuẩn APA">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Đóng gói toàn diện kết quả nghiên cứu</p>
-        <h2>Báo cáo định lượng 8 phần chuẩn APA</h2>
-        <p class="lead">Gói tất cả kết quả vào một khuôn quen thuộc để Thầy Hướng dẫn và Hội đồng thẩm định dễ dàng.</p>
-      </div>
-      <span class="tag-box">03_bao-cao...md</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g4">
-        <div class="card"><p class="label">Phần 1 và 2</p><p><b>1. Mẫu và dữ liệu:</b> 320 phiếu ban đầu.</p><p><b>2. Làm sạch:</b> loại 18 phiếu lỗi, còn 302 mẫu sạch.</p></div>
-        <div class="card"><p class="label">Phần 3 và 4</p><p><b>3. Thống kê mô tả:</b> tần số %, Mean/SD.</p><p><b>4. Cronbach's Alpha:</b> 3 thang đo đạt ngưỡng 0.70.</p></div>
-        <div class="card"><p class="label">Phần 5 và 6</p><p><b>5. Hồi quy và trung gian:</b> R² ≈ 0.25, Bootstrap.</p><p><b>6. Thảo luận:</b> Hedging, hàm ý quản trị.</p></div>
-        <div class="card solid"><p class="label">Phần 7 và 8</p><p><b>7. Hạn chế nghiên cứu:</b> 3 điểm yếu kinh điển.</p><p><b>8. Khai báo AI:</b> minh bạch theo chuẩn quốc tế.</p></div>
-      </div>
-      <div class="prompt" data-nguon="lop" data-label="3.27. Lập báo cáo phân tích 8 phần"><pre>Dựa trên toàn bộ kết quả đã phân tích ở các bước trước (Làm sạch 302 mẫu, Nhân khẩu học, Mean/SD, Cronbach's Alpha, Hồi quy, Bootstrap trung gian):
-Hãy tổng hợp và lập một Báo cáo Kết quả Phân tích Dữ liệu hoàn chỉnh theo đúng cấu trúc 8 phần học thuật chuẩn mực.
-Yêu cầu:
-- Tên file lưu tại thư mục hiện tại theo đúng Super Rule đánh số thứ tự tuần tự: 03_bao-cao-phan-tich-du-lieu.md.
-- Toàn bộ các bảng số liệu phải được điền số thật, chính xác 100% từ kết quả đã chạy.
-- Văn phong học thuật, khách quan, áp dụng triệt để kỹ thuật Hedging.</pre></div>
-    </div>
-    <aside class="speaker-note">Chạy 3.27. Các prompt phần này dùng tên file 03_bao-cao-phan-tich-du-lieu.md; theo quy tắc đánh số, số đầu tên file của học viên có thể khác. Nếu Claude đặt tên khác, sửa tên file trong các prompt sau cho khớp.</aside>
-  </section>
-
-  <!-- Trang 36: hạn chế nghiên cứu -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Viết phần hạn chế nghiên cứu">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Dũng cảm nêu điểm yếu của đề tài</p>
-        <h2>Viết phần hạn chế nghiên cứu trung thực</h2>
-        <p class="lead">Không có nghiên cứu nào hoàn hảo: nêu rõ 3 hạn chế kinh điển trước khi bị Hội đồng chất vấn.</p>
-      </div>
-      <span class="tag-box">Tự phản biện</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g3">
-        <div class="card"><p class="label">Hạn chế 1</p><h3>Thiết kế cắt ngang</h3><p>Dữ liệu chụp tại một thời điểm (Cross-sectional). <b>Đề xuất:</b> nghiên cứu tương lai nên theo dõi dọc theo thời gian (Longitudinal study) để kiểm chứng nhân quả.</p></div>
-        <div class="card"><p class="label">Hạn chế 2</p><h3>Mẫu thuận tiện</h3><p>Mẫu 302 DNNVV lấy theo phương pháp thuận tiện. <b>Đề xuất:</b> mở rộng cỡ mẫu phân tầng ngẫu nhiên trên nhiều vùng kinh tế để tăng tính đại diện.</p></div>
-        <div class="card"><p class="label">Hạn chế 3</p><h3>Sai lệch tự báo cáo</h3><p>Dữ liệu đo bằng bảng hỏi tự đánh giá (Self-report bias). <b>Đề xuất:</b> bổ sung chỉ số đo lường khách quan từ báo cáo tài chính hoặc đăng ký sáng chế.</p></div>
-      </div>
-      <p class="quote">"Hội đồng luôn đánh giá rất cao tác giả dũng cảm chỉ ra các điểm yếu trong thiết kế của mình."</p>
-    </div>
-    <aside class="speaker-note">Báo cáo không có phần hạn chế là báo cáo thiếu trung thực. Đi qua 3 hạn chế kinh điển và hướng khắc phục, trước khi chạy prompt viết lại Phần 7 ở trang sau.</aside>
-  </section>
-
-  <!-- Trang 37: prompt hạn chế và rà câu nói quá (3.28 - 3.29) -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Hạn chế và rà câu nói quá">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 8.2 / Thao tác</p>
-        <h2>Viết phần hạn chế, rà câu nói quá</h2>
-        <p class="lead">Viết lại Phần 7 cho trung thực, rồi rà toàn báo cáo: quy trình kiem-tra-hedging làm đúng việc này.</p>
-      </div>
-      <span class="tag-box">Prompt 3.28 - 3.29</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-label="3.28. Viết phần hạn chế nghiên cứu"><pre>Hãy viết lại Phần 7 (Hạn chế của nghiên cứu) trong báo cáo 03_bao-cao-phan-tich-du-lieu.md một cách sâu sắc và trung thực, tập trung vào 3 hạn chế kinh điển:
-1. Thiết kế dữ liệu cắt ngang (Cross-sectional design): Chỉ phản ánh tại một thời điểm, chưa theo dõi được sự thay đổi theo thời gian (Longitudinal).
-2. Phương pháp chọn mẫu thuận tiện (Convenience sampling): Hạn chế khả năng khái quát hóa toàn bộ nền kinh tế.
-3. Sai lệch do tự báo cáo (Self-report bias &amp; Common Method Bias): Người trả lời tự chấm điểm có thể có xu hướng đánh giá tích cực hơn thực tế.
-Với mỗi hạn chế, nêu rõ tác động của nó tới phạm vi áp dụng kết quả và đề xuất giải pháp cho các nghiên cứu tiếp theo.</pre></div>
-      <div class="prompt" data-nguon="lop" data-label="3.29. Rà câu chữ nói quá trong báo cáo"><pre>Hãy rà soát toàn bộ văn bản trong file 03_bao-cao-phan-tich-du-lieu.md và chỉ ra tất cả những câu có dấu hiệu phóng đại (Overclaiming / Hyping), ví dụ dùng các từ: "chứng minh", "khẳng định chắc chắn", "gây ra", "tạo nên".
-Sau đó, hãy đề xuất câu viết lại thay thế áp dụng phong cách Hedging thận trọng của giới nghiên cứu quốc tế.</pre></div>
-      <p class="note" data-step="1"><b>Kết quả mong đợi:</b> báo cáo .md đủ 8 phần, bảng điền số thật trùng kết quả Phần 5-7; Phần 7 nêu 3 hạn chế kèm hướng khắc phục; không còn câu khẳng định nhân quả.</p>
-    </div>
-    <aside class="speaker-note">Chạy 3.28 rồi 3.29. Quy trình kiem-tra-hedging nằm trong skill academic-writing. Xong bấm sang phải để hiện kết quả mong đợi của cả Phần 8.2.</aside>
-  </section>
-
-  <!-- Trang 38: làm mượt văn đúng đạo đức -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Làm mượt văn đúng đạo đức">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Ranh giới đạo đức và liêm chính học thuật</p>
-        <h2>Làm mượt văn học thuật đúng đạo đức</h2>
-        <p class="lead">Công cụ này để làm rõ tiếng nói của chính bạn. Tuyệt đối không phải để giả mạo nó!</p>
-      </div>
-      <span class="tag-box">chinh-van-phong</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="card solid">
-          <p class="label">Dùng đúng đạo đức / Ethical AI Use</p>
-          <ul>
-            <li>Làm mượt đoạn văn do chính bạn viết còn khô cứng, lặp từ.</li>
-            <li>Chỉnh ngữ pháp, nâng cấp từ vựng học thuật cho người không phải bản ngữ.</li>
-            <li>Bảo toàn nguyên vẹn 100% số liệu và luận điểm cốt lõi của bạn.</li>
-            <li>Khai báo công khai và minh bạch việc có dùng AI hỗ trợ ngôn ngữ.</li>
-          </ul>
-        </div>
-        <div class="card dashed">
-          <p class="label">Dùng sai và gian lận / Academic Dishonesty</p>
-          <ul>
-            <li>Để AI tự nghĩ hộ toàn bộ nội dung mà bản thân không hiểu gì.</li>
-            <li>Để AI tự bịa số liệu "đẹp" mà không có khảo sát thực tế.</li>
-            <li>Dùng công cụ để qua mặt máy dò AI nhằm che giấu, lừa dối Hội đồng.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="note"><b>20 phút thực hành làm mượt văn và đối soát:</b> áp dụng quy trình <code>chinh-van-phong</code>, giữ nguyên 100% số liệu, tối ưu câu cú.</p>
-    </div>
-    <aside class="speaker-note">Ví von biên tập viên: sửa câu cho gọn, cho đúng giọng, nhưng không được đổi ý của tác giả và không được sửa số liệu. Tác giả vẫn là người ký tên và chịu trách nhiệm.</aside>
-  </section>
-
-  <!-- Trang 39: prompt làm mượt văn (3.30) -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Làm mượt văn giữ nguyên số liệu">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 8.4 / Thao tác</p>
-        <h2>Làm mượt văn, giữ nguyên số liệu</h2>
-        <p class="lead">Tự viết đoạn thảo luận trước, nhờ Claude làm mượt, rồi so lại từng con số với bản gốc.</p>
-      </div>
-      <span class="tag-box">chinh-van-phong</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="prompt" data-nguon="lop" data-label="3.30. Làm mượt văn giữ nguyên số liệu"><pre>Dưới đây là đoạn thảo luận kết quả nghiên cứu do chính tôi soạn thảo. Hãy giúp tôi chỉnh sửa văn phong học thuật để câu văn mạch lạc, chặt chẽ, trang trọng hơn theo chuẩn bài báo Scopus/Luận án:
-NGUYÊN TẮC BẮT BUỘC:
-- Giữ nguyên 100% toàn bộ các số liệu thống kê (Beta = 0.50, p &lt; 0.001, Bootstrap indirect = 0.15).
-- Không được tự ý đưa thêm các luận điểm hoặc giả định mới nằm ngoài văn bản gốc của tôi.
-- Tôi sẽ khai báo minh bạch việc sử dụng AI hỗ trợ ngôn ngữ ở cuối tài liệu.
-
-Đoạn văn gốc của tôi:
-[Dán đoạn văn bạn tự viết hoặc đoạn thảo luận kết quả vào đây]</pre></div>
-      <p class="note"><b>Biên tập viên, không phải tác giả:</b> AI sửa câu cho gọn, cho đúng giọng, nhưng không đổi ý của bạn và không sửa số liệu. Bạn vẫn là người ký tên và chịu trách nhiệm.</p>
-    </div>
-    <aside class="speaker-note">Quy trình chinh-van-phong trong skill academic-writing hỗ trợ việc này. Học viên dán đoạn tự viết vào chỗ tô vàng trong ngoặc vuông. Làm xong, so lại từng con số với bản gốc.</aside>
-  </section>
-
-  <!-- Trang 40: khai báo AI và xuất Word (3.31 - 3.32) -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Khai báo AI và xuất Word">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Tuyên bố liêm chính và xuất bản báo cáo</p>
-        <h2>Khai báo dùng AI và xuất Word chuẩn</h2>
-        <p class="lead">Khai báo tốt nêu rõ công cụ nào, dùng làm việc gì, và tác giả chịu trách nhiệm toàn bộ nội dung.</p>
-      </div>
-      <span class="tag-box">Times New Roman 13</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="prompt" data-nguon="lop" data-label="3.31. Thêm tuyên bố khai báo dùng AI"><pre>Hãy viết một Tuyên bố Khai báo Sử dụng Trí tuệ Nhân tạo (AI Disclosure Statement) chuẩn mực song ngữ (Việt - Anh) và bổ sung vào Mục 8 của file 03_bao-cao-phan-tich-du-lieu.md với nội dung:
-- Tác giả đã sử dụng mô hình Claude để hỗ trợ: (1) Làm sạch và cấu trúc dữ liệu khảo sát, (2) Chạy các lệnh kiểm định thống kê và lập bảng biểu, (3) Rà soát ngữ pháp và tối ưu hóa văn phong học thuật.
-- Tác giả khẳng định toàn bộ số liệu khảo sát là trung thực, đã tự mình rà soát, đối soát toàn bộ kết quả phân tích và chịu trách nhiệm cao nhất về tính chính xác và nội dung của nghiên cứu này.</pre></div>
-        <div class="prompt" data-nguon="lop" data-label="3.32. Xuất báo cáo sang Word"><pre>Hãy chuyển đổi file báo cáo 03_bao-cao-phan-tich-du-lieu.md thành một file Word (.docx) lưu tại thư mục hiện tại với tên đúng chuẩn Super Rule (ví dụ: 04_bao-cao-ket-qua-phan-tich.docx):
-- BẮT BUỘC 100% sử dụng phông chữ Times New Roman.
-- Cỡ chữ 13, giãn dòng 1.3 - 1.5 lines, lề trang chuẩn A4 (Trên 2cm, Dưới 2cm, Trái 3cm, Phải 2cm).
-- Các bảng biểu có viền rõ ràng, tiêu đề bảng in đậm phía trên, ghi chú nguồn phía dưới.</pre></div>
-      </div>
-      <p class="note"><b>Luồng file:</b> <code>03_bao-cao-phan-tich-du-lieu.md</code> -&gt; + Mục 8: Tuyên bố dùng AI -&gt; <code>04_bao-cao-ket-qua-phan-tich.docx</code>. Quy định khai báo AI khác nhau giữa các trường, tạp chí: đọc đúng quy định nơi bạn nộp.</p>
-    </div>
-    <aside class="speaker-note">Chạy 3.31 rồi 3.32. Mở file .docx: phông Times New Roman, lề A4 đúng yêu cầu, bảng có viền và tiêu đề. Kiểm tra lại vài con số trong bảng so với file .md.</aside>
-  </section>
-
-  <!-- Trang 41: bộ số kiểm định để tự chấm -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Bộ số kiểm định để tự chấm">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Phần 9.3 / Đối soát chuẩn xác</p>
-        <h2>Bộ số kiểm định để tự chấm</h2>
-        <p class="lead">Số lệch nhiều so với bảng: hỏi lại Claude đã làm bước nào khác đi, đừng chép vào báo cáo.</p>
-      </div>
-      <span class="tag-box">Ground truth</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <table class="table">
-        <thead><tr><th>Chỉ số</th><th>Giá trị tham chiếu</th><th>Ý nghĩa</th></tr></thead>
-        <tbody>
-          <tr><td>Mẫu ban đầu, mẫu sạch</td><td><b>320 -&gt; 302</b> quan sát</td><td>Loại 18 phiếu theo dòng (listwise): 14 có ô trống, 4 ngoài thang</td></tr>
-          <tr><td>Điểm trung bình DL / KS / IP</td><td><b>≈ 3.39 / 3.39 / 3.43</b></td><td>Mức đồng ý trên trung bình nhẹ</td></tr>
-          <tr><td>Cronbach's Alpha DL / KS / IP</td><td><b>≈ 0.815 / 0.805 / 0.835</b></td><td>Đạt (≥ 0.70)</td></tr>
-          <tr><td>Hồi quy DL -&gt; IP (c)</td><td><b>B ≈ 0.52; Beta ≈ 0.50</b></td><td>R² ≈ 0.25, p &lt; 0.001</td></tr>
-          <tr><td>Đường a, đường b</td><td><b>a ≈ 0.47; b ≈ 0.32</b></td><td>Đều p &lt; 0.001, có ý nghĩa thống kê</td></tr>
-          <tr><td>Tác động trực tiếp c'</td><td><b>B ≈ 0.37</b></td><td>Vẫn có ý nghĩa, nên là trung gian một phần</td></tr>
-          <tr class="hl"><td>Tác động gián tiếp a × b</td><td><b>≈ 0.15</b></td><td>Bootstrap 95% [0.09; 0.21], không chứa 0</td></tr>
-        </tbody>
-      </table>
-      <p class="note" data-step="1"><b>Ghi nhớ:</b> chênh khoảng 0.01-0.02 do cách làm tròn vẫn coi là khớp; chênh lớn hơn thì xem lại bước làm sạch.</p>
-    </div>
-    <aside class="speaker-note">Bộ số tính lại trực tiếp từ file CSV (listwise, 302 quan sát) và khớp với báo cáo mẫu. Cho lớp soi kết quả của mình với bảng, rồi bấm sang phải để hiện quy tắc làm tròn.</aside>
-  </section>
-
-  <!-- Trang 42: VideoMotion (3.35 - 3.36) -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Làm video bằng VideoMotion">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Mở rộng / Không bắt buộc</p>
-        <h2>Làm video giới thiệu bằng VideoMotion</h2>
-        <p class="lead">Skill do bên thứ ba viết: như đã học ở Buổi 2, xem qua nội dung và mức độ an toàn trước khi cài.</p>
-      </div>
-      <span class="tag-box">Prompt 3.35 - 3.36</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
         <div class="stack">
-          <div class="prompt" data-nguon="lop" data-label="3.35. Cài skill làm video VideoMotion"><pre>https://github.com/andyluu98/VideoMotion
-Cài skill làm video này cho tôi</pre></div>
-          <p>Xem các kiểu video skill làm được ở trang giới thiệu VideoMotion.</p>
+          <div class="logo-row"><img class="logo-md" src="../slide-chung/logo/gemini-notebook-icon.svg" alt=""><span class="link narrow" style="flex:0 0 70px"></span><img class="logo-md" src="../slide-chung/logo/notion-logo.svg" alt=""></div>
+          <div class="prompt" data-nguon="lop" data-label="3.26. Đồng bộ kho tài liệu lên Notion"><pre>Lấy danh sách nguồn trong notebook [tên notebook] và thêm vào bảng Kho tài liệu trên Notion: tác giả, năm, tên bài, DOI hoặc link, trạng thái (Đã nạp / Lỗi / Cần kiểm chứng). Nguồn nào đã có thì không thêm trùng.</pre></div>
         </div>
         <div class="stack">
-          <div class="prompt" data-nguon="lop" data-label="3.36. Làm video 2 phút về AI agent"><pre>Style blueprint tạo video nói về AI agent cho tôi, có giọng nam thuyết minh, kèm nhạc, video khoảng 2 phút, có hiệu ứng âm thanh cho hành động và chuyển cảnh</pre></div>
-          <p>Style "blueprint", giọng nam thuyết minh, nhạc nền và hiệu ứng âm thanh. Có thể đổi chủ đề sang đề tài của bạn.</p>
+          <div class="logo-row"><img class="logo-md" src="../slide-chung/logo/claude-symbol.svg" alt=""><span class="link narrow" style="flex:0 0 70px"></span><img class="logo-md" src="../slide-chung/logo/notion-logo.svg" alt=""></div>
+          <div class="prompt" data-nguon="lop" data-label="3.27. Đưa research gap và việc còn dở lên Notion"><pre>Tạo trang "Research gap - [ngày]" trong workspace đề tài: chép 3 research gap và câu hỏi nghiên cứu từ file đã lưu, kèm đường dẫn file ma trận và bản tổng quan trong máy. Mỗi chỗ còn [CẦN NGUỒN] thành một việc trong bảng Việc cần làm.</pre></div>
         </div>
       </div>
-      <p class="note"><b>Mẹo:</b> làm video tốn thời gian máy chạy hơn hẳn các việc khác trong buổi. Cứ để Claude làm đến khi xong. Nếu Claude xin cài thêm công cụ dựng video, đọc kỹ đó là công cụ gì rồi mới đồng ý.</p>
+      <p class="note"><b>Notion là bản theo dõi, không phải bản gốc:</b> file trong project vẫn là bản chính thức. Notion giữ danh sách và tiến độ để xem nhanh, kể cả trên điện thoại.</p>
     </div>
-    <aside class="speaker-note">Phần mở rộng: Claude làm video thuyết minh, ví dụ video ngắn giới thiệu đề tài hoặc giải thích một khái niệm cho sinh viên. Chạy 3.35 để cài skill, rồi 3.36 để làm video khoảng 2 phút.</aside>
+    <aside class="speaker-note">Mở bảng Kho tài liệu trên Notion cho lớp thấy các nguồn đã có trạng thái. Bảng Việc cần làm sẽ có các chỗ [CẦN NGUỒN] cần tự kiểm chứng, nối thẳng với bài tập về nhà.</aside>
   </section>
 
-  <!-- Trang 43: tổng kết, tự kiểm tra -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Tổng kết: tự kiểm tra sau buổi">
+  <!-- Trang 27: tự lưu nhật ký -->
+  <section class="slide" data-chapter="VIII. Notion" data-title="Chốt buổi tự lưu lên Notion">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Về đích Buổi 03</p>
-        <h2>Tổng kết Buổi 03: tự kiểm tra</h2>
-        <p class="lead">Rà lại từng ý; ý nào chưa chắc thì mở lại phần tương ứng trên web học viên.</p>
+        <p class="eyebrow">Phần F / Bước 28</p>
+        <h2>Gõ "chốt buổi", Claude tự ghi</h2>
+        <p class="lead">Ghi quy tắc vào CLAUDE.md của dự án: chỉ ghi Notion khi bạn bảo, không ghi lung tung.</p>
       </div>
-      <span class="tag-box">Hoàn thành Buổi 03</span>
+      <span class="tag-box">Prompt 3.28</span>
+    </div>
+    <div class="rule"></div>
+    <div class="s-body">
+      <div class="grid g21 fill">
+        <div class="stack">
+          <div class="prompt" data-nguon="lop" data-label="3.28. Quy tắc chốt buổi tự lưu"><pre>Bổ sung vào CLAUDE.md của dự án này: cuối mỗi buổi làm việc, khi tôi gõ "chốt buổi", bạn tóm tắt việc đã làm, file đã tạo, việc còn dở, rồi ghi một dòng vào bảng Nhật ký làm việc trên Notion. Không tự ghi Notion khi tôi chưa gõ "chốt buổi".</pre></div>
+          <div class="card"><p class="label">Thử ngay</p><p>Mở phiên mới, gõ <code>chốt buổi</code>. Mở Notion xem bảng Nhật ký làm việc đã có dòng mới chưa.</p></div>
+        </div>
+        <div class="build">
+          <div class="build-head">Nhật ký làm việc (Notion)</div>
+          <p class="label">Một dòng gồm</p>
+          <ol>
+            <li class="done">Ngày<small>13/12/2026</small></li>
+            <li data-step="1">Việc đã làm<small>dựng notebook, 3 research gap</small></li>
+            <li data-step="2">File đã tạo<small>ma trận, bản tổng quan, file Word</small></li>
+            <li data-step="3">Việc còn dở<small>kiểm 4 chỗ [CẦN NGUỒN]</small></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <aside class="speaker-note">Vì sao dùng từ khóa "chốt buổi" thay vì tự động mọi lúc: tránh Claude ghi quá nhiều, và bạn kiểm soát được cái gì lên Notion. Quy tắc ghi ở CLAUDE.md dự án nên chỉ áp dụng cho đề tài này. Bấm sang phải để hiện từng cột của dòng nhật ký.</aside>
+  </section>
+
+  <!-- ===================== IX. TỔNG KẾT ===================== -->
+
+  <!-- Trang 28: tự kiểm tra -->
+  <section class="slide" data-chapter="IX. Tổng kết" data-title="Tổng kết: tự kiểm tra sau buổi">
+    <div class="s-head">
+      <div>
+        <p class="eyebrow">Tổng kết Buổi 03</p>
+        <h2>Tự kiểm tra sau buổi</h2>
+        <p class="lead">Thiếu mục nào thì làm lại đúng bước đó.</p>
+      </div>
+      <span class="tag-box">Checklist</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
       <div class="grid g2 fill">
         <div class="card">
-          <p class="label">Quy tắc, ngữ cảnh và MCP</p>
+          <p class="label">Tự tay làm được</p>
           <ul>
-            <li>Phân biệt CLAUDE.md global và dự án; biết tầng nào được ưu tiên khi mâu thuẫn.</li>
-            <li>CLAUDE.md global có đủ 3 quy tắc: cấm xóa hàng loạt, bản cũ vào <code>_backup/</code>, đánh số file mới.</li>
-            <li>Hiểu autocompact là gì và đã đặt mức autocompact.</li>
-            <li>MarkItDown chạy được; Claude tự đổi file sang Markdown (hoặc HTML với file nhiều bảng, công thức).</li>
-            <li>Giải thích được MCP và connector; Claude đọc và ghi được vào Notion.</li>
+            <li>Một notebook đã nạp nhiều nguồn thật, nối với Claude (hoặc dùng bản web).</li>
+            <li>CLAUDE.md có quy tắc: nhiều nguồn thì hỏi notebook, chỉ viết từ đoạn trích.</li>
+            <li>File research gap đã đối chiếu đoạn trích, kiểm 3 khẳng định quan trọng.</li>
+            <li>Ma trận tài liệu, dàn ý, bản tổng quan APA 7 và bản Word.</li>
+            <li>Một skill xuất Word đã chạy thử được.</li>
+            <li>Workspace Notion có kho tài liệu, việc cần làm, nhật ký.</li>
           </ul>
         </div>
         <div class="card solid">
-          <p class="label">Dữ liệu và báo cáo</p>
+          <p class="label">Hiểu để dùng sau</p>
           <ul>
-            <li>Làm sạch listwise minh bạch (320 xuống 302 quan sát), có file dữ liệu sạch và từ điển biến.</li>
-            <li>Đọc được Cronbach's Alpha, tương quan biến - tổng, hệ số hồi quy và khoảng tin cậy Bootstrap.</li>
-            <li>Phân biệt trung gian một phần và toàn phần; không viết câu khẳng định nhân quả với dữ liệu cắt ngang.</li>
-            <li>Có báo cáo 8 phần dạng .md, .docx và .html, kèm tuyên bố khai báo AI.</li>
+            <li>Vì sao nhiều nguồn thì để NotebookLM giữ kho, Claude hỏi qua MCP.</li>
+            <li>Hỏi trên nguồn thật ít bịa hơn, nhưng vẫn có thể diễn giải quá tay.</li>
+            <li>Câu hỏi gộp dễ sót, nên hỏi từng nguồn khi cần đủ.</li>
+            <li>Cầu nối không chính thức: kẹt thì dùng bản web.</li>
+            <li>Kiểm chứng nguồn luôn là việc của bạn.</li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="take"><span class="mono">Cầm về</span><span>Chúc mừng bạn đã hoàn thành Buổi 3: nắm vững tư duy <b>phân tích định lượng cùng AI</b>!</span></p>
-    <aside class="speaker-note">Cho lớp tự đánh dấu từng ý. Ý nào nhiều người chưa chắc thì ghi lại để mở đầu Buổi 4.</aside>
+    <aside class="speaker-note">Cho lớp tự đánh dấu. Ai thiếu Notion hoặc skill thì làm ở nhà theo bài tập.</aside>
   </section>
 
-  <!-- Trang 44: bài tập về nhà -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Bài tập về nhà">
+  <!-- Trang 29: bài tập về nhà -->
+  <section class="slide" data-chapter="IX. Tổng kết" data-title="Bài tập về nhà">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Rèn luyện trước Buổi 04</p>
+        <p class="eyebrow">Sau buổi học</p>
         <h2>Bài tập về nhà</h2>
-        <p class="lead">Bốn bài, làm trên chính dự án và CLAUDE.md global vừa lập trong buổi.</p>
+        <p class="lead">Làm trên đề tài thật của bạn, không dùng đề tài mẫu.</p>
       </div>
-      <span class="tag-box">Nộp trước Buổi 04</span>
+      <span class="tag-box">3 bài</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
-      <div class="grid g2 fill">
-        <div class="card"><p class="label">Bài 1 / 20 phút</p><h3>Hoàn thiện CLAUDE.md global</h3><p>Chỉnh danh tính và lĩnh vực nghiên cứu; kiểm tra đủ 3 quy tắc an toàn file, quy tắc MarkItDown, quy tắc tự lưu Notion; thử xem file mới có tự đánh số không.</p></div>
-        <div class="card"><p class="label">Bài 2 / 30 phút</p><h3>MarkItDown trên một bài báo</h3><p>Chọn 1 bài báo PDF chuyên ngành (15-30 trang), đổi sang Markdown, trích khoảng trống nghiên cứu, khung lý thuyết và phương pháp phân tích dữ liệu.</p></div>
-        <div class="card solid"><p class="label">Bài 3 / 60 phút</p><h3>Phân tích trọn bộ dữ liệu</h3><p>Mở phiên mới, làm lại từ đầu trên file CSV; hoàn thiện báo cáo 8 phần có hedging, hạn chế, khai báo AI; xuất Word; đối chiếu mọi con số với bộ số tự chấm.</p></div>
-        <div class="card"><p class="label">Bài 4 / 10 phút mỗi ngày</p><h3>Dùng Notion hằng ngày</h3><p>Cuối mỗi lần làm việc, nhờ Claude tóm tắt việc đã xong, việc còn dở và lưu vào Notion; mở Notion kiểm tra trang nằm đúng chỗ, đủ ý.</p></div>
+      <div class="grid g3 fill">
+        <div class="card"><p class="label">Bài 1 / 30 phút</p><h3>Nạp đủ 20 nguồn</h3><p>Bổ sung notebook lên ít nhất 20 nguồn thật. Cập nhật bảng Kho tài liệu trên Notion bằng prompt 3.26.</p></div>
+        <div class="card"><p class="label">Bài 2 / 45 phút</p><h3>Xử lý [CẦN NGUỒN]</h3><p>Tự kiểm từng chỗ [CẦN NGUỒN] bằng Google Scholar hoặc DOI. Kiểm xong đánh dấu hoàn thành trong bảng Việc cần làm.</p></div>
+        <div class="card solid"><p class="label">Bài 3 / 30 phút</p><h3>Kiểm chéo ma trận</h3><p>Chạy prompt 3.21 (Data Table), so với ma trận của bạn. Mỗi chỗ lệch, mở đoạn gốc xem bên nào đúng và sửa.</p></div>
       </div>
-      <p class="note"><b>Lưu ý:</b> thử với dữ liệu đề tài thật thì xóa hoặc mã hóa thông tin nhận diện người trả lời (họ tên, số điện thoại, email) trước khi đưa cho Claude.</p>
     </div>
-    <aside class="speaker-note">Giao 4 bài tập. Nhấn mạnh bài 3: đối chiếu mọi con số với bộ số kiểm định ở mục 9.3. Dữ liệu thật chỉ dùng trong phạm vi người tham gia đã đồng ý.</aside>
+    <aside class="speaker-note">Nhắc gõ "chốt buổi" sau mỗi lần làm bài để nhật ký trên Notion ghi lại tiến độ. Buổi sau xem nhanh nhật ký của vài bạn.</aside>
   </section>
 
-  <!-- Trang 45: chuẩn bị Buổi 4 -->
-  <section class="slide" data-chapter="V. Báo cáo và tổng kết" data-title="Chuẩn bị Buổi 04">
+  <!-- Trang 30: chuẩn bị buổi 4 -->
+  <section class="slide" data-chapter="IX. Tổng kết" data-title="Chuẩn bị Buổi 04">
     <div class="s-head">
       <div>
-        <p class="eyebrow">Buổi sau</p>
-        <h2>Buổi 04: Agent Team và Agent Office</h2>
-        <p class="lead">Từ một trợ lý duy nhất đến đội agent nghiên cứu cá nhân, phân công rõ ràng và chạy song song.</p>
+        <p class="eyebrow">Buổi tiếp theo</p>
+        <h2>Chuẩn bị Buổi 04</h2>
+        <p class="lead">Buổi 4: đội agent chuyên trách làm việc song song trên chính kho nguồn và bản thảo hôm nay.</p>
       </div>
       <span class="tag-box">Buổi 04</span>
     </div>
     <div class="rule"></div>
     <div class="s-body">
-      <div class="grid g3">
-        <div class="card"><p class="label">Subagent</p><h3>Đọc song song</h3><p>Nhiều subagent đọc cùng lúc nhiều bài báo.</p></div>
-        <div class="card"><p class="label">Agent chuyên trách</p><h3>Mỗi việc một agent</h3><p>Agent riêng cho từng việc, gom thành đội agent cho đề tài.</p></div>
-        <div class="card solid"><p class="label">Agent Office</p><h3>Nhìn thấy đội làm việc</h3><p>Theo dõi đội agent làm việc. Buổi cuối cũng là lúc hoàn thiện bản thảo và chuẩn bị bảo vệ.</p></div>
-      </div>
-      <div class="card">
-        <p class="label">Chuẩn bị Buổi 04</p>
-        <ul>
-          <li>Giữ nguyên dự án, CLAUDE.md global và kết nối Notion đã làm ở buổi này.</li>
-          <li>Chuẩn bị 3-5 bài báo PDF chuyên ngành (hoặc bộ bài báo mẫu của khóa) để thử cho nhiều subagent đọc cùng lúc.</li>
-          <li>Nghĩ trước 2-3 việc muốn giao cho một agent chuyên trách, ví dụ phân tích số liệu, viết học thuật, phản biện bản thảo.</li>
-        </ul>
+      <div class="grid g3 fill">
+        <div class="card with-logo"><img class="corner" src="../slide-chung/logo/gemini-notebook-icon.svg" alt=""><p class="label">Mang theo</p><h3>Notebook đề tài</h3><p>Kho nguồn đã nạp và kết nối vẫn chạy. Cầu nối báo hết phiên thì đăng nhập lại trước buổi.</p></div>
+        <div class="card with-logo"><img class="corner" src="../slide-chung/logo/claude-symbol.svg" alt=""><p class="label">Mang theo</p><h3>Project và bản thảo</h3><p>Ma trận, research gap, bản tổng quan, skill xuất Word trong project Buổi 1.</p></div>
+        <div class="card solid with-logo"><img class="corner" src="../slide-chung/logo/notion-logo.svg" alt="" style="background:#fff;padding:3px"><p class="label">Mang theo</p><h3>Nhật ký Notion</h3><p>Danh sách việc còn dở, để buổi sau giao cho các agent xử lý.</p></div>
       </div>
     </div>
-    <aside class="speaker-note">Buổi 4 chuyển từ một trợ lý sang một đội agent: subagent đọc song song nhiều bài báo, agent chuyên trách cho từng việc, Agent Office để theo dõi đội agent. Nhắc lớp giữ nguyên dự án và kết nối Notion.</aside>
-  </section>
-
-  <!-- Trang 46: thực hành thêm, giới thiệu -->
-  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Thực hành thêm sau buổi">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Sau buổi học / Kho prompt</p>
-        <h2>Thực hành thêm sau buổi</h2>
-        <p class="lead">Sáu prompt để bạn tự luyện sau buổi. Đủ cả trên web: tab Kho prompt, lọc Thực hành thêm.</p>
-      </div>
-      <span class="tag-box">6 prompt</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g3">
-        <div class="card"><p class="label">Phần 2 / 2 prompt</p><h3>Quy tắc global</h3><ul><li>3.7. Thử quy tắc đánh số file.</li><li>3.8. Thêm quy tắc chống bịa số và thể thức văn bản.</li></ul></div>
-        <div class="card"><p class="label">Phần 3 và 5 / 2 prompt</p><h3>MarkItDown và dữ liệu sạch</h3><ul><li>3.13. Thử MarkItDown trên một bài báo.</li><li>3.20. Lưu dữ liệu sạch và từ điển biến.</li></ul></div>
-        <div class="card solid"><p class="label">Phần 9 / 2 prompt</p><h3>Bản HTML và tự phản biện</h3><ul><li>3.33. Xuất báo cáo HTML có biểu đồ.</li><li>3.34. Đóng vai phản biện chất vấn nghiên cứu.</li></ul></div>
-      </div>
-      <p class="note"><b>Làm theo thứ tự buổi học:</b> các prompt 3.20, 3.33, 3.34 dùng kết quả phân tích ở Phần 5-9, nên chạy trong cùng phiên Claude Code đã phân tích dữ liệu.</p>
-    </div>
-    <aside class="speaker-note">Giới thiệu nhanh: đây là prompt để học viên luyện thêm sau buổi, không chạy trên lớp. Toàn bộ có trên web, tab Kho prompt, lọc Thực hành thêm.</aside>
-  </section>
-
-  <!-- Trang 47: thực hành thêm, quy tắc global (3.7 - 3.8) -->
-  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Thực hành thêm: quy tắc global">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Thực hành thêm / Phần 2</p>
-        <h2>Thử quy tắc đánh số, thêm quy tắc</h2>
-        <p class="lead">Luyện: kiểm tra quy tắc global đã có hiệu lực, rồi bổ sung ba quy tắc nghiên cứu tùy chọn.</p>
-      </div>
-      <span class="tag-box">Prompt 3.7 - 3.8</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="stack">
-          <div class="prompt" data-nguon="them" data-label="3.7. Thử quy tắc đánh số file"><pre>Hãy tạo giúp tôi 1 file ghi chú tóm tắt 3 mục tiêu nghiên cứu của luận án vào thư mục hiện tại.</pre></div>
-          <p>Mở phiên mới rồi gửi. Kết quả mong đợi: Claude tự đặt tên kiểu <code>01_muc-tieu-nghien-cuu.md</code> dù bạn không nhắc số thứ tự. Không có số thì kiểm tra file global.</p>
-        </div>
-        <div class="stack">
-          <div class="prompt" data-nguon="them" data-no-fill data-label="3.8. Thêm quy tắc chống bịa số và thể thức văn bản"><pre>Bổ sung vào file CLAUDE.md global 3 quy tắc nghiên cứu sau. Kiểm tra file hiện tại trước, không ghi trùng những gì đã có:
-1. Chống bịa số liệu: mọi số liệu thống kê (Mean, SD, Cronbach's Alpha, hệ số Beta, p-value, R²) phải lấy chính xác từ file dữ liệu hoặc kết quả đã chạy. Nếu chưa có số liệu, ghi rõ [Chờ bổ sung], không tự suy diễn con số.
-2. Thể thức văn bản: mọi tài liệu Word, PDF, Excel xuất ra dùng phông chữ Times New Roman, trình bày theo chuẩn APA 7.
-3. Bảng biểu: cột STT tách riêng và căn giữa, cột số căn phải, cột chữ đủ rộng và tự xuống dòng, không để chữ bị dồn hay đè dòng.</pre></div>
-          <p>Thêm kỷ luật chống bịa số liệu, phông chữ chuẩn và cách trình bày bảng biểu nếu file global chưa có, rồi mở phiên mới.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="speaker-note">Prompt luyện thêm cho Phần 2: kiểm tra quy tắc đánh số đã có hiệu lực và thêm các quy tắc nghiên cứu tùy chọn.</aside>
-  </section>
-
-  <!-- Trang 48: thực hành thêm, MarkItDown và dữ liệu sạch (3.13, 3.20) -->
-  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Thực hành thêm: MarkItDown, dữ liệu">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Thực hành thêm / Phần 3 và Phần 5</p>
-        <h2>MarkItDown và lưu dữ liệu sạch</h2>
-        <p class="lead">Luyện: đổi một bài báo sang Markdown, rồi lưu bộ dữ liệu sạch kèm từ điển biến để người khác kiểm tra.</p>
-      </div>
-      <span class="tag-box">Prompt 3.13, 3.20</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="stack">
-          <div class="prompt" data-nguon="them" data-label="3.13. Thử MarkItDown trên một bài báo"><pre>Hãy kiểm tra xem công cụ markitdown đã sẵn sàng chưa. Sau đó dùng markitdown chuyển file [tên file .docx hoặc .pdf] trong thư mục du-lieu/ thành file markdown, lưu cùng thư mục, đặt tên theo quy tắc đánh số thứ tự.
-Chuyển xong, hãy đọc file markdown đó và tóm tắt:
-1. Mục tiêu chính của tài liệu.
-2. Phương pháp nghiên cứu được đề cập.
-3. Ba phát hiện hoặc kết luận quan trọng nhất.</pre></div>
-          <p>Thay chỗ tô vàng bằng tên bài báo trong <code>du-lieu/</code>. Kết quả mong đợi: có thêm file .md mang số thứ tự và bản tóm tắt 3 ý.</p>
-        </div>
-        <div class="stack">
-          <div class="prompt" data-nguon="them" data-label="3.20. Lưu dữ liệu sạch và từ điển biến"><pre>Từ kết quả làm sạch ở trên, hãy lưu bộ dữ liệu sạch (302 quan sát) thành một file CSV mới trong thư mục du-lieu/, đặt tên theo quy tắc đánh số thứ tự. Giữ nguyên file gốc khao-sat-doi-moi-dnnvv.csv, không sửa, không xóa.
-Sau đó tạo file từ điển biến (codebook) dạng markdown trong cùng thư mục, gồm:
-1. Bảng mô tả từng cột: tên cột, ý nghĩa, loại biến (định danh, nhân khẩu học, item Likert), các giá trị hợp lệ, thuộc khái niệm nào.
-2. Ghi chú quy trình làm sạch: số phiếu bị loại theo từng lý do, mã các phiếu bị loại, số quan sát còn lại.</pre></div>
-          <p>Kết quả mong đợi: file gốc còn nguyên, có file CSV sạch 302 dòng và file từ điển biến .md, hai file mới đều mang số thứ tự.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="speaker-note">Prompt luyện thêm cho Phần 3 và Phần 5. Prompt 3.20 cần kết quả làm sạch trong cùng phiên đã chạy 3.19.</aside>
-  </section>
-
-  <!-- Trang 49: thực hành thêm, HTML và phản biện (3.33 - 3.34) -->
-  <section class="slide" data-chapter="VI. Thực hành thêm" data-title="Thực hành thêm: HTML, phản biện">
-    <div class="s-head">
-      <div>
-        <p class="eyebrow">Thực hành thêm / Phần 9</p>
-        <h2>Bản HTML có biểu đồ và tự phản biện</h2>
-        <p class="lead">Luyện: tạo bản báo cáo HTML để trình chiếu nhanh, rồi cho Claude đóng vai phản biện khó tính.</p>
-      </div>
-      <span class="tag-box">Prompt 3.33 - 3.34</span>
-    </div>
-    <div class="rule"></div>
-    <div class="s-body">
-      <div class="grid g2">
-        <div class="stack">
-          <div class="prompt" data-nguon="them" data-label="3.33. Xuất báo cáo HTML có biểu đồ"><pre>Từ file báo cáo 03_bao-cao-phan-tich-du-lieu.md, hãy tạo thêm một bản báo cáo HTML mở được bằng trình duyệt, lưu tại thư mục hiện tại, đặt tên theo quy tắc đánh số thứ tự:
-- Giữ nguyên 100% số liệu và bảng trong báo cáo gốc, không thêm con số nào mới.
-- Vẽ biểu đồ minh họa: cơ cấu mẫu theo giới tính, quy mô doanh nghiệp và ngành; điểm trung bình 3 thang đo DL, KS, IP; sơ đồ mô hình trung gian có ghi hệ số a, b, c, c' và tác động gián tiếp.
-- Phông Times New Roman, bảng có viền rõ ràng, in ra khổ A4 không bị vỡ bảng.</pre></div>
-          <p>Bản HTML mở bằng trình duyệt, có biểu đồ, hợp để trình chiếu khi báo cáo tiến độ hoặc gửi nhanh cho người hướng dẫn.</p>
-        </div>
-        <div class="stack">
-          <div class="prompt" data-nguon="them" data-label="3.34. Đóng vai phản biện chất vấn nghiên cứu"><pre>Hãy đóng vai một Vị Phản biện khó tính và sắc sảo trong Hội đồng Đánh giá Luận án Tiến sĩ:
-1. Đặt ra 3 câu hỏi chất vấn hóc búa nhất nhắm vào các điểm yếu phương pháp luận trong báo cáo vừa rồi (về việc dùng dữ liệu cắt ngang để kiểm định trung gian, về cỡ mẫu 302 doanh nghiệp, về nguy cơ sai lệch phương pháp chung Common Method Bias).
-2. Đề xuất cho tôi câu trả lời thông minh, khiêm tốn nhưng chặt chẽ về mặt học thuật để thuyết phục Hội đồng.</pre></div>
-          <p>Kết quả mong đợi: 3 câu hỏi nhắm đúng điểm yếu của thiết kế, kèm gợi ý trả lời. Lưu lại để dùng ở Buổi 4.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="speaker-note">Prompt luyện thêm cho Phần 9. Skill critical-review trong bộ skill hỗ trợ việc đóng vai phản biện.</aside>
+    <aside class="speaker-note">Kết buổi: hỏi lớp còn vướng chỗ nào ở cầu nối hay Notion. Nhắc mang đủ ba thứ cho Buổi 4.</aside>
   </section>
 
 </main>

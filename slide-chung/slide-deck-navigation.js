@@ -71,7 +71,8 @@
     const pre = p.querySelector("pre");
     const text = pre ? pre.textContent.replace(/^\n+|\s+$/g, "") : "";
     // Tô nổi chỗ học viên tự điền, dạng [tên của bạn]. Ô có data-no-fill: ngoặc vuông là chữ của prompt, không tô
-    if (pre && !p.hasAttribute("data-no-fill")) pre.innerHTML = escapeHtml(text).replace(/\[[^\]\n]{2,80}\]/g, (m) => `<mark class="fill">${m}</mark>`);
+    // Ngoặc vuông viết IN HOA (vd [CẦN NGUỒN]) là nhãn cố định của prompt, không phải chỗ điền, nên giữ nguyên
+    if (pre && !p.hasAttribute("data-no-fill")) pre.innerHTML = escapeHtml(text).replace(/\[[^\]\n]{2,80}\]/g, (m) => (m === m.toUpperCase() ? m : `<mark class="fill">${m}</mark>`));
     // Nhãn nguồn: prompt giảng viên chạy trên lớp hay prompt luyện thêm
     const nguon = NGUON[p.dataset.nguon] ? `<span class="src ${p.dataset.nguon}" title="${NGUON[p.dataset.nguon].hint}">${NGUON[p.dataset.nguon].text}</span>` : "";
     const tools = `<span class="prompt-tools">${nguon}<button type="button" class="btn-copy">Sao chép</button></span>`;
